@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1f44">
+  <meta name="description" content="منظومة هندسة العقول للرياضيات — الأستاذ ربوح جلول">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>هندسة العقول للرياضيات | البوابة الموحدة (PWA)</title>
+  <style>
+    :root {
+      --navy-950: #06152d;
+      --navy-900: #0a1f44;
+      --navy-800: #123166;
+      --sky: #2ea3f2;
+      --gold: #e5a93c;
+      --gold-light: #ffe08a;
+      --white: #ffffff;
+      --bg: #edf2f9;
+      --card: #ffffff;
+      --soft: #f5f8fd;
+      --border: #d8e3f2;
+      --muted: #526885;
+      --success: #0d8a5f;
+      --success-bg: #e6f7f0;
+      --warn: #c86d12;
+      --warn-bg: #fff4e5;
+      --shadow: 0 10px 28px rgba(10, 31, 68, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 1060px;
+      padding: 16px;
+      background: linear-gradient(180deg, #e4ecf8 0%, var(--bg) 100%);
+      color: var(--navy-900);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 52px; height: 52px; border-radius: 14px; }
+    .brand h1 { margin: 0; font-size: 20px; color: var(--white); }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--gold-light); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .status-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .status-box strong { display: block; color: var(--navy-800); margin-bottom: 4px; }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .app-link {
+      display: block;
+      text-decoration: none;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--navy-900);
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .app-link:hover { background: #e8f0fc; transform: translateY(-2px); }
+    .app-link small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+
+    button.btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 11px 18px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-gold { background: linear-gradient(135deg, #ffd166, var(--gold)); color: var(--navy-950); }
+    .btn-soft { background: #e3edf9; color: var(--navy-900); }
+
+    .banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      border-right: 4px solid var(--success);
+      font-size: 14px;
+    }
+
+    .banner.warn {
+      background: var(--warn-bg);
+      border-right-color: var(--warn);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 22px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="./icon.svg" alt="شعار هندسة العقول للرياضيات">
+      <div>
+        <h1>هندسة العقول للرياضيات</h1>
+        <p>نبني الفكر قبل أن نعلّم الحساب • البوابة الموحدة (PWA v0.2)</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-gold" id="installAppBtn" hidden>تثبيت التطبيق على الجهاز</button>
+      <button type="button" class="btn btn-soft" id="checkSwBtn">تحديث وفحص PWA</button>
+    </div>
+  </header>
+
+  <main class="card">
+    <h2 style="margin:0 0 8px;">تكامل وحدات المشروع والتخزين المحلي</h2>
+    <p style="margin:0; color:var(--muted);">
+      جميع وحدات التجربة والألعاب والمنصة مترابطة عبر هذه البوابة مع حفظ تقدم كل وحدة بشكل مستقل في المتصفح.
+    </p>
+
+    <div class="status-grid">
+      <div class="status-box">
+        <strong>حالة الاتصال بالشبكة</strong>
+        <span id="netStatus">جاري الفحص...</span>
+      </div>
+      <div class="status-box">
+        <strong>خدمة التخزين (Service Worker)</strong>
+        <span id="swStatus">جاري الفحص...</span>
+      </div>
+      <div class="status-box">
+        <strong>وضع العرض الحالي</strong>
+        <span id="displayModeStatus">متصفح الويب</span>
+      </div>
+    </div>
+
+    <div id="pwaBanner" class="banner">
+      جاري التحقق من تسجيل Service Worker وتخزين الملفات...
+    </div>
+
+    <h3 style="margin:20px 0 8px;">وحدات المشروع المترابطة</h3>
+    <div class="links-grid">
+      <a class="app-link" href="./MindGeometry.html">
+        ورشة البلاط — النسخة الأصلية (V0.1)
+        <small>النموذج الأولي المحفوظ دون تعديل</small>
+      </a>
+      <a class="app-link" href="./MindGeometry_v0.2_improved.html">
+        ورشة البلاط — النسخة المطوّرة (V0.2)
+        <small>رسم عالي الدقة وتلميح متدرج وتحدٍ إضافي</small>
+      </a>
+      <a class="app-link" href="./MindGeometry_v0.3_platform.html">
+        منصة الأقسام والألعاب (V0.3)
+        <small>إدارة الأقسام، الدروس، وثلاث ألعاب مدمجة</small>
+      </a>
+      <a class="app-link" href="./MindGeometry_v0.4_curriculum.html">
+        منصة التوزيع السنوي 4م (V0.4)
+        <small>مقاطع التوزيع السنوي والكتابة الرياضية</small>
+      </a>
+      <a class="app-link" href="./MindGeometry_game_roots_maze.html">
+        لعبة متاهة الجذور (V0.1)
+        <small>تبسيط الجذور التربيعية عبر مراحل المتاهة</small>
+      </a>
+      <a class="app-link" href="./MindGeometry_v0.5_smart_bank.html">
+        بنك الأسئلة والتصحيح الذكي (V0.5)
+        <small>أسئلة متنوعة وتكرار متباعد وإتقان علمي</small>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات (PWA v0.2)
+  </footer>
+
+  <script>
+    (function () {
+      let deferredPrompt = null;
+      const el = (id) => document.getElementById(id);
+
+      function updateNetworkStatus() {
+        el("netStatus").textContent = navigator.onLine ? "متصل بالشبكة" : "غير متصل (وضع محلي)";
+      }
+
+      function updateDisplayMode() {
+        const standalone =
+          window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        el("displayModeStatus").textContent = standalone ? "مثبّت كتطبيق مستقل (Standalone)" : "داخل المتصفح";
+      }
+
+      async function registerServiceWorker(forceUpdate = false) {
+        if (!("serviceWorker" in navigator)) {
+          el("swStatus").textContent = "غير مدعوم في هذا المتصفح";
+          return;
+        }
+        if (location.protocol === "file:") {
+          el("swStatus").textContent = "يتطلب تشغيلًا عبر http://localhost أو https://";
+          el("pwaBanner").className = "banner warn";
+          el("pwaBanner").innerHTML = "شغّل الخادم المحلي (<code>python -m http.server 8000</code>) وافتح <code>http://localhost:8000</code>.";
+          return;
+        }
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js");
+          if (forceUpdate) await reg.update();
+          el("swStatus").textContent = reg.active ? "مفعّل وجاهز (v0.2)" : "قيد التفعيل...";
+          el("pwaBanner").className = "banner";
+          el("pwaBanner").textContent = "تم ربط جميع وحدات المشروع وService Worker بنجاح.";
+        } catch (err) {
+          el("swStatus").textContent = "تعذّر التسجيل محليًا";
+          el("pwaBanner").className = "banner warn";
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        el("installAppBtn").hidden = false;
+      });
+
+      el("installAppBtn").addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        el("installAppBtn").hidden = true;
+      });
+
+      el("checkSwBtn").addEventListener("click", () => {
+        updateNetworkStatus();
+        updateDisplayMode();
+        registerServiceWorker(true);
+      });
+
+      window.addEventListener("online", updateNetworkStatus);
+      window.addEventListener("offline", updateNetworkStatus);
+
+      updateNetworkStatus();
+      updateDisplayMode();
+      registerServiceWorker(false);
+    })();
+  </script>
+</body>
+</html>

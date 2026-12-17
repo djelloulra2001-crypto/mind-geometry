@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>متاهة الجذور | هندسة العقول للرياضيات</title>
+  <style>
+    :root {
+      --navy-950: #06152d;
+      --navy-900: #0a1f44;
+      --navy-800: #123166;
+      --sky: #2ea3f2;
+      --gold: #e5a93c;
+      --gold-light: #ffe08a;
+      --white: #ffffff;
+      --bg: #edf2f9;
+      --card: #ffffff;
+      --soft: #f5f8fd;
+      --border: #d8e3f2;
+      --muted: #526885;
+      --success: #0d8a5f;
+      --success-bg: #e6f7f0;
+      --warn: #c86d12;
+      --warn-bg: #fff4e5;
+      --error: #c92a2a;
+      --error-bg: #fff0f0;
+      --shadow: 0 10px 28px rgba(10, 31, 68, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 16px;
+      background: linear-gradient(180deg, #e4ecf8 0%, var(--bg) 100%);
+      color: var(--navy-900);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.45em;
+    }
+
+    .math-expr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      direction: ltr;
+      unicode-bidi: isolate;
+      vertical-align: middle;
+    }
+
+    .sqrt-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      padding-right: 1px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .sqrt-body {
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 2px;
+      line-height: 1.25;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #c58214);
+      color: var(--navy-950); display: grid; place-items: center;
+      font-size: 22px; font-weight: 900;
+    }
+    .brand h1 { margin: 0; font-size: 19px; color: var(--white); }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--gold-light); }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pill strong { color: var(--gold-light); }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .maze-arena {
+      background: radial-gradient(circle at top, #13325e, var(--navy-950));
+      color: var(--white);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(229, 169, 60, 0.4);
+      margin-top: 12px;
+    }
+
+    .maze-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .maze-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 1fr));
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .cell {
+      min-height: 68px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cell:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--gold-light);
+    }
+
+    .cell.visited {
+      background: rgba(13, 138, 95, 0.35);
+      border-color: #34d399;
+    }
+
+    .cell.current {
+      background: linear-gradient(135deg, #ffd166, var(--gold));
+      color: var(--navy-950);
+      border-color: var(--white);
+      box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.35);
+    }
+
+    .cell.goal {
+      border-style: dashed;
+      border-color: var(--gold-light);
+    }
+
+    .cell-tag {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button.btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 11px 16px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-gold { background: linear-gradient(135deg, #ffd166, var(--gold)); color: var(--navy-950); }
+    .btn-soft { background: #e3edf9; color: var(--navy-900); }
+    .btn-primary { background: var(--navy-800); color: var(--white); }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-top: 12px;
+      border-right: 5px solid var(--sky);
+      background: var(--soft);
+    }
+
+    .feedback.ok { background: var(--success-bg); border-right-color: var(--success); }
+    .feedback.warn { background: var(--warn-bg); border-right-color: var(--warn); }
+    .feedback.err { background: var(--error-bg); border-right-color: var(--error); }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 20px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">◇</div>
+      <div>
+        <h1>متاهة الجذور — هندسة العقول للرياضيات</h1>
+        <p>نبني الفكر قبل أن نعلّم الحساب • السنة الرابعة متوسط (الجذور التربيعية)</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="pill">نقاط التحفيز: <strong id="xpVal">0 XP</strong></div>
+      <div class="pill">الإتقان العلمي: <strong id="masteryVal">0%</strong></div>
+      <div class="pill">المرحلة: <strong id="levelVal">1 / 4</strong></div>
+    </div>
+  </header>
+
+  <main class="card">
+    <h2 style="margin:0 0 6px;">كيف تلعب متاهة الجذور؟</h2>
+    <p style="margin:0; color:var(--muted);">
+      انطلق من الخانة الخضراء/الذهبية إلى خانة <strong>الهدف</strong> عبر التنقل إلى خانة مجاورة (أعلى، أسفل، يمين، يسار) تحقق الشرط الرياضي الموضح في كل مرحلة. لا يشترط السرعة؛ ركّز على تبسيط الجذر التربيعي بدقة.
+    </p>
+
+    <div class="maze-arena">
+      <div class="maze-top">
+        <span id="missionText"></span>
+        <span id="stepCounter">الخطوات: 0</span>
+      </div>
+      <div id="mazeGrid" class="maze-grid" role="grid" aria-label="شبكة متاهة الجذور"></div>
+    </div>
+
+    <div id="feedbackBox" class="feedback">اختر خانة مجاورة لموقعك الحالي للتحرك داخل المتاهة.</div>
+
+    <div class="controls">
+      <button type="button" class="btn btn-soft" id="hintBtn">تلميح بيداغوجي</button>
+      <button type="button" class="btn btn-soft" id="retryMazeBtn">إعادة المرحلة الحالية</button>
+      <button type="button" class="btn btn-gold" id="nextMazeBtn" hidden>المرحلة التالية ←</button>
+      <button type="button" class="btn btn-primary" id="resetAllBtn">تصفير الكل</button>
+    </div>
+  </main>
+
+  <footer>
+    الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات (لعبة متاهة الجذور V0.1)
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mg.roots.maze.01";
+      const sq = (x) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${x}</span></span>`;
+
+      // كل متاهة شبكة 4×4 (مؤشرات 0 إلى 15): start، goal، وشرط الانتقال أو قيم الخلايا
+      const MAZES = [
+        {
+          mission: `المرحلة 1: انتقل إلى الهدف عبر خانات تُبسّط إلى <span class="math-expr">3${sq("2")}</span> أو <span class="math-expr">2${sq("2")}</span>`,
+          hint: `تذكّر: ${sq("18")} = ${sq("9 × 2")} = 3${sq("2")} ، و ${sq("8")} = ${sq("4 × 2")} = 2${sq("2")}. تجنّب جمع ما تحت الجذرين!`,
+          start: 0,
+          goal: 15,
+          cells: [
+            { label: "بداية", tag: "انطلاق", ok: true, reason: "نقطة البداية." },
+            { label: sq("18"), tag: "جرّب", ok: true, reason: `${sq("18")} = ${sq("9×2")} = 3${sq("2")}.` },
+            { label: `${sq("9")}+${sq("4")}`, tag: "جرّب", ok: false, reason: `انتبه! ${sq("9")} + ${sq("4")} = 3 + 2 = 5 وليس ${sq("13")}.` },
+            { label: sq("50"), tag: "جرّب", ok: false, reason: `${sq("50")} = 5${sq("2")} وهو لا يطابق شرط هذه المرحلة.` },
+
+            { label: sq("12"), tag: "جرّب", ok: false, reason: `${sq("12")} = 2${sq("3")} وهو ليس من مضاعفات ${sq("2")}.` },
+            { label: sq("8"), tag: "جرّب", ok: true, reason: `${sq("8")} = ${sq("4×2")} = 2${sq("2")}.` },
+            { label: sq("32"), tag: "جرّب", ok: true, reason: `${sq("32")} = ${sq("16×2")} = 4${sq("2")}.` },
+            { label: sq("27"), tag: "جرّب", ok: false, reason: `${sq("27")} = 3${sq("3")} ولا ينتمي لمسار ${sq("2")}.` },
+
+            { label: sq("20"), tag: "جرّب", ok: false, reason: `${sq("20")} = 2${sq("5")}.` },
+            { label: sq("72"), tag: "جرّب", ok: true, reason: `${sq("72")} = ${sq("36×2")} = 6${sq("2")}.` },
+            { label: sq("98"), tag: "جرّب", ok: true, reason: `${sq("98")} = ${sq("49×2")} = 7${sq("2")}.` },
+            { label: sq("45"), tag: "جرّب", ok: false, reason: `${sq("45")} = 3${sq("5")}.` },
+
+            { label: sq("16"), tag: "جرّب", ok: false, reason: `${sq("16")} = 4 (عدد طبيعي وليس بدلالة ${sq("2")}).` },
+            { label: sq("108"), tag: "جرّب", ok: false, reason: `${sq("108")} = 6${sq("3")}.` },
+            { label: sq("128"), tag: "جرّب", ok: true, reason: `${sq("128")} = ${sq("64×2")} = 8${sq("2")}.` },
+            { label: "الهدف ★", tag: "وصول", ok: true, reason: "مبروك! وصلت إلى نهاية المتاهة." }
+          ]
+        },
+        {
+          mission: `المرحلة 2: اسلك مسار الجذور التي تُبسّط إلى مضاعفات <span class="math-expr">${sq("3")}</span> وصولًا إلى الهدف`,
+          hint: `ابحث عن أعداد تقبل القسمة على 9 أو 16 أو 25 أو 36 مضروبة في 3، مثل ${sq("27")} = 3${sq("3")} و ${sq("48")} = 4${sq("3")}.`,
+          start: 0,
+          goal: 15,
+          cells: [
+            { label: "بداية", tag: "انطلاق", ok: true, reason: "بداية المرحلة الثانية." },
+            { label: sq("27"), tag: "جرّب", ok: true, reason: `${sq("27")} = ${sq("9×3")} = 3${sq("3")}.` },
+            { label: sq("50"), tag: "جرّب", ok: false, reason: `${sq("50")} = 5${sq("2")}.` },
+            { label: sq("18"), tag: "جرّب", ok: false, reason: `${sq("18")} = 3${sq("2")}.` },
+
+            { label: sq("8"), tag: "جرّب", ok: false, reason: `${sq("8")} = 2${sq("2")}.` },
+            { label: sq("48"), tag: "جرّب", ok: true, reason: `${sq("48")} = ${sq("16×3")} = 4${sq("3")}.` },
+            { label: sq("75"), tag: "جرّب", ok: true, reason: `${sq("75")} = ${sq("25×3")} = 5${sq("3")}.` },
+            { label: sq("20"), tag: "جرّب", ok: false, reason: `${sq("20")} = 2${sq("5")}.` },
+
+            { label: sq("36"), tag: "جرّب", ok: false, reason: `${sq("36")} = 6 عدد طبيعي.` },
+            { label: sq("12"), tag: "جرّب", ok: true, reason: `${sq("12")} = ${sq("4×3")} = 2${sq("3")}.` },
+            { label: sq("108"), tag: "جرّب", ok: true, reason: `${sq("108")} = ${sq("36×3")} = 6${sq("3")}.` },
+            { label: sq("32"), tag: "جرّب", ok: false, reason: `${sq("32")} = 4${sq("2")}.` },
+
+            { label: sq("40"), tag: "جرّب", ok: false, reason: `${sq("40")} = 2${sq("10")}.` },
+            { label: sq("24"), tag: "جرّب", ok: false, reason: `${sq("24")} = 2${sq("6")}.` },
+            { label: sq("147"), tag: "جرّب", ok: true, reason: `${sq("147")} = ${sq("49×3")} = 7${sq("3")}.` },
+            { label: "الهدف ★", tag: "وصول", ok: true, reason: "أحسنت! أتقنت مسار الجذور بدلالة √3." }
+          ]
+        },
+        {
+          mission: `المرحلة 3: اختر الخانات التي تساوي عددًا طبيعيًا صحيحًا (مربعاً تاماً)`,
+          hint: `العدد يكون جذره طبيعياً إذا كان ما تحت الجذر مربعاً تاماً مثل 16، 25، 49، 64، 81، 100، 121، 144.`,
+          start: 0,
+          goal: 15,
+          cells: [
+            { label: "بداية", tag: "انطلاق", ok: true, reason: "بداية المرحلة الثالثة." },
+            { label: sq("25"), tag: "جرّب", ok: true, reason: `${sq("25")} = 5 عدد طبيعي.` },
+            { label: sq("20"), tag: "جرّب", ok: false, reason: `20 ليس مربعاً تاماً (${sq("20")} = 2${sq("5")}).` },
+            { label: sq("12"), tag: "جرّب", ok: false, reason: `12 ليس مربعاً تاماً.` },
+
+            { label: sq("18"), tag: "جرّب", ok: false, reason: `18 ليس مربعاً تاماً.` },
+            { label: sq("49"), tag: "جرّب", ok: true, reason: `${sq("49")} = 7 عدد طبيعي.` },
+            { label: sq("64"), tag: "جرّب", ok: true, reason: `${sq("64")} = 8 عدد طبيعي.` },
+            { label: sq("50"), tag: "جرّب", ok: false, reason: `50 ليس مربعاً تاماً.` },
+
+            { label: sq("27"), tag: "جرّب", ok: false, reason: `27 ليس مربعاً تاماً.` },
+            { label: sq("100"), tag: "جرّب", ok: true, reason: `${sq("100")} = 10 عدد طبيعي.` },
+            { label: sq("81"), tag: "جرّب", ok: true, reason: `${sq("81")} = 9 عدد طبيعي.` },
+            { label: sq("75"), tag: "جرّب", ok: false, reason: `75 ليس مربعاً تاماً.` },
+
+            { label: sq("45"), tag: "جرّب", ok: false, reason: `45 ليس مربعاً تاماً.` },
+            { label: sq("32"), tag: "جرّب", ok: false, reason: `32 ليس مربعاً تاماً.` },
+            { label: sq("144"), tag: "جرّب", ok: true, reason: `${sq("144")} = 12 عدد طبيعي.` },
+            { label: "الهدف ★", tag: "وصول", ok: true, reason: "ممتاز! وصلت إلى الهدف عبر المربعات التامة." }
+          ]
+        },
+        {
+          mission: `المرحلة 4 (تحدٍّ شامل): اسلك خانات تُبسّط إلى مضاعفات <span class="math-expr">${sq("5")}</span> وصولًا إلى الهدف`,
+          hint: `ابحث عن أعداد مثل 20 = 4×5 و 45 = 9×5 و 80 = 16×5 و 125 = 25×5.`,
+          start: 0,
+          goal: 15,
+          cells: [
+            { label: "بداية", tag: "انطلاق", ok: true, reason: "بداية المرحلة الرابعة." },
+            { label: sq("20"), tag: "جرّب", ok: true, reason: `${sq("20")} = ${sq("4×5")} = 2${sq("5")}.` },
+            { label: sq("18"), tag: "جرّب", ok: false, reason: `${sq("18")} = 3${sq("2")}.` },
+            { label: sq("27"), tag: "جرّب", ok: false, reason: `${sq("27")} = 3${sq("3")}.` },
+
+            { label: sq("12"), tag: "جرّب", ok: false, reason: `${sq("12")} = 2${sq("3")}.` },
+            { label: sq("45"), tag: "جرّب", ok: true, reason: `${sq("45")} = ${sq("9×5")} = 3${sq("5")}.` },
+            { label: sq("80"), tag: "جرّب", ok: true, reason: `${sq("80")} = ${sq("16×5")} = 4${sq("5")}.` },
+            { label: sq("48"), tag: "جرّب", ok: false, reason: `${sq("48")} = 4${sq("3")}.` },
+
+            { label: sq("72"), tag: "جرّب", ok: false, reason: `${sq("72")} = 6${sq("2")}.` },
+            { label: sq("125"), tag: "جرّب", ok: true, reason: `${sq("125")} = ${sq("25×5")} = 5${sq("5")}.` },
+            { label: sq("180"), tag: "جرّب", ok: true, reason: `${sq("180")} = ${sq("36×5")} = 6${sq("5")}.` },
+            { label: sq("75"), tag: "جرّب", ok: false, reason: `${sq("75")} = 5${sq("3")}.` },
+
+            { label: sq("98"), tag: "جرّب", ok: false, reason: `${sq("98")} = 7${sq("2")}.` },
+            { label: sq("108"), tag: "جرّب", ok: false, reason: `${sq("108")} = 6${sq("3")}.` },
+            { label: sq("245"), tag: "جرّب", ok: true, reason: `${sq("245")} = ${sq("49×5")} = 7${sq("5")}.` },
+            { label: "الهدف ★", tag: "وصول", ok: true, reason: "رائع! أتممت جميع مراحل متاهة الجذور بنجاح." }
+          ]
+        }
+      ];
+
+      let state = {
+        mazeIdx: 0,
+        xp: 0,
+        solvedMazes: [],
+        mistakes: 0
+      };
+
+      let currentPos = 0;
+      let visited = new Set([0]);
+      let stepsCount = 0;
+      let mazeFinished = false;
+
+      const el = (id) => document.getElementById(id);
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p && typeof p === "object") {
+            state = { ...state, ...p };
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function isAdjacent(from, to) {
+        const r1 = Math.floor(from / 4), c1 = from % 4;
+        const r2 = Math.floor(to / 4), c2 = to % 4;
+        return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
+      }
+
+      function updateHUD() {
+        el("xpVal").textContent = `${state.xp} XP`;
+        const mastery = Math.round((state.solvedMazes.length / MAZES.length) * 100);
+        el("masteryVal").textContent = `${mastery}%`;
+        el("levelVal").textContent = `${Math.min(state.mazeIdx + 1, MAZES.length)} / ${MAZES.length}`;
+        el("stepCounter").textContent = `الخطوات: ${stepsCount}`;
+      }
+
+      function setFeedback(type, html) {
+        const box = el("feedbackBox");
+        box.className = `feedback ${type}`;
+        box.innerHTML = html;
+      }
+
+      function initMaze() {
+        const idx = Math.min(state.mazeIdx, MAZES.length - 1);
+        const maze = MAZES[idx];
+        currentPos = maze.start;
+        visited = new Set([maze.start]);
+        stepsCount = 0;
+        mazeFinished = false;
+
+        el("missionText").innerHTML = maze.mission;
+        el("nextMazeBtn").hidden = true;
+        setFeedback("info", "انطلق من الخانة المحددة وتحرّك إلى خانة مجاورة صحيحة.");
+        renderGrid();
+        updateHUD();
+      }
+
+      function renderGrid() {
+        const maze = MAZES[Math.min(state.mazeIdx, MAZES.length - 1)];
+        const grid = el("mazeGrid");
+        grid.innerHTML = "";
+
+        maze.cells.forEach((cellData, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cell";
+          if (visited.has(idx)) btn.classList.add("visited");
+          if (idx === currentPos) btn.classList.add("current");
+          if (idx === maze.goal) btn.classList.add("goal");
+
+          btn.innerHTML = `
+            <span class="math-expr">${cellData.label}</span>
+            <span class="cell-tag">${idx === currentPos ? "أنت هنا" : idx === maze.goal ? "الهدف" : cellData.tag}</span>
+          `;
+
+          btn.addEventListener("click", () => handleMove(idx));
+          grid.appendChild(btn);
+        });
+      }
+
+      function handleMove(targetIdx) {
+        if (mazeFinished) return;
+        const maze = MAZES[Math.min(state.mazeIdx, MAZES.length - 1)];
+        if (targetIdx === currentPos) return;
+
+        if (!isAdjacent(currentPos, targetIdx)) {
+          setFeedback("warn", "يمكنك الانتقال فقط إلى خانة مجاورة مباشرة (أعلى، أسفل، يمين، يسار).");
+          return;
+        }
+
+        const cell = maze.cells[targetIdx];
+        stepsCount += 1;
+
+        if (!cell.ok) {
+          state.mistakes += 1;
+          saveState();
+          setFeedback("err", `<strong>انتبه:</strong> ${cell.reason}`);
+          updateHUD();
+          return;
+        }
+
+        currentPos = targetIdx;
+        visited.add(targetIdx);
+        renderGrid();
+        updateHUD();
+
+        if (targetIdx === maze.goal) {
+          mazeFinished = true;
+          const mIdx = Math.min(state.mazeIdx, MAZES.length - 1);
+          if (!state.solvedMazes.includes(mIdx)) {
+            state.solvedMazes.push(mIdx);
+            state.xp += 20;
+            saveState();
+          }
+          updateHUD();
+          setFeedback("ok", `<strong>أحسنت! (+20 XP)</strong> ${cell.reason}`);
+          if (state.mazeIdx + 1 < MAZES.length) {
+            el("nextMazeBtn").hidden = false;
+            el("nextMazeBtn").textContent = "المرحلة التالية ←";
+          } else {
+            setFeedback("ok", `<strong>رائع!</strong> أتممت جميع مراحل متاهة الجذور. يمكنك إعادة اللعب من المرحلة الأولى.`);
+          }
+        } else {
+          setFeedback("ok", `<strong>خطوة صحيحة:</strong> ${cell.reason}`);
+        }
+      }
+
+      el("hintBtn").addEventListener("click", () => {
+        const maze = MAZES[Math.min(state.mazeIdx, MAZES.length - 1)];
+        setFeedback("warn", `<strong>تلميح:</strong> ${maze.hint}`);
+      });
+
+      el("retryMazeBtn").addEventListener("click", initMaze);
+
+      el("nextMazeBtn").addEventListener("click", () => {
+        if (state.mazeIdx + 1 < MAZES.length) {
+          state.mazeIdx += 1;
+          saveState();
+          initMaze();
+        }
+      });
+
+      el("resetAllBtn").addEventListener("click", () => {
+        if (!confirm("هل تريد تصفير تقدم لعبة متاهة الجذور؟")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = { mazeIdx: 0, xp: 0, solvedMazes: [], mistakes: 0 };
+        initMaze();
+      });
+
+      loadState();
+      initMaze();
+    })();
+  </script>
+</body>
+</html>

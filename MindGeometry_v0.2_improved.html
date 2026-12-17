@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورشة البلاط (نسخة مطوّرة) | هندسة العقول للرياضيات</title>
+  <style>
+    :root {
+      --navy-dark: #091d3a;
+      --navy: #102b50;
+      --navy-mid: #1a3f73;
+      --sky: #2ea3f2;
+      --gold: #e5a93c;
+      --gold-light: #ffe08a;
+      --white: #ffffff;
+      --bg-soft: #eef3fa;
+      --card-soft: #f6f9fe;
+      --text-muted: #4d6482;
+      --success: #0d8a5f;
+      --success-bg: #e7f7f0;
+      --warn: #c86d12;
+      --warn-bg: #fff4e6;
+      --error: #c92a2a;
+      --error-bg: #fff0f0;
+      --tile-a: #38b2ac;
+      --tile-b: #81e6d9;
+      --rem-fill: rgba(255, 107, 107, 0.35);
+      --rem-stroke: #ff6b6b;
+      --shadow: 0 10px 30px rgba(9, 29, 58, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 960px;
+      padding: 16px;
+      background: linear-gradient(180deg, #e7effa 0%, var(--bg-soft) 100%);
+      color: var(--navy);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--navy-dark);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #c88719);
+      color: var(--navy-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .brand-motto {
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .stat-pill strong {
+      color: var(--gold-light);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 4px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 14px 0;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(16, 43, 80, 0.06);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy-dark);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details summary::after {
+      content: "▾";
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    details[open] summary {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6eef8;
+    }
+
+    .example-box {
+      background: var(--card-soft);
+      border-right: 4px solid var(--sky);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .math-block {
+      direction: ltr;
+      text-align: left;
+      background: var(--navy-dark);
+      color: var(--gold-light);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 8px 0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--navy-dark);
+    }
+
+    .stage-badge {
+      background: #e8f1fc;
+      color: var(--navy-mid);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .progress-wrap {
+      margin: 10px 0 14px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    progress {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--success);
+      border-radius: 999px;
+    }
+
+    .task-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 8px 0 14px;
+    }
+
+    .board {
+      background: radial-gradient(circle at top, #13325e, var(--navy-dark));
+      color: var(--white);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+    }
+
+    .board-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .canvas-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .board-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #dce7f7;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .controls-panel {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-soft);
+      padding: 14px;
+      border-radius: 14px;
+      margin: 14px 0;
+      border: 1px solid #dce6f5;
+    }
+
+    @media (max-width: 640px) {
+      .controls-panel {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls-panel input[type="range"] {
+        grid-column: 1 / -1;
+      }
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 16px;
+      min-height: 46px;
+      min-width: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: #e3edf9;
+      color: var(--navy-dark);
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--sky);
+      outline-offset: 2px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--navy-mid);
+      direction: ltr;
+      cursor: pointer;
+    }
+
+    .size-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 2px solid var(--navy-mid);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-weight: 800;
+    }
+
+    .size-box input[type="number"] {
+      width: 64px;
+      border: 0;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      text-align: center;
+      direction: ltr;
+      background: transparent;
+    }
+
+    .feedback {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border-right: 5px solid var(--sky);
+      background: var(--card-soft);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feedback.is-success {
+      background: var(--success-bg);
+      border-right-color: var(--success);
+    }
+
+    .feedback.is-warn {
+      background: var(--warn-bg);
+      border-right-color: var(--warn);
+    }
+
+    .feedback.is-error {
+      background: var(--error-bg);
+      border-right-color: var(--error);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-hint {
+      background: #e3edf9;
+      color: var(--navy-dark);
+    }
+
+    .btn-check {
+      background: linear-gradient(135deg, #ffd166, var(--gold));
+      color: var(--navy-dark);
+      flex: 1 1 200px;
+      font-size: 16px;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .bonus-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px dashed var(--gold);
+    }
+
+    .bonus-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--navy-dark);
+    }
+
+    .bonus-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .bonus-controls input {
+      width: 110px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 16px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 20px 0 8px;
+    }
+
+    .save-note {
+      color: var(--warn);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◇</div>
+      <div>
+        <div class="brand-title">هندسة العقول للرياضيات</div>
+        <div class="brand-motto">نبني الفكر قبل أن نعلّم الحساب</div>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-pill">نقاط التحفيز: <strong id="xpVal">0 XP</strong></div>
+      <div class="stat-pill">الإتقان العلمي: <strong id="masteryVal">0%</strong></div>
+    </div>
+  </header>
+
+  <div class="meta-bar">
+    <span>السنة الرابعة متوسط — الفصل الأول — القاسم المشترك الأكبر (PGCD)</span>
+    <span id="attemptsInfo">محاولات المرحلة: 0</span>
+  </div>
+
+  <details class="card">
+    <summary>درس قصير مع مثال محلول (خوارزمية إقليدس والتبليط)</summary>
+    <p>
+      <strong>القاسم المشترك الأكبر</strong> لعددين طبيعيين غير معدومين هو أكبر عدد طبيعي يقسم كليهما دون باقٍ.
+      هندسيًا، يمثل طول ضلع أكبر بلاطة مربعة متطابقة تغطي مستطيلًا دون قصّ أو تداخل.
+    </p>
+    <div class="example-box">
+      <p>
+        <strong>مثال محلول:</strong> أرضية مستطيلة طولها <bdi dir="ltr">30 cm</bdi> وعرضها <bdi dir="ltr">18 cm</bdi>.
+        نطبّق خوارزمية إقليدس بقسمة العدد الأكبر على الأصغر، ثم نقسم المقسوم عليه على الباقي حتى يصبح الباقي معدومًا:
+      </p>
+      <div class="math-block">30 = 18 × 1 + 12<br>18 = 12 × 1 + 6<br>12 = 6 × 2 + 0</div>
+      <p>
+        آخر باقٍ غير معدوم هو <strong>6</strong>، إذن <bdi dir="ltr">PGCD(30, 18) = 6</bdi>.
+        نضع <bdi dir="ltr">30 ÷ 6 = 5</bdi> بلاطات طولًا و<bdi dir="ltr">18 ÷ 6 = 3</bdi> عرضًا، أي <strong>15 بلاطة</strong> مربعة ضلع كل منها <strong>6 سم</strong>.
+      </p>
+    </div>
+  </details>
+
+  <main class="card">
+    <div class="stage-header">
+      <h1 id="stageHeading">ورشة البلاط</h1>
+      <span class="stage-badge" id="stageBadge">المرحلة 1 من 6</span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>تقدّم المراحل</span>
+        <span id="progressText">0 / 6</span>
+      </div>
+      <progress id="progressBar" max="6" value="0"></progress>
+    </div>
+
+    <p class="task-text" id="taskText"></p>
+
+    <section class="board" aria-label="لوحة المعاينة التفاعلية">
+      <div class="board-top">
+        <span id="dimensionsText"></span>
+        <span id="coverageBadge"></span>
+      </div>
+      <div class="canvas-shell">
+        <canvas id="tileCanvas" width="680" height="340" aria-label="رسم المستطيل والبلاطات والمساحة المتبقية"></canvas>
+      </div>
+      <div class="board-bottom">
+        <div id="restText"></div>
+        <div class="legend">
+          <span><i class="swatch" style="background: var(--tile-a);"></i> بلاطات متطابقة</span>
+          <span><i class="swatch" style="background: var(--rem-stroke);"></i> مساحة غير مغطاة</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls-panel">
+      <button type="button" id="minusBtn" aria-label="إنقاص طول الضلع بمقدار 1 سم">−</button>
+      <input type="range" id="sideSlider" min="1" max="18" value="4" aria-label="شريط تغيير طول ضلع البلاطة بالسنتيمتر">
+      <button type="button" id="plusBtn" aria-label="زيادة طول الضلع بمقدار 1 سم">+</button>
+      <div class="size-box">
+        <input type="number" id="sideNumber" min="1" max="18" value="4" aria-label="إدخال طول الضلع رقميًا">
+        <span>سم</span>
+      </div>
+    </div>
+
+    <div id="feedbackBox" class="feedback" role="status" aria-live="polite"></div>
+
+    <div class="actions-row">
+      <button type="button" class="btn-hint" id="hintBtn">تلميح (1/3)</button>
+      <button type="button" class="btn-check" id="checkBtn">تحقّق من اختياري</button>
+      <button type="button" class="btn-secondary" id="resetBtn">إعادة ضبط التقدّم</button>
+    </div>
+
+    <section id="bonusSection" class="bonus-box" hidden>
+      <h2>تحدٍّ إضافي بعد إتمام المراحل الست: ربط PGCD باختزال الكسور</h2>
+      <p id="bonusPrompt"></p>
+      <div class="bonus-controls">
+        <label for="bonusNumInput">البسط المختزل:</label>
+        <input type="number" id="bonusNumInput" min="1" step="1">
+        <label for="bonusDenInput">المقام المختزل:</label>
+        <input type="number" id="bonusDenInput" min="1" step="1">
+        <button type="button" class="btn-check" id="bonusCheckBtn">تحقّق من التحدّي</button>
+      </div>
+      <div id="bonusFeedback" class="feedback" style="display:none; margin-top:12px;"></div>
+    </section>
+  </main>
+
+  <footer>
+    الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات (نسخة مطوّرة مستقلة 0.2)
+    <div id="saveStatus" class="save-note"></div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mg.pgcd.02.improved";
+      const XP_PER_STAGE = 15;
+      const BONUS_XP = 20;
+
+      // بنك المراحل الست: [الطول بالسم، العرض بالسم]
+      const levels = [
+        [24, 18],
+        [35, 21],
+        [42, 30],
+        [56, 40],
+        [72, 48],
+        [65, 39]
+      ];
+
+      const el = (id) => document.getElementById(id);
+      const canvas = el("tileCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let state = {
+        stageIndex: 0,
+        completedStages: [],
+        xp: 0,
+        bonusDone: false,
+        stageStats: {} // { [idx]: { attempts, hints, wrongDivisors } }
+      };
+
+      let a = 24;
+      let b = 18;
+      let pgcd = 6;
+      let euclidSteps = [];
+      let hintStep = 0;
+      let stageSolved = false;
+
+      function ensureStageStat(idx) {
+        if (!state.stageStats[idx]) {
+          state.stageStats[idx] = { attempts: 0, hints: 0, wrongDivisors: 0 };
+        }
+        return state.stageStats[idx];
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.stageIndex = Number.isInteger(parsed.stageIndex)
+              ? Math.max(0, Math.min(levels.length, parsed.stageIndex))
+              : 0;
+            state.completedStages = Array.isArray(parsed.completedStages)
+              ? parsed.completedStages.filter((n) => Number.isInteger(n) && n >= 0 && n < levels.length)
+              : [];
+            state.xp = typeof parsed.xp === "number" && parsed.xp >= 0 ? parsed.xp : 0;
+            state.bonusDone = Boolean(parsed.bonusDone);
+            state.stageStats = parsed.stageStats && typeof parsed.stageStats === "object" ? parsed.stageStats : {};
+          }
+        } catch (err) {
+          el("saveStatus").textContent = "تعذّر قراءة الحفظ المحلي في هذا المتصفح.";
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          el("saveStatus").textContent = "الحفظ المحلي غير متاح في هذا المتصفح أو الوضع الحالي.";
+        }
+      }
+
+      function computePGCD(x, y) {
+        let m = Math.max(x, y);
+        let n = Math.min(x, y);
+        const steps = [];
+        while (n !== 0) {
+          const q = Math.floor(m / n);
+          const r = m % n;
+          steps.push(`${m} = ${n} × ${q} + ${r}`);
+          m = n;
+          n = r;
+        }
+        return { gcd: m, steps };
+      }
+
+      function computeMastery() {
+        // فصل الإتقان العلمي عن نقاط اللعب: يعتمد على عدد المراحل المتقنة وتقليل الأخطاء المتكررة والتلميحات
+        const completedCount = state.completedStages.length;
+        if (completedCount === 0) return 0;
+        let qualitySum = 0;
+        for (const idx of state.completedStages) {
+          const st = state.stageStats[idx] || { attempts: 1, hints: 0, wrongDivisors: 0 };
+          const penalty = Math.min(0.35, st.hints * 0.06 + st.wrongDivisors * 0.05);
+          qualitySum += Math.max(0.65, 1 - penalty);
+        }
+        const pct = Math.round((qualitySum / levels.length) * 100);
+        return Math.min(100, Math.max(0, pct));
+      }
+
+      function updateTopStats() {
+        el("xpVal").textContent = `${state.xp} XP`;
+        el("masteryVal").textContent = `${computeMastery()}%`;
+        const activeIdx = Math.min(state.stageIndex, levels.length - 1);
+        const st = ensureStageStat(activeIdx);
+        el("attemptsInfo").textContent = `محاولات هذه المرحلة: ${st.attempts}`;
+      }
+
+      function setFeedback(type, htmlContent) {
+        const box = el("feedbackBox");
+        box.className = "feedback";
+        if (type === "success") box.classList.add("is-success");
+        if (type === "warn") box.classList.add("is-warn");
+        if (type === "error") box.classList.add("is-error");
+        box.innerHTML = htmlContent;
+      }
+
+      function getSideValue() {
+        let val = parseInt(el("sideSlider").value, 10);
+        if (!Number.isFinite(val) || val < 1) val = 1;
+        if (val > b) val = b;
+        return val;
+      }
+
+      function syncSideControls(val) {
+        const clamped = Math.max(1, Math.min(b, val));
+        el("sideSlider").value = clamped;
+        el("sideNumber").value = clamped;
+      }
+
+      function resizeCanvasHiDPI() {
+        const dpr = window.devicePixelRatio || 1;
+        const cssWidth = 680;
+        const cssHeight = 340;
+        if (canvas.width !== Math.round(cssWidth * dpr) || canvas.height !== Math.round(cssHeight * dpr)) {
+          canvas.width = Math.round(cssWidth * dpr);
+          canvas.height = Math.round(cssHeight * dpr);
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { width: cssWidth, height: cssHeight };
+      }
+
+      function drawBoard() {
+        const { width: cw, height: ch } = resizeCanvasHiDPI();
+        const s = getSideValue();
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        const padX = 36;
+        const padY = 30;
+        const scale = Math.min((cw - padX * 2) / a, (ch - padY * 2) / b);
+        const rectW = a * scale;
+        const rectH = b * scale;
+        const originX = (cw - rectW) / 2;
+        const originY = (ch - rectH) / 2;
+
+        // خلفية المستطيل الكامل (تمثل المساحة غير المغطاة في البداية)
+        ctx.fillStyle = "rgba(255, 107, 107, 0.22)";
+        ctx.fillRect(originX, originY, rectW, rectH);
+
+        const cols = Math.floor(a / s);
+        const rows = Math.floor(b / s);
+        const tilePx = s * scale;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const tx = originX + c * tilePx;
+            const ty = originY + r * tilePx;
+            ctx.fillStyle = (r + c) % 2 === 0 ? "#38b2ac" : "#68d3c8";
+            ctx.fillRect(tx, ty, tilePx, tilePx);
+
+            ctx.strokeStyle = "rgba(9, 29, 58, 0.45)";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(tx, ty, tilePx, tilePx);
+          }
+        }
+
+        // إبراز الفضلة المتبقية (الباقي في الطول أو العرض)
+        const remLength = a % s;
+        const remWidth = b % s;
+        if (remLength > 0 || remWidth > 0) {
+          ctx.save();
+          ctx.strokeStyle = "#ff6b6b";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(originX, originY, rectW, rectH);
+          ctx.restore();
+        }
+
+        // إطار خارجي واضح للمستطيل الأصلي
+        ctx.strokeStyle = "#ffe08a";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(originX, originY, rectW, rectH);
+
+        // تسمية أبعاد المستطيل
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`الطول: ${a} سم`, originX + rectW / 2, Math.max(18, originY - 8));
+
+        const fullCover = remLength === 0 && remWidth === 0;
+        if (fullCover) {
+          const totalTiles = cols * rows;
+          el("restText").innerHTML =
+            `تغطية كاملة دون قصّ أو تداخل • <bdi dir="ltr">${cols} × ${rows} = ${totalTiles}</bdi> بلاطة (ضلع كل منها <strong>${s} سم</strong>)`;
+          el("coverageBadge").textContent = "تغطية مكتملة ✓";
+          el("coverageBadge").style.color = "#68d3c8";
+        } else {
+          el("restText").innerHTML =
+            `مساحة غير مغطاة • الباقي طولًا: <bdi dir="ltr">${remLength} cm</bdi> ، والباقي عرضًا: <bdi dir="ltr">${remWidth} cm</bdi>`;
+          el("coverageBadge").textContent = "توجد مساحة متبقية";
+          el("coverageBadge").style.color = "#ff9e9e";
+        }
+      }
+
+      function setupBonusChallenge() {
+        const completedAll = state.stageIndex >= levels.length;
+        el("bonusSection").hidden = !completedAll;
+        if (!completedAll) return;
+
+        // نستخدم المرحلة الأخيرة (65 × 39) لتحدي اختزال الكسر باستعمال PGCD
+        const [num, den] = levels[levels.length - 1];
+        const gLast = computePGCD(num, den).gcd;
+        el("bonusPrompt").innerHTML =
+          `أتممت المراحل الست! الآن وظّف <bdi dir="ltr">PGCD(${num}, ${den}) = ${gLast}</bdi> لاختزال الكسر <bdi dir="ltr">${num}/${den}</bdi> إلى كسر غير قابل للاختزال:`;
+
+        if (state.bonusDone) {
+          el("bonusNumInput").value = num / gLast;
+          el("bonusDenInput").value = den / gLast;
+          el("bonusFeedback").style.display = "block";
+          el("bonusFeedback").className = "feedback is-success";
+          el("bonusFeedback").innerHTML =
+            `أحسنت! الكسر المختزل هو <bdi dir="ltr">${num / gLast}/${den / gLast}</bdi> وقد تم احتساب مكافأة التحدّي.`;
+        }
+      }
+
+      function initStage() {
+        updateTopStats();
+        const isFinished = state.stageIndex >= levels.length;
+        const idx = Math.min(state.stageIndex, levels.length - 1);
+        [a, b] = levels[idx];
+        const res = computePGCD(a, b);
+        pgcd = res.gcd;
+        euclidSteps = res.steps;
+        hintStep = 0;
+        stageSolved = isFinished;
+
+        el("progressBar").value = state.stageIndex;
+        el("progressText").textContent = `${state.stageIndex} / ${levels.length}`;
+        el("dimensionsText").innerHTML =
+          `أبعاد المستطيل: الطول <bdi dir="ltr">${a} cm</bdi> • العرض <bdi dir="ltr">${b} cm</bdi>`;
+
+        el("sideSlider").max = b;
+        el("sideNumber").max = b;
+
+        if (isFinished) {
+          el("stageBadge").textContent = "اكتملت جميع المراحل الست";
+          el("taskText").textContent =
+            "ممتاز! لقد أنهيت المراحل الست بنجاح. يمكنك استعراض الحل النهائي أو تجربة التحدّي الإضافي بالأسفل أو إعادة اللعب.";
+          syncSideControls(pgcd);
+          el("sideSlider").disabled = true;
+          el("sideNumber").disabled = true;
+          el("minusBtn").disabled = true;
+          el("plusBtn").disabled = true;
+          el("hintBtn").disabled = true;
+          el("checkBtn").textContent = "إعادة اللعب من المرحلة 1";
+          setFeedback(
+            "success",
+            `<strong>تهانينا!</strong> أتممت جميع المراحل الست. تذكّر أن القاسم المشترك الأكبر يجمع بين الدقة الحسابية والفهم الهندسي.`
+          );
+          drawBoard();
+          setupBonusChallenge();
+          return;
+        }
+
+        el("stageBadge").textContent = `المرحلة ${idx + 1} من ${levels.length}`;
+        el("taskText").textContent =
+          "اختر أكبر طول ممكن لضلع بلاطة مربعة متطابقة تغطي المستطيل كاملًا دون قصّ أو تداخل.";
+
+        const initialSide = Math.min(4, b);
+        syncSideControls(initialSide);
+
+        el("sideSlider").disabled = false;
+        el("sideNumber").disabled = false;
+        el("minusBtn").disabled = false;
+        el("plusBtn").disabled = false;
+        el("hintBtn").disabled = false;
+        el("hintBtn").textContent = "تلميح (1/3)";
+        el("checkBtn").textContent = "تحقّق من اختياري";
+
+        setFeedback(
+          "info",
+          "حرّك المؤشر أو استعمل زرّي <bdi dir=\"ltr\">+</bdi> و <bdi dir=\"ltr\">−</bdi> أو أدخل العدد مباشرة، ثم اضغط <strong>تحقّق من اختياري</strong>."
+        );
+
+        drawBoard();
+        setupBonusChallenge();
+      }
+
+      // أحداث التحكم بالضلع
+      el("sideSlider").addEventListener("input", () => {
+        el("sideNumber").value = el("sideSlider").value;
+        drawBoard();
+      });
+
+      el("sideNumber").addEventListener("input", () => {
+        const n = parseInt(el("sideNumber").value, 10);
+        if (Number.isFinite(n)) {
+          el("sideSlider").value = Math.max(1, Math.min(b, n));
+          drawBoard();
+        }
+      });
+
+      el("minusBtn").addEventListener("click", () => {
+        syncSideControls(getSideValue() - 1);
+        drawBoard();
+      });
+
+      el("plusBtn").addEventListener("click", () => {
+        syncSideControls(getSideValue() + 1);
+        drawBoard();
+      });
+
+      // التلميح المتدرج (3 خطوات)
+      el("hintBtn").addEventListener("click", () => {
+        if (stageSolved) return;
+        const idx = Math.min(state.stageIndex, levels.length - 1);
+        const st = ensureStageStat(idx);
+        st.hints += 1;
+        saveState();
+
+        hintStep += 1;
+        if (hintStep === 1) {
+          el("hintBtn").textContent = "تلميح (2/3)";
+          setFeedback(
+            "warn",
+            `<strong>تلميح 1 (فكرة هندسية وحسابية):</strong> لكي تغطي البلاطة المربعة الطول والعرض دون قصّ، يجب أن يكون طول الضلع قاسمًا مشتركًا لـ <bdi dir="ltr">${a}</bdi> و <bdi dir="ltr">${b}</bdi>.`
+          );
+        } else if (hintStep === 2) {
+          el("hintBtn").textContent = "تلميح (3/3)";
+          setFeedback(
+            "warn",
+            `<strong>تلميح 2 (بداية خوارزمية إقليدس):</strong> ابدأ بقسمة الطول على العرض:<div class="math-block">${euclidSteps[0]}</div>`
+          );
+        } else {
+          el("hintBtn").disabled = true;
+          el("hintBtn").textContent = "اكتملت التلميحات";
+          setFeedback(
+            "warn",
+            `<strong>تلميح 3 (خطوات القسمة المتتالية):</strong> تابع بقسمة المقسوم عليه على الباقي في كل خطوة:<div class="math-block">${euclidSteps.join("<br>")}</div>`
+          );
+        }
+      });
+
+      // التحقق من الإجابة
+      el("checkBtn").addEventListener("click", () => {
+        if (state.stageIndex >= levels.length) {
+          if (!confirm("هل تريد بدء جولة جديدة وتصفير التقدّم الحالي؟")) return;
+          state = {
+            stageIndex: 0,
+            completedStages: [],
+            xp: 0,
+            bonusDone: false,
+            stageStats: {}
+          };
+          saveState();
+          initStage();
+          return;
+        }
+
+        if (stageSolved) {
+          state.stageIndex += 1;
+          saveState();
+          initStage();
+          return;
+        }
+
+        const idx = state.stageIndex;
+        const st = ensureStageStat(idx);
+        st.attempts += 1;
+        const s = getSideValue();
+
+        const dividesBoth = a % s === 0 && b % s === 0;
+
+        if (!dividesBoth) {
+          st.wrongDivisors += 1;
+          saveState();
+          updateTopStats();
+          setFeedback(
+            "error",
+            `<strong>توجد مساحة متبقية:</strong> الطول <bdi dir="ltr">${a}</bdi> أو العرض <bdi dir="ltr">${b}</bdi> لا يقبل القسمة على <bdi dir="ltr">${s}</bdi> دون باقٍ. جرّب عددًا يقسم كليهما معًا.`
+          );
+          return;
+        }
+
+        if (s !== pgcd) {
+          saveState();
+          updateTopStats();
+          setFeedback(
+            "warn",
+            `<strong>قاسم مشترك صحيح، لكن ليس الأكبر:</strong> العدد <bdi dir="ltr">${s}</bdi> يغطي المستطيل كاملًا، لكن المطلوب هو <strong>أكبر</strong> بلاطة ممكنة. جرّب قيمة أكبر.`
+          );
+          return;
+        }
+
+        // إجابة صحيحة (الـ PGCD)
+        stageSolved = true;
+        if (!state.completedStages.includes(idx)) {
+          state.completedStages.push(idx);
+          state.xp += XP_PER_STAGE;
+        }
+        state.stageIndex = Math.max(state.stageIndex, idx + 1);
+        saveState();
+        updateTopStats();
+
+        el("progressBar").value = state.stageIndex;
+        el("progressText").textContent = `${state.stageIndex} / ${levels.length}`;
+        el("sideSlider").disabled = true;
+        el("sideNumber").disabled = true;
+        el("minusBtn").disabled = true;
+        el("plusBtn").disabled = true;
+        el("hintBtn").disabled = true;
+
+        const cols = a / pgcd;
+        const rows = b / pgcd;
+        const total = cols * rows;
+
+        setFeedback(
+          "success",
+          `<strong>أحسنت!</strong> أكبر طول ممكن لضلع البلاطة هو <strong>${pgcd} سم</strong>، وعدد البلاطات هو <bdi dir="ltr">${cols} × ${rows} = ${total}</bdi> بلاطة (+${XP_PER_STAGE} XP).
+          <div class="math-block">${euclidSteps.join("<br>")}</div>`
+        );
+
+        el("checkBtn").textContent =
+          state.stageIndex >= levels.length ? "عرض التحدّي والنتيجة النهائية" : "المرحلة التالية ←";
+
+        if (state.stageIndex >= levels.length) {
+          setupBonusChallenge();
+        }
+      });
+
+      // التحقق من التحدي الإضافي
+      el("bonusCheckBtn").addEventListener("click", () => {
+        const [num, den] = levels[levels.length - 1];
+        const gLast = computePGCD(num, den).gcd;
+        const expectedNum = num / gLast;
+        const expectedDen = den / gLast;
+
+        const userNum = parseInt(el("bonusNumInput").value, 10);
+        const userDen = parseInt(el("bonusDenInput").value, 10);
+
+        const fb = el("bonusFeedback");
+        fb.style.display = "block";
+
+        if (userNum === expectedNum && userDen === expectedDen) {
+          if (!state.bonusDone) {
+            state.bonusDone = true;
+            state.xp += BONUS_XP;
+            saveState();
+            updateTopStats();
+          }
+          fb.className = "feedback is-success";
+          fb.innerHTML =
+            `<strong>ممتاز!</strong> بقسمة بسط ومقام الكسر <bdi dir="ltr">${num}/${den}</bdi> على <bdi dir="ltr">PGCD = ${gLast}</bdi> نحصل على <bdi dir="ltr">${expectedNum}/${expectedDen}</bdi> (+${BONUS_XP} XP).`;
+        } else {
+          fb.className = "feedback is-warn";
+          fb.innerHTML =
+            `<strong>حاول مرة أخرى:</strong> اقسم كلًا من البسط <bdi dir="ltr">${num}</bdi> والمقام <bdi dir="ltr">${den}</bdi> على <bdi dir="ltr">${gLast}</bdi>.`;
+        }
+      });
+
+      // إعادة ضبط التقدم
+      el("resetBtn").addEventListener("click", () => {
+        if (!confirm("هل تريد تصفير جميع بيانات النسخة المطوّرة والبدء من المرحلة الأولى؟")) return;
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // تجاهل في حال عدم توفر التخزين
+        }
+        state = {
+          stageIndex: 0,
+          completedStages: [],
+          xp: 0,
+          bonusDone: false,
+          stageStats: {}
+        };
+        initStage();
+      });
+
+      window.addEventListener("resize", drawBoard);
+
+      loadState();
+      initStage();
+    })();
+  </script>
+</body>
+</html>

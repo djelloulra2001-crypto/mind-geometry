@@ -1,0 +1,66 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة البلاط | هندسة العقول للرياضيات</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:16px;background:#eef3fa;color:#102b50;font:17px/1.7 Tahoma,Arial}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:bold}strong{color:#94600a}main,details{background:white;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 32px #102b5010}summary,button{cursor:pointer;font:bold 16px Tahoma,Arial}button{padding:13px;border:0;background:#e6eef8;color:#102b50;border-radius:12px;min-width:45px}button:hover{filter:brightness(.94)}button:focus-visible{outline:3px solid #17a399}#check{background:#ffcb5b;flex:1}article{background:#0e284b;color:white;border-radius:16px;text-align:center;padding:12px;margin:14px 0}h1{font-size:26px;margin:5px 0}p{margin:6px 0}canvas{width:100%;display:block;max-width:510px;margin:auto}input{width:100%;accent-color:#1457aa;direction:ltr;height:32px}output{font-weight:bold;white-space:nowrap}footer,small{font-size:14px;color:#516986}footer{text-align:center}#msg{background:#eff6fb;padding:10px;border-radius:10px;margin:12px 0}progress{width:100%;accent-color:#078478}bdi{display:inline-block}#save{color:#954005}
+</style>
+<header>◇ هندسة العقول للرياضيات <strong id="score"></strong></header>
+<small>الرابعة متوسط / الفصل الأول / القاسم المشترك الأكبر</small>
+<details><summary>درس قصير مع مثال محلول</summary>
+<p>القاسم المشترك الأكبر لعددين هو أكبر عدد طبيعي يقسم كليهما دون باقٍ. في هذه الورشة نبحث عن أكبر بلاطة مربعة تغطي مع مثيلاتها مستطيلًا دون قصّ أو تداخل.</p>
+<p>مثال لأرضية طولها 30 سم وعرضها 18 سم. نطبّق خوارزمية إقليدس بقسمة العدد الأكبر على الأصغر، ثم نقسم المقسوم عليه على الباقي حتى يصبح الباقي صفرًا.</p>
+<div dir="ltr">30 = 18 × 1 + 12<br>18 = 12 × 1 + 6<br>12 = 6 × 2 + 0</div>
+آخر باقٍ غير معدوم هو 6. نضع 5 بلاطات طولًا و3 عرضًا، أي 15 بلاطة ضلع كل منها 6 سم.</details>
+<main><nav><h1>ورشة البلاط</h1><b id="stage"></b></nav>
+<progress id="bar" max="6"></progress>
+<p id="task"></p>
+<article><div id="dimensions"></div><canvas width="900" height="430" aria-label="معاينة البلاط والمساحة المتبقية"></canvas><div id="rest"></div></article>
+<section dir="ltr"><button id="minus" aria-label="أنقص واحدًا">−</button><input id="side" type="range" min="1" aria-label="طول ضلع البلاطة"><button id="plus" aria-label="زد واحدًا">+</button><output id="size" dir="rtl"></output></section>
+<div id="msg" role="status"></div>
+<nav><button id="hint">تلميح</button><button id="check">تحقّق من اختياري</button></nav></main>
+<footer>الأستاذ ربوح جلول • الجلفة • نسخة تجريبية 0.1<div id="save"></div></footer>
+<script>
+// بنك المراحل — الطول ثم العرض بالسنتيمتر
+const levels=[[24,18],[35,21],[42,30],[56,40],[72,48],[65,39]];
+const el=id=>document.getElementById(id), slider=el('side'),ctx=document.querySelector('canvas').getContext('2d');
+let i=0,a,b,g,won=false,steps;
+try{let v=Number(localStorage.getItem('mg.pgcd.01'));if(Number.isInteger(v)&&v>=0&&v<=levels.length)i=v}catch{}
+function save(){try{localStorage.setItem('mg.pgcd.01',i)}catch{el('save').textContent='الحفظ غير متاح في هذا المتصفح'}}
+function draw(){
+ let s=+slider.value,w=Math.min(870/a,404/b),x=(900-a*w)/2,y=(430-b*w)/2;
+ ctx.clearRect(0,0,900,430);ctx.fillStyle='#ff997f';ctx.fillRect(x,y,a*w,b*w);
+ for(let r=0;r<Math.floor(b/s);r++)for(let c=0;c<Math.floor(a/s);c++){
+ ctx.fillStyle=(r+c)%2?'#54cebf':'#99ede1';ctx.fillRect(x+c*s*w,y+r*s*w,s*w-2,s*w-2)}
+ el('size').textContent=s+' سم';
+ el('rest').textContent=a%s||b%s?'المتبقي بالمرجاني • طولًا '+a%s+' سم، عرضًا '+b%s+' سم':'تغطية كاملة • '+a/s*b/s+' بلاطة';
+ if(!won)el('msg').textContent='حرّك المؤشر أو استخدم الزرّين لتغيير طول الضلع.';
+}
+function start(){
+ won=i===levels.length;
+ [a,b]=levels[Math.min(i,levels.length-1)];
+ let m=a,n=b;steps=[];
+ while(n){steps.push(m+' = '+n+' × '+Math.floor(m/n)+' + '+m%n);[m,n]=[n,m%n]}g=m;
+ el('score').textContent='★ '+i*10+' نقطة';el('bar').value=i;
+ el('stage').textContent=won?'اكتملت الورشة':'المرحلة '+(i+1)+' من 6';
+ el('task').textContent=won?'أحسنت! أتممت المراحل الست.':'غطِّ المستطيل بأكبر بلاطات مربعة متطابقة ممكنة دون قصّ. ما طول ضلع البلاطة؟';
+ el('dimensions').textContent='الطول '+a+' سم • العرض '+b+' سم';
+ slider.max=b;slider.value=won?g:4;draw();
+ for(let id of ['side','minus','plus','hint'])el(id).disabled=won;
+ el('check').textContent=won?'أعد اللعب من الصفر':'تحقّق من اختياري';
+ if(won)el('msg').textContent='تذكّر أن ضلع البلاطة يجب أن يقسم البعدين، وأن يكون أكبر قاسم مشترك بينهما.';
+}
+slider.oninput=draw;
+el('plus').onclick=()=>{slider.stepUp();draw()};
+el('minus').onclick=()=>{slider.stepDown();draw()};
+el('hint').onclick=()=>el('msg').innerHTML='ابدأ بالقسمة التالية ثم تابع باستعمال الباقي. <bdi dir="ltr">'+steps[0]+'</bdi>';
+el('check').onclick=()=>{
+ if(won){if(i===levels.length&&el('check').textContent.includes('الصفر')){if(!confirm('هل تريد تصفير النقاط وإعادة اللعب؟'))return;i=0;save()}start();return}
+ let s=+slider.value;
+ if(s!==g){el('msg').textContent=a%s||b%s?'بقي شريط غير مغطى. جرّب عددًا يقسم الطول والعرض معًا.':'هذا قاسم مشترك صحيح، لكن يوجد قاسم أكبر منه. جرّب بلاطة أكبر.';return}
+ won=true;i++;save();el('bar').value=i;el('score').textContent='★ '+i*10+' نقطة';
+ for(let id of ['side','minus','plus','hint'])el(id).disabled=true;
+ el('msg').innerHTML='أحسنت! الضلع الأكبر '+g+' سم. عدد البلاطات <bdi dir="ltr">'+a/g+' × '+b/g+' = '+a/g*(b/g)+'</bdi>. إليك التحقق بخوارزمية إقليدس<div dir="ltr">'+steps.join('<br>')+'</div>';
+ el('check').textContent=i===levels.length?'اعرض النتيجة':'المرحلة التالية';
+};start();
+</script></html>
+```[cite: 1]
+

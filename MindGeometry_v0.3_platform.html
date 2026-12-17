@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هندسة العقول للرياضيات | منصة الرابعة متوسط (V0.3)</title>
+  <style>
+    :root {
+      --navy-950: #06152d;
+      --navy-900: #0a1f44;
+      --navy-800: #123166;
+      --navy-700: #1c478f;
+      --sky-500: #2ea3f2;
+      --gold-500: #e5a93c;
+      --gold-300: #ffe08a;
+      --white: #ffffff;
+      --bg: #edf2f9;
+      --card: #ffffff;
+      --soft: #f5f8fd;
+      --border: #d8e3f2;
+      --muted: #526885;
+      --success: #0d8a5f;
+      --success-bg: #e6f7f0;
+      --warn: #c86d12;
+      --warn-bg: #fff4e5;
+      --error: #c92a2a;
+      --error-bg: #fff0f0;
+      --shadow: 0 10px 28px rgba(10, 31, 68, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 1120px;
+      padding: 16px;
+      background: linear-gradient(180deg, #e4ecf8 0%, var(--bg) 100%);
+      color: var(--navy-900);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي والهوية */
+    .header {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      border-bottom: 3px solid var(--gold-500);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-500), #c58214);
+      color: var(--navy-950);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--white);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--gold-300);
+    }
+
+    .student-hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hud-pill strong { color: var(--gold-300); }
+
+    .hud-select {
+      background: var(--navy-950);
+      color: var(--gold-300);
+      border: 1px solid var(--gold-500);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* شريط التنقل الرئيسي */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 44px;
+    }
+
+    .tab-btn:hover { background: #e8f0fc; }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--gold-300);
+      border-color: var(--navy-900);
+      box-shadow: 0 4px 12px rgba(10, 31, 68, 0.18);
+    }
+
+    /* البطاقات والشبكات */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-num { background: #e3f2fd; color: #0d47a1; }
+    .badge-alg { background: #f3e5f5; color: #4a148c; }
+    .badge-geo { background: #e8f5e9; color: #1b5e20; }
+    .badge-gold { background: #fff8e1; color: #8d5b00; border: 1px solid #ffe082; }
+    .badge-lock { background: #f1f5f9; color: #64748b; }
+
+    /* بطاقة الدرس */
+    .lesson-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky-500);
+    }
+
+    .lesson-card.locked {
+      opacity: 0.65;
+      background: #f8fafc;
+    }
+
+    .lesson-card h3 {
+      margin: 4px 0;
+      font-size: 17px;
+      color: var(--navy-900);
+    }
+
+    .progress-mini {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--success);
+    }
+
+    /* الأزرار العامة */
+    button.btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    button.btn:hover:not(:disabled) { filter: brightness(0.95); transform: translateY(-1px); }
+    button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: var(--navy-800); color: var(--white); }
+    .btn-gold { background: linear-gradient(135deg, #ffd166, var(--gold-500)); color: var(--navy-950); }
+    .btn-soft { background: #e3edf9; color: var(--navy-900); }
+    .btn-success { background: var(--success); color: var(--white); }
+
+    /* عارض الدرس التفصيلي */
+    .lesson-box {
+      background: var(--soft);
+      border-right: 4px solid var(--navy-700);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+
+    .lesson-box h4 {
+      margin: 0 0 6px;
+      color: var(--navy-800);
+      font-size: 16px;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      text-align: left;
+      background: var(--navy-950);
+      color: var(--gold-300);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 15px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .choice-btn {
+      text-align: right;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--navy-900);
+    }
+
+    .choice-btn:hover { border-color: var(--sky-500); background: #f0f7ff; }
+    .choice-btn.selected { border-color: var(--navy-800); background: #e3edf9; }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-top: 10px;
+      border-right: 5px solid var(--sky-500);
+      background: var(--soft);
+    }
+
+    .feedback.ok { background: var(--success-bg); border-right-color: var(--success); }
+    .feedback.warn { background: var(--warn-bg); border-right-color: var(--warn); }
+    .feedback.err { background: var(--error-bg); border-right-color: var(--error); }
+
+    /* لوحة الألعاب */
+    .game-arena {
+      background: radial-gradient(circle at top, #13325e, var(--navy-950));
+      color: var(--white);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(229, 169, 60, 0.4);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 660px;
+      height: auto;
+      margin: 10px auto;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .scale-visual {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .pan {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--gold-500);
+      border-radius: 14px;
+      padding: 14px 22px;
+      min-width: 170px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: right;
+    }
+
+    th {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo-badge" aria-hidden="true">◇</div>
+      <div>
+        <h1>هندسة العقول للرياضيات</h1>
+        <p>نبني الفكر قبل أن نعلّم الحساب • السنة الرابعة متوسط (BEM)</p>
+      </div>
+    </div>
+    <div class="student-hud">
+      <select id="classSelector" class="hud-select" aria-label="اختر القسم الدراسي">
+        <option value="4م1">القسم: 4م1</option>
+        <option value="4م2">القسم: 4م2</option>
+        <option value="4م3">القسم: 4م3</option>
+      </select>
+      <div class="hud-pill">المستوى: <strong id="rankName">المستكشف</strong></div>
+      <div class="hud-pill">نقاط الخبرة: <strong id="xpTotal">0 XP</strong></div>
+      <div class="hud-pill">الإتقان: <strong id="masteryTotal">0%</strong></div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+    <button type="button" class="tab-btn active" data-tab="lessons">01. دروسي والملخصات</button>
+    <button type="button" class="tab-btn" data-tab="games">02. عالم الألعاب التفاعلية</button>
+    <button type="button" class="tab-btn" data-tab="quiz">03. اختبر نفسك (المراجعة الذكية)</button>
+    <button type="button" class="tab-btn" data-tab="weakness">04. نقاط ضعفي ونتائجي</button>
+    <button type="button" class="tab-btn" data-tab="teacher">05. لوحة الأستاذ (التدرج والأقسام)</button>
+  </nav>
+
+  <!-- القسم 1: الدروس -->
+  <section id="tab-lessons">
+    <div class="card">
+      <div class="section-title">
+        <span>مقرر السنة الرابعة متوسط (حسب التقدم الفعلي للقسم <strong id="activeClassLabel">4م1</strong>)</span>
+        <span class="badge badge-gold" id="unlockedCountBadge">0 / 12 درسًا مفعّلًا</span>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">
+        يحتوي كل درس على: المكتسبات القبلية، أهداف التعلم، الشرح والقواعد، مثال محلول، أخطاء شائعة، وتمرين تطبيقي بالتصحيح الفوري.
+      </p>
+      <div id="lessonsGrid" class="grid-3"></div>
+    </div>
+
+    <div id="lessonDetailCard" class="card" hidden>
+      <div class="section-title">
+        <span id="detailTitle"></span>
+        <button type="button" class="btn btn-soft" id="closeDetailBtn">إغلاق الدرس ✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </section>
+
+  <!-- القسم 2: عالم الألعاب -->
+  <section id="tab-games" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>عالم الألعاب التعليمية — هندسة العقول</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" data-game="tiles">1. ورشة البلاط (PGCD)</button>
+          <button type="button" class="btn btn-soft" data-game="balance">2. الميزان الذكي (المعادلات)</button>
+          <button type="button" class="btn btn-soft" data-game="spotError">3. اكتشف خطأ الأستاذ</button>
+        </div>
+      </div>
+
+      <!-- اللعبة 1: ورشة البلاط -->
+      <div id="game-tiles">
+        <p><strong>الهدف:</strong> غطِّ المستطيل بأكبر بلاطات مربعة متطابقة دون قصّ أو تداخل لاكتشاف القاسم المشترك الأكبر.</p>
+        <div class="game-arena">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--gold-300); font-weight:700;">
+            <span id="tileStageLabel">المرحلة 1 من 6</span>
+            <span id="tileDimsLabel">الطول 24 سم • العرض 18 سم</span>
+          </div>
+          <canvas id="tileCanvas" width="660" height="310"></canvas>
+          <div id="tileRestLabel" style="text-align:center; font-size:14px;"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0;">
+          <button type="button" class="btn btn-soft" id="tileMinus">−</button>
+          <input type="range" id="tileSlider" min="1" max="18" value="4" style="flex:1; min-width:160px; accent-color:var(--navy-800); direction:ltr;">
+          <button type="button" class="btn btn-soft" id="tilePlus">+</button>
+          <strong id="tileSizeOut" style="min-width:65px; text-align:center;">4 سم</strong>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" id="tileHintBtn">تلميح متدرج</button>
+          <button type="button" class="btn btn-gold" id="tileCheckBtn" style="flex:1;">تحقّق من اختياري</button>
+        </div>
+        <div id="tileFeedback" class="feedback">حرّك المؤشر لاختيار طول ضلع البلاطة ثم اضغط «تحقّق من اختياري».</div>
+      </div>
+
+      <!-- اللعبة 2: الميزان الذكي -->
+      <div id="game-balance" hidden>
+        <p><strong>الهدف:</strong> حافظ على توازن كفّتي الميزان لإيجاد قيمة المجهول <bdi dir="ltr">x</bdi> في المعادلة.</p>
+        <div class="game-arena">
+          <div style="text-align:center; color:var(--gold-300); font-weight:700;" id="balLevelLabel">التحدي 1 من 5</div>
+          <div class="scale-visual">
+            <div class="pan" id="balLeftPan">2x + 4</div>
+            <div style="font-size:28px; color:var(--gold-300);">⚖️ =</div>
+            <div class="pan" id="balRightPan">14</div>
+          </div>
+          <div style="text-align:center; font-size:14px; color:#dbeafe;" id="balHintLine">طبّق نفس العملية على الطرفين لعزل x.</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0;">
+          <label for="balAnswerInput"><strong>قيمة <bdi dir="ltr">x =</bdi></strong></label>
+          <input type="number" id="balAnswerInput" style="width:120px; padding:10px; border-radius:10px; border:1px solid var(--border); font-size:16px; direction:ltr; text-align:center;">
+          <button type="button" class="btn btn-gold" id="balCheckBtn">تحقّق من التوازن</button>
+          <button type="button" class="btn btn-soft" id="balNextBtn">التحدي التالي</button>
+        </div>
+        <div id="balFeedback" class="feedback">أدخل قيمة x التي تجعل الكفّتين متساويتين.</div>
+      </div>
+
+      <!-- اللعبة 3: اكتشف خطأ الأستاذ -->
+      <div id="game-spotError" hidden>
+        <p><strong>الهدف:</strong> يعرض الأستاذ حلاً مقترحًا يتضمّن خطأً شائعًا يقع فيه التلاميذ. اكتشف موضع الخطأ واختر التصحيح السليم (+15 XP).</p>
+        <div class="lesson-box">
+          <h4 id="errTitle">الحالة 1</h4>
+          <p id="errStatement"></p>
+          <div class="math-ltr" id="errWrongWork"></div>
+        </div>
+        <div id="errChoices" class="choice-list"></div>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button type="button" class="btn btn-gold" id="errCheckBtn">تأكيد التصحيح</button>
+          <button type="button" class="btn btn-soft" id="errNextBtn">الحالة التالية</button>
+        </div>
+        <div id="errFeedback" class="feedback">اختر التعليل الصحيح للخطأ المرتكب في الحل أعلاه.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 3: اختبر نفسك (المراجعة الذكية وفق الفصول) -->
+  <section id="tab-quiz" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>المراجعة الذكية حسب الفصل الدراسي والتقدّم الفعلي</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="semesterSelect" class="hud-select" style="background:var(--navy-900);">
+            <option value="1">الفصل الأول (100% ف1)</option>
+            <option value="2">الفصل الثاني (30% ف1 + 70% ف2)</option>
+            <option value="3">الفصل الثالث (25% ف1 + 25% ف2 + 50% ف3)</option>
+          </select>
+          <button type="button" class="btn btn-gold" id="newQuestionBtn">سؤال جديد</button>
+        </div>
+      </div>
+      <p id="quizScopeNote" style="color:var(--muted); margin-top:0;"></p>
+      <div id="quizBox" class="lesson-box"></div>
+      <div id="quizChoices" class="choice-list"></div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <button type="button" class="btn btn-primary" id="submitQuizBtn">تحقّق من الإجابة</button>
+      </div>
+      <div id="quizFeedback" class="feedback">اختر إجابة ثم اضغط «تحقّق من الإجابة».</div>
+    </div>
+  </section>
+
+  <!-- القسم 4: نقاط الضعف والنتائج -->
+  <section id="tab-weakness" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>تحليل الإتقان العلمي ونقاط الضعف للتلميذ</span>
+        <button type="button" class="btn btn-soft" id="exportCsvBtn">تصدير التقرير (Excel / CSV)</button>
+      </div>
+      <p style="color:var(--muted); margin-top:0;">
+        يتم الفصل بين نقاط اللعب (XP) ونسبة الإتقان العلمي لكل درس، مع اقتراح مراجعة مركّزة للدروس التي تقل نسبة إتقانها عن 70%.
+      </p>
+      <div id="reviewPlanBox" class="feedback warn" style="margin-bottom:14px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الدرس</th>
+              <th>الميدان</th>
+              <th>الفصل</th>
+              <th>الإجابات الصحيحة</th>
+              <th>المحاولات</th>
+              <th>نسبة الإتقان</th>
+              <th>الحالة التربوية</th>
+            </tr>
+          </thead>
+          <tbody id="masteryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 5: لوحة الأستاذ -->
+  <section id="tab-teacher" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>لوحة تحكم الأستاذ ربوح جلول — ضبط التدرج السنوي والأقسام</span>
+        <button type="button" class="btn btn-soft" id="resetAllDataBtn">تصفير بيانات التجربة المحلية</button>
+      </div>
+      <p style="color:var(--muted); margin-top:0;">
+        حدّد الدروس التي قدّمتها فعليًا لكل قسم (<bdi dir="ltr">4م1، 4م2، 4م3</bdi>). لن يظهر للتلميذ أي سؤال حول درس غير مفعّل لقسمه.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="lesson-box">
+          <h4>القسم المحدد حاليًا: <span id="teacherClassName">4م1</span></h4>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="btn btn-primary" id="enableAllLessonsBtn">تفعيل جميع الدروس</button>
+            <button type="button" class="btn btn-soft" id="enableTerm1OnlyBtn">تفعيل الفصل الأول فقط</button>
+          </div>
+        </div>
+        <div class="lesson-box">
+          <h4>نسب المراجعة الذكية حسب الفصول (قابلة للتعديل)</h4>
+          <div style="font-size:14px; display:grid; gap:6px;">
+            <div>الفصل 1: <strong>100%</strong> من دروس الفصل الأول المنجزة.</div>
+            <div>
+              الفصل 2:
+              ف1 <input type="number" id="wT2S1" value="30" min="0" max="100" style="width:58px;">% +
+              ف2 <input type="number" id="wT2S2" value="70" min="0" max="100" style="width:58px;">%
+            </div>
+            <div>
+              الفصل 3:
+              ف1 <input type="number" id="wT3S1" value="25" min="0" max="100" style="width:54px;">% +
+              ف2 <input type="number" id="wT3S2" value="25" min="0" max="100" style="width:54px;">% +
+              ف3 <input type="number" id="wT3S3" value="50" min="0" max="100" style="width:54px;">%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="teacherLessonsChecklist" class="grid-2"></div>
+    </div>
+  </section>
+
+  <footer>
+    الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات (الإصدار التجريبي V0.3)
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mg.bem.v03.platform";
+
+      // مستويات التحفيز الثمانية كما وردت في الوثيقة المرجعية
+      const RANKS = [
+        { minXp: 0, name: "المستكشف" },
+        { minXp: 40, name: "المجتهد" },
+        { minXp: 90, name: "المتميز" },
+        { minXp: 150, name: "المفكر" },
+        { minXp: 230, name: "العبقري" },
+        { minXp: 320, name: "الخبير" },
+        { minXp: 420, name: "عالم الرياضيات" },
+        { minXp: 550, name: "أسطورة الرياضيات" }
+      ];
+
+      // بنك دروس السنة الرابعة متوسط (12 وحدة تغطي محاور الوثيقة)
+      const LESSONS = [
+        {
+          id: "pgcd",
+          title: "القاسم المشترك الأكبر (PGCD) والكسور",
+          domain: "أنشطة عددية",
+          semester: 1,
+          prereq: "قابلية القسمة، قواسم عدد طبيعي، تبسيط الكسور.",
+          objectives: "إيجاد PGCD لعددين طبيعيين بخوارزمية إقليدس، التعرف على عددين أوليين فيما بينهما، واختزال كسر.",
+          summary: "PGCD(a, b) هو أكبر قاسم مشترك للعددين الطبيعيين غير المعدومين a و b. إذا كان PGCD(a, b) = 1 نقول إن a و b أوليان فيما بينهما، ويكون الكسر a/b غير قابل للاختزال.",
+          rules: "خوارزمية إقليدس: نقسم العدد الأكبر على الأصغر، ثم نقسم المقسوم عليه على الباقي حتى نحصل على باقٍ معدوم. آخر باقٍ غير معدوم هو PGCD.",
+          example: "أوجد PGCD(72, 48) ثم اختزل 72/48:\n72 = 48 × 1 + 24\n48 = 24 × 2 + 0\nإذن PGCD(72, 48) = 24، ومنه 72/48 = (72÷24)/(48÷24) = 3/2.",
+          commonError: "التوقف عند أول باقٍ أو اعتبار حاصل القسمة الأخير هو PGCD بدل آخر باقٍ غير معدوم.",
+          question: "ما هو القاسم المشترك الأكبر للعددين 56 و 40؟",
+          choices: ["8", "4", "16", "20"],
+          correctIndex: 0,
+          explanation: "56 = 40 × 1 + 16 ، ثم 40 = 16 × 2 + 8 ، ثم 16 = 8 × 2 + 0. آخر باقٍ غير معدوم هو 8."
+        },
+        {
+          id: "powers",
+          title: "القوى ذات أسس صحيحة نسبية",
+          domain: "أنشطة عددية",
+          semester: 1,
+          prereq: "قوى العدد 10 وقواعد الحساب على القوى في الثالثة متوسط.",
+          objectives: "تطبيق قواعد الحساب على القوى والكتابة العلمية للأعداد.",
+          summary: "الكتابة العلمية لعدد عشري غير معدوم هي كتابته على الشكل a × 10^n حيث 1 ≤ |a| < 10 و n عدد صحيح نسبي.",
+          rules: "a^m × a^n = a^(m+n)  |  a^m / a^n = a^(m-n)  |  (a^m)^n = a^(m×n)  |  a^(-n) = 1 / a^n",
+          example: "اكتب العدد A = 0.0045 × 10^5 كتابة علمية:\nA = 4.5 × 10^(-3) × 10^5 = 4.5 × 10^2.",
+          commonError: "نسيان طرح الأسس عند القسمة أو كتابة عدد برقمين قبل الفاصلة في الكتابة العلمية (مثل 45 × 10^1).",
+          question: "ما هي الكتابة العلمية للعدد 0.00072 ؟",
+          choices: ["7.2 × 10^(-4)", "72 × 10^(-5)", "7.2 × 10^4", "0.72 × 10^(-3)"],
+          correctIndex: 0,
+          explanation: "نزيح الفاصلة 4 مراتب إلى اليمين لنحصل على 7.2، فتكون القوة 10^(-4)."
+        },
+        {
+          id: "roots",
+          title: "الجذور التربيعية والحساب عليها",
+          domain: "أنشطة عددية",
+          semester: 1,
+          prereq: "مربع عدد موجب، القاسم المشترك الأكبر.",
+          objectives: "تبسيط عبارات تتضمن جذورًا تربيعية، وحل المعادلة x² = a، وجعل مقام نسبة عددًا ناطقًا.",
+          summary: "من أجل كل عدد موجب a، الجذر التربيعي لـ a (يُرمز له √a) هو العدد الموجب الذي مربعه يساوي a.",
+          rules: "√(a × b) = √a × √b  |  √(a / b) = √a / √b  |  (√a)² = a  |  a / √b = (a√b) / b",
+          example: "بسّط العبارة B = √50 + √18:\nB = √(25×2) + √(9×2) = 5√2 + 3√2 = 8√2.",
+          commonError: "الاعتقاد بأن √(a + b) = √a + √b (مثال خاطئ شائع: √9 + √16 ≠ √25).",
+          question: "ما هو التبسيط الصحيح للعبارة √75 - √12 ؟",
+          choices: ["3√3", "√63", "5√3", "2√3"],
+          correctIndex: 0,
+          explanation: "√75 = √(25×3) = 5√3 و √12 = √(4×3) = 2√3، إذن 5√3 - 2√3 = 3√3."
+        },
+        {
+          id: "pythagoras",
+          title: "مبرهنة فيثاغورس وعكسها",
+          domain: "أنشطة هندسية",
+          semester: 1,
+          prereq: "المثلث القائم، الوتر، حساب الجذر التربيعي.",
+          objectives: "حساب طول ضلع في مثلث قائم، وإثبات أن مثلثًا قائم باستعمال المبرهنة العكسية.",
+          summary: "في مثلث قائم، مربع طول الوتر يساوي مجموع مربعي طولي الضلعين القائمين.",
+          rules: "إذا كان ABC قائمًا في A فإن: BC² = AB² + AC². والعكس: إذا تحقق BC² = AB² + AC² فإن المثلث قائم في A.",
+          example: "ABC مثلث قائم في A حيث AB = 6 cm و AC = 8 cm:\nBC² = 6² + 8² = 36 + 64 = 100 ومنه BC = √100 = 10 cm.",
+          commonError: "جمع مربع الوتر مع مربع ضلع قائم عند البحث عن ضلع قائم بدل الطرح (AB² = BC² - AC²).",
+          question: "مثلث EFG قائم في E حيث FG = 13 cm (الوتر) و EF = 5 cm. ما طول EG؟",
+          choices: ["12 cm", "8 cm", "18 cm", "√194 cm"],
+          correctIndex: 0,
+          explanation: "EG² = FG² - EF² = 13² - 5² = 169 - 25 = 144، إذن EG = 12 cm."
+        },
+        {
+          id: "thales",
+          title: "مبرهنة طالس وعكسها",
+          domain: "أنشطة هندسية",
+          semester: 1,
+          prereq: "تناسبية الأطوال، التوازي، الرابع المتناسب.",
+          objectives: "حساب أطوال باستعمال التوازي، وإثبات توازي مستقيمين باستعمال عكس مبرهنة طالس.",
+          summary: "إذا قطع مستقيمان متوازيان مستقيمين متقاطعين، فإنهما يحدّدان قطعًا متناسبة الأطوال.",
+          rules: "في مثلث ABC حيث M ∈ (AB) و N ∈ (AC): إذا كان (MN) // (BC) فإن AM/AB = AN/AC = MN/BC.",
+          example: "إذا كان AM = 3, AB = 9 و AN = 4 مع (MN)//(BC)، فإن 3/9 = 4/AC ومنه AC = 12.",
+          commonError: "عدم التحقق من ترتيب النقط على استقامة واحدة عند تطبيق عكس مبرهنة طالس.",
+          question: "في المثلث ABC، النقطة M من [AB] و N من [AC] بحيث (MN)//(BC). إذا كان AM = 4 و AB = 10 و BC = 15، فما طول MN؟",
+          choices: ["6", "7.5", "5", "4"],
+          correctIndex: 0,
+          explanation: "AM/AB = MN/BC أي 4/10 = MN/15، ومنه MN = (4 × 15) / 10 = 6."
+        },
+        {
+          id: "trig",
+          title: "النسب المثلثية في المثلث القائم",
+          domain: "أنشطة هندسية",
+          semester: 2,
+          prereq: "المثلث القائم، الوتر، الضلع المجاور والمقابل لزاوية حادة.",
+          objectives: "حساب جيب وجيب تمام وظل زاوية حادة واستعمالها لحساب أطوال وزوايا.",
+          summary: "في مثلث قائم، النسب المثلثية لزاوية حادة α تربط بين قياس الزاوية وأطوال أضلاع المثلث.",
+          rules: "cos(α) = المجاور / الوتر  |  sin(α) = المقابل / الوتر  |  tan(α) = المقابل / المجاور  |  cos²(α) + sin²(α) = 1",
+          example: "في مثلث قائم، الوتر 10 cm والضلع المجاور للزاوية α هو 8 cm: cos(α) = 8/10 = 0.8.",
+          commonError: "الخلط بين الضلع المقابل والضلع المجاور للزاوية الحادة المدروسة.",
+          question: "في مثلث قائم، طول الضلع المقابل لزاوية حادة α هو 3 cm وطول الوتر 5 cm. ما قيمة sin(α)؟",
+          choices: ["0.6", "0.8", "0.75", "1.66"],
+          correctIndex: 0,
+          explanation: "sin(α) = المقابل / الوتر = 3 / 5 = 0.6."
+        },
+        {
+          id: "algebra",
+          title: "الحساب الحرفي والمتطابقات الشهيرة والتحليل",
+          domain: "الحساب الحرفي والدوال",
+          semester: 2,
+          prereq: "النشر والتوزيع، التبسيط، العامل المشترك.",
+          objectives: "نشر وتبسيط عبارات جبرية باستعمال المتطابقات الشهيرة، وتحليل عبارات إلى جداء عاملين.",
+          summary: "النشر هو تحويل جداء إلى مجموع جبري، والتحليل هو العملية العكسية أي تحويل مجموع جبري إلى جداء عاملين.",
+          rules: "(a + b)² = a² + 2ab + b²  |  (a - b)² = a² - 2ab + b²  |  (a + b)(a - b) = a² - b²",
+          example: "حلّل العبارة E = x² - 9:\nE = x² - 3² = (x - 3)(x + 3).",
+          commonError: "كتابة (a + b)² = a² + b² ونسيان الحد الأوسط 2ab.",
+          question: "ما هو النشر الصحيح للعبارة (x - 4)² ؟",
+          choices: ["x² - 8x + 16", "x² - 16", "x² + 8x + 16", "x² - 4x + 16"],
+          correctIndex: 0,
+          explanation: "(x - 4)² = x² - 2(x)(4) + 4² = x² - 8x + 16."
+        },
+        {
+          id: "equations",
+          title: "المعادلات والمتراجحات من الدرجة الأولى",
+          domain: "الحساب الحرفي والدوال",
+          semester: 2,
+          prereq: "الحساب الحرفي، المتباينات، تمثيل الأعداد على مستقيم مدرج.",
+          objectives: "حل معادلة جداء معدوم، وحل متراجحة من الدرجة الأولى وتمثيل حلولها بيانيًا.",
+          summary: "جداء عاملين معدوم يعني أن أحد العاملين على الأقل معدوم. عند ضرب أو قسمة طرفي متراجحة على عدد سالب نعكس اتجاه المتباينة.",
+          rules: "A × B = 0 ⇔ A = 0 أو B = 0  |  إذا كان k < 0 و a < b فإن k·a > k·b",
+          example: "حل المتراجحة -2x > 6:\nنقسم على -2 (عدد سالب) فنعكس الاتجاه: x < -3.",
+          commonError: "نسيان عكس اتجاه المتراجحة عند القسمة على عدد سالب.",
+          question: "ما هي حلول المعادلة (x - 3)(2x + 4) = 0 ؟",
+          choices: ["3 و -2", "-3 و 2", "3 و 2", "-3 و -2"],
+          correctIndex: 0,
+          explanation: "إما x - 3 = 0 أي x = 3، أو 2x + 4 = 0 أي 2x = -4 ومنه x = -2."
+        },
+        {
+          id: "systems",
+          title: "جملة معادلتين من الدرجة الأولى بمجهولين",
+          domain: "الحساب الحرفي والدوال",
+          semester: 2,
+          prereq: "حل معادلة من الدرجة الأولى، التعويض.",
+          objectives: "حل جملة معادلتين جبريًا (بالتعويض أو بالجمع) وترييض مشكلات.",
+          summary: "حل جملة معادلتين هو إيجاد الثنائية (x ; y) التي تحقق المعادلتين في آنٍ واحد.",
+          rules: "طريقة التعويض: نعبّر عن أحد المجهولين بدلالة الآخر من إحدى المعادلتين ونعوّض في الثانية.",
+          example: "حل الجملة: x + y = 10 و x - y = 2.\nبجمع المعادلتين: 2x = 12 ⇒ x = 6، وبالتعويض: y = 4. الحل هو (6 ; 4).",
+          commonError: "إيجاد قيمة x فقط ونسيان حساب قيمة y أو عكس ترتيب الثنائية (x ; y).",
+          question: "ما هو حل الجملة: x + y = 9 و x - y = 3 ؟",
+          choices: ["(6 ; 3)", "(3 ; 6)", "(5 ; 4)", "(7 ; 2)"],
+          correctIndex: 0,
+          explanation: "بجمع المعادلتين: 2x = 12 ⇒ x = 6، ومنه 6 + y = 9 ⇒ y = 3."
+        },
+        {
+          id: "functions",
+          title: "الدالة الخطية والدالة التآلفية",
+          domain: "الحساب الحرفي والدوال",
+          semester: 3,
+          prereq: "التناسبية، المعلم المتعامد والمتجانس، حل المعادلات.",
+          objectives: "تعيين صورة عدد أو سابقة عدد بدالة خطية أو تآلفية، والتمثيل البياني لهما.",
+          summary: "الدالة الخطية من الشكل f(x) = ax ويمثلها مستقيم يمر بالمبدأ. الدالة التآلفية من الشكل g(x) = ax + b.",
+          rules: "معامل التوجيه لدالة تآلفية: a = [g(x₂) - g(x₁)] / (x₂ - x₁)",
+          example: "لتكن f(x) = 3x - 2. صورة 4 هي f(4) = 3(4) - 2 = 10.",
+          commonError: "الخلط بين حساب الصورة (تعويض x) وحساب السابقة (حل المعادلة f(x) = y).",
+          question: "لتكن الدالة التآلفية f(x) = 2x + 5. ما هي سابقة العدد 11 بهذه الدالة؟",
+          choices: ["3", "27", "8", "6"],
+          correctIndex: 0,
+          explanation: "نحل المعادلة 2x + 5 = 11 ⇒ 2x = 6 ⇒ x = 3."
+        },
+        {
+          id: "statistics",
+          title: "الإحصاء (التكرارات، المتوسط، الوسيط، المدى)",
+          domain: "الحساب الحرفي والدوال",
+          semester: 3,
+          prereq: "قراءة الجداول الإحصائية، النسب المئوية، الترتيب.",
+          objectives: "حساب التكرار المجمع المتزايد والنازل، المتوسط المتوازن، الوسيط، والمدى لسلسلة إحصائية.",
+          summary: "المدى هو الفرق بين أكبر قيمة وأصغر قيمة في السلسلة. الوسيط يقسم السلسلة المرتبة إلى مجموعتين لهما نفس التكرار.",
+          rules: "المدى = X_max - X_min  |  المتوسط المتوازن = مجموع (القيمة × التكرار) / التكرار الكلي",
+          example: "للقيم المرتبة: 8، 10، 12، 15، 19، الوسيط هو القيمة الوسطى 12، والمدى هو 19 - 8 = 11.",
+          commonError: "تحديد الوسيط دون ترتيب قيم السلسلة تصاعديًا أو تنازليًا أولًا.",
+          question: "ما هو وسيط السلسلة المرتبة: 7 ، 9 ، 11 ، 14 ، 18 ؟",
+          choices: ["11", "11.8", "9", "14"],
+          correctIndex: 0,
+          explanation: "عدد القيم فردي (5 قيم) ومرتبة تصاعديًا، فالقيمة الوسطى هي الثالثة أي 11."
+        },
+        {
+          id: "space3d",
+          title: "الهندسة في الفضاء (الكرة والجلّة)",
+          domain: "أنشطة هندسية",
+          semester: 3,
+          prereq: "مساحة القرص، محيط الدائرة، مبرهنة فيثاغورس.",
+          objectives: "حساب مساحة الكرة وحجم الجلّة، والتعرف على مقطع كرة بمستوٍ.",
+          summary: "الكرة هي السطح الخارجي، أما الجلّة فهي المجسم المملوء. مقطع كرة بمستوٍ هو دائرة.",
+          rules: "مساحة الكرة: A = 4πR²  |  حجم الجلّة: V = (4/3)πR³",
+          example: "كرة نصف قطرها R = 3 cm: مساحتها A = 4π(3²) = 36π cm².",
+          commonError: "الخلط بين قانون مساحة الكرة (4πR²) وقانون حجم الجلّة ((4/3)πR³).",
+          question: "ما هي مساحة كرة نصف قطرها R = 5 cm بدلالة π ؟",
+          choices: ["100π cm²", "20π cm²", "500π/3 cm²", "25π cm²"],
+          correctIndex: 0,
+          explanation: "A = 4 × π × R² = 4 × π × 25 = 100π cm²."
+        }
+      ];
+
+      // بيانات لعبة ورشة البلاط
+      const TILE_LEVELS = [[24, 18], [35, 21], [42, 30], [56, 40], [72, 48], [65, 39]];
+
+      // بيانات لعبة الميزان الذكي
+      const BALANCE_LEVELS = [
+        { left: "2x + 4", right: "14", x: 5, hint: "اطرح 4 من الطرفين ثم اقسم على 2." },
+        { left: "3x - 5", right: "16", x: 7, hint: "أضف 5 إلى الطرفين لتحصل على 3x = 21." },
+        { left: "4x + 2", right: "2x + 10", x: 4, hint: "اطرح 2x من الطرفين ثم اطرح 2." },
+        { left: "5x - 3", right: "2x + 12", x: 5, hint: "اجمع الحدود المتشابهة: 3x = 15." },
+        { left: "2(x + 3)", right: "18", x: 6, hint: "اقسم الطرفين على 2 أو انشر القوس أولًا." }
+      ];
+
+      // بيانات لعبة اكتشف خطأ الأستاذ
+      const ERROR_CASES = [
+        {
+          title: "الحالة 1 — الحساب على الجذور التربيعية",
+          statement: "طلب الأستاذ تبسيط العبارة √9 + √16 فكُتب الحل التالي:",
+          work: "√9 + √16 = √(9 + 16) = √25 = 5",
+          choices: [
+            "الخطأ في جمع ما تحت الجذرين؛ الصواب: √9 + √16 = 3 + 4 = 7.",
+            "الحل صحيح تمامًا لأن الجذر يتوزع على الجمع.",
+            "الخطأ في حساب √25؛ الصواب هو 12.5."
+          ],
+          correct: 0,
+          explain: "الجذر التربيعي يتوزع على الضرب والقسمة فقط، ولا يتوزع على الجمع والطرح."
+        },
+        {
+          title: "الحالة 2 — المتطابقات الشهيرة",
+          statement: "نشر أحد التلاميذ العبارة (x + 5)² كما يلي:",
+          work: "(x + 5)² = x² + 25",
+          choices: [
+            "نسي الحد الأوسط 2ab؛ الصواب: x² + 10x + 25.",
+            "الخطأ في مربع 5؛ الصواب x² + 10.",
+            "كان يجب أن تكون الإشارة سالبة: x² - 25."
+          ],
+          correct: 0,
+          explain: "حسب المتطابقة الأولى: (a + b)² = a² + 2ab + b² = x² + 2(x)(5) + 5² = x² + 10x + 25."
+        },
+        {
+          title: "الحالة 3 — حل المتراجحات",
+          statement: "حلّ تلميذ المتراجحة -3x ≥ 12 بهذه الطريقة:",
+          work: "-3x ≥ 12  ⇒  x ≥ 12 / (-3)  ⇒  x ≥ -4",
+          choices: [
+            "نسي عكس اتجاه المتراجحة عند القسمة على عدد سالب؛ الصواب: x ≤ -4.",
+            "القسمة خاطئة؛ الصواب x ≥ 4.",
+            "لا يجوز القسمة في المتراجحات أبدًا."
+          ],
+          correct: 0,
+          explain: "عند ضرب أو قسمة طرفي متراجحة على عدد سالب تمامًا (-3)، ينعكس اتجاه المتباينة من ≥ إلى ≤."
+        }
+      ];
+
+      // الحالة المحفوظة محليًا
+      let state = {
+        activeClass: "4م1",
+        xp: 0,
+        classEnabledLessons: {
+          "4م1": LESSONS.map((l) => l.id),
+          "4م2": ["pgcd", "powers", "roots", "pythagoras", "thales"],
+          "4م3": ["pgcd", "powers", "roots"]
+        },
+        lessonProgress: {}, // { [lessonId]: { correct: 0, attempts: 0 } }
+        tileStage: 0,
+        balanceStage: 0,
+        errorStage: 0
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === "object") {
+            state = { ...state, ...saved };
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getLessonStat(id) {
+        if (!state.lessonProgress[id]) {
+          state.lessonProgress[id] = { correct: 0, attempts: 0 };
+        }
+        return state.lessonProgress[id];
+      }
+
+      function getLessonMastery(id) {
+        const st = getLessonStat(id);
+        if (st.attempts === 0) return 0;
+        return Math.round((st.correct / st.attempts) * 100);
+      }
+
+      function getOverallMastery() {
+        const enabled = state.classEnabledLessons[state.activeClass] || [];
+        if (enabled.length === 0) return 0;
+        let sum = 0;
+        for (const id of enabled) {
+          sum += getLessonMastery(id);
+        }
+        return Math.round(sum / enabled.length);
+      }
+
+      function getRank(xp) {
+        let current = RANKS[0].name;
+        for (const r of RANKS) {
+          if (xp >= r.minXp) current = r.name;
+        }
+        return current;
+      }
+
+      function updateHeaderHUD() {
+        el("classSelector").value = state.activeClass;
+        el("activeClassLabel").textContent = state.activeClass;
+        el("teacherClassName").textContent = state.activeClass;
+        el("xpTotal").textContent = `${state.xp} XP`;
+        el("rankName").textContent = getRank(state.xp);
+        el("masteryTotal").textContent = `${getOverallMastery()}%`;
+      }
+
+      // 1. عرض بطاقات الدروس
+      function renderLessonsGrid() {
+        const enabled = new Set(state.classEnabledLessons[state.activeClass] || []);
+        el("unlockedCountBadge").textContent = `${enabled.size} / ${LESSONS.length} درسًا مفعّلًا`;
+
+        const grid = el("lessonsGrid");
+        grid.innerHTML = "";
+
+        LESSONS.forEach((lesson, idx) => {
+          const isUnlocked = enabled.has(lesson.id);
+          const mastery = getLessonMastery(lesson.id);
+          const domainClass =
+            lesson.domain === "أنشطة عددية"
+              ? "badge-num"
+              : lesson.domain === "أنشطة هندسية"
+              ? "badge-geo"
+              : "badge-alg";
+
+          const card = document.createElement("div");
+          card.className = "lesson-card" + (isUnlocked ? "" : " locked");
+          card.innerHTML = `
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <span class="badge ${domainClass}">${lesson.domain}</span>
+                <span class="badge ${isUnlocked ? "badge-gold" : "badge-lock"}">
+                  ${isUnlocked ? `الفصل ${lesson.semester}` : "غير مبرمج بعد لهذا القسم"}
+                </span>
+              </div>
+              <h3>${idx + 1}. ${lesson.title}</h3>
+              <div style="font-size:13px; color:var(--muted);">نسبة الإتقان: <strong>${mastery}%</strong></div>
+              <progress class="progress-mini" max="100" value="${mastery}"></progress>
+            </div>
+            <button type="button" class="btn ${isUnlocked ? "btn-primary" : "btn-soft"}" ${isUnlocked ? "" : "disabled"}>
+              ${isUnlocked ? "فتح الدرس والتدريب" : "بانتظار تقديم الأستاذ"}
+            </button>
+          `;
+
+          if (isUnlocked) {
+            card.querySelector("button").addEventListener("click", () => openLessonDetail(lesson));
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      function openLessonDetail(lesson) {
+        const detailCard = el("lessonDetailCard");
+        detailCard.hidden = false;
+        el("detailTitle").textContent = lesson.title;
+
+        let selectedChoice = null;
+        el("detailBody").innerHTML = `
+          <div class="lesson-box">
+            <h4>1. المكتسبات القبلية وأهداف التعلم</h4>
+            <p><strong>المكتسبات القبلية:</strong> ${lesson.prereq}</p>
+            <p><strong>أهداف التعلم:</strong> ${lesson.objectives}</p>
+          </div>
+          <div class="lesson-box">
+            <h4>2. الملخص والقواعد الأساسية</h4>
+            <p>${lesson.summary}</p>
+            <div class="math-ltr">${lesson.rules}</div>
+          </div>
+          <div class="lesson-box">
+            <h4>3. مثال محلول + خطأ شائع يجب تجنّبه</h4>
+            <div class="math-ltr">${lesson.example.replace(/\n/g, "<br>")}</div>
+            <p style="color:var(--warn); margin-bottom:0;"><strong>⚠️ خطأ شائع:</strong> ${lesson.commonError}</p>
+          </div>
+          <div class="lesson-box" style="border-right-color: var(--gold-500);">
+            <h4>4. تمرين تطبيقي فوري (+10 XP)</h4>
+            <p><strong>${lesson.question}</strong></p>
+            <div id="lessonChoices" class="choice-list"></div>
+            <button type="button" class="btn btn-gold" id="checkLessonExerciseBtn">تحقّق من الحل</button>
+            <div id="lessonExerciseFeedback" class="feedback">اختر الإجابة الصحيحة ثم اضغط «تحقّق من الحل».</div>
+          </div>
+        `;
+
+        const choicesBox = el("lessonChoices");
+        lesson.choices.forEach((ch, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.innerHTML = `<bdi dir="ltr">${ch}</bdi>`;
+          btn.addEventListener("click", () => {
+            selectedChoice = idx;
+            choicesBox.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          choicesBox.appendChild(btn);
+        });
+
+        el("checkLessonExerciseBtn").addEventListener("click", () => {
+          const fb = el("lessonExerciseFeedback");
+          if (selectedChoice === null) {
+            fb.className = "feedback warn";
+            fb.textContent = "يرجى اختيار إحدى الإجابات أولًا.";
+            return;
+          }
+          const st = getLessonStat(lesson.id);
+          st.attempts += 1;
+          if (selectedChoice === lesson.correctIndex) {
+            st.correct += 1;
+            state.xp += 10;
+            fb.className = "feedback ok";
+            fb.innerHTML = `<strong>أحسنت! (+10 XP)</strong> ${lesson.explanation}`;
+          } else {
+            fb.className = "feedback err";
+            fb.innerHTML = `<strong>إجابة غير صحيحة:</strong> ${lesson.explanation}`;
+          }
+          saveState();
+          updateHeaderHUD();
+          renderLessonsGrid();
+          renderMasteryTable();
+        });
+
+        detailCard.scrollIntoView({ behavior: "smooth" });
+      }
+
+      el("closeDetailBtn").addEventListener("click", () => {
+        el("lessonDetailCard").hidden = true;
+      });
+
+      // 2. اللعبة 1: ورشة البلاط
+      let tileHintLevel = 0;
+      let tileSolved = false;
+
+      function getPGCD(a, b) {
+        let m = a, n = b;
+        const steps = [];
+        while (n !== 0) {
+          steps.push(`${m} = ${n} × ${Math.floor(m / n)} + ${m % n}`);
+          [m, n] = [n, m % n];
+        }
+        return { gcd: m, steps };
+      }
+
+      function drawTileGame() {
+        const idx = Math.min(state.tileStage, TILE_LEVELS.length - 1);
+        const [a, b] = TILE_LEVELS[idx];
+        const slider = el("tileSlider");
+        slider.max = b;
+        const s = Math.max(1, Math.min(b, parseInt(slider.value, 10) || 1));
+        el("tileSizeOut").textContent = `${s} سم`;
+        el("tileStageLabel").textContent =
+          state.tileStage >= TILE_LEVELS.length ? "اكتملت ورشة البلاط" : `المرحلة ${idx + 1} من ${TILE_LEVELS.length}`;
+        el("tileDimsLabel").textContent = `الطول ${a} سم • العرض ${b} سم`;
+
+        const canvas = el("tileCanvas");
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const scale = Math.min((canvas.width - 60) / a, (canvas.height - 50) / b);
+        const rw = a * scale;
+        const rh = b * scale;
+        const ox = (canvas.width - rw) / 2;
+        const oy = (canvas.height - rh) / 2;
+
+        ctx.fillStyle = "rgba(255, 107, 107, 0.28)";
+        ctx.fillRect(ox, oy, rw, rh);
+
+        const cols = Math.floor(a / s);
+        const rows = Math.floor(b / s);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            ctx.fillStyle = (r + c) % 2 === 0 ? "#38b2ac" : "#81e6d9";
+            ctx.fillRect(ox + c * s * scale, oy + r * s * scale, s * scale - 1.5, s * scale - 1.5);
+          }
+        }
+        ctx.strokeStyle = "#ffe08a";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ox, oy, rw, rh);
+
+        const remA = a % s;
+        const remB = b % s;
+        el("tileRestLabel").textContent =
+          remA === 0 && remB === 0
+            ? `تغطية كاملة • ${cols * rows} بلاطة مربعة ضلعها ${s} سم`
+            : `مساحة متبقية • طولًا ${remA} سم، عرضًا ${remB} سم`;
+      }
+
+      el("tileSlider").addEventListener("input", drawTileGame);
+      el("tileMinus").addEventListener("click", () => {
+        el("tileSlider").stepDown();
+        drawTileGame();
+      });
+      el("tilePlus").addEventListener("click", () => {
+        el("tileSlider").stepUp();
+        drawTileGame();
+      });
+
+      el("tileHintBtn").addEventListener("click", () => {
+        const idx = Math.min(state.tileStage, TILE_LEVELS.length - 1);
+        const [a, b] = TILE_LEVELS[idx];
+        const { steps } = getPGCD(a, b);
+        tileHintLevel += 1;
+        const fb = el("tileFeedback");
+        fb.className = "feedback warn";
+        if (tileHintLevel === 1) {
+          fb.textContent = `تلميح 1: ابحث عن عدد يقسم الطول (${a}) والعرض (${b}) معًا دون باقٍ.`;
+        } else {
+          fb.innerHTML = `تلميح 2 (خوارزمية إقليدس): <div class="math-ltr">${steps.join("<br>")}</div>`;
+        }
+      });
+
+      el("tileCheckBtn").addEventListener("click", () => {
+        if (state.tileStage >= TILE_LEVELS.length) {
+          state.tileStage = 0;
+          tileSolved = false;
+          tileHintLevel = 0;
+          saveState();
+          drawTileGame();
+          el("tileCheckBtn").textContent = "تحقّق من اختياري";
+          return;
+        }
+        const [a, b] = TILE_LEVELS[state.tileStage];
+        const { gcd, steps } = getPGCD(a, b);
+        if (tileSolved) {
+          state.tileStage += 1;
+          tileSolved = false;
+          tileHintLevel = 0;
+          el("tileSlider").value = 4;
+          el("tileCheckBtn").textContent = "تحقّق من اختياري";
+          saveState();
+          drawTileGame();
+          return;
+        }
+        const s = parseInt(el("tileSlider").value, 10);
+        const fb = el("tileFeedback");
+        const st = getLessonStat("pgcd");
+        st.attempts += 1;
+
+        if (a % s !== 0 || b % s !== 0) {
+          fb.className = "feedback err";
+          fb.textContent = "يوجد شريط غير مغطى. اختر عددًا يقسم الطول والعرض معًا.";
+        } else if (s !== gcd) {
+          fb.className = "feedback warn";
+          fb.textContent = "قاسم مشترك صحيح، لكن يوجد قاسم أكبر منه. جرّب بلاطة أكبر.";
+        } else {
+          tileSolved = true;
+          st.correct += 1;
+          state.xp += 15;
+          fb.className = "feedback ok";
+          fb.innerHTML = `<strong>ممتاز! (+15 XP)</strong> الضلع الأكبر هو ${gcd} سم.<div class="math-ltr">${steps.join("<br>")}</div>`;
+          el("tileCheckBtn").textContent =
+            state.tileStage + 1 >= TILE_LEVELS.length ? "إعادة الورشة من البداية" : "المرحلة التالية ←";
+        }
+        saveState();
+        updateHeaderHUD();
+        renderLessonsGrid();
+        renderMasteryTable();
+      });
+
+      // اللعبة 2: الميزان الذكي
+      function renderBalanceGame() {
+        const idx = state.balanceStage % BALANCE_LEVELS.length;
+        const lvl = BALANCE_LEVELS[idx];
+        el("balLevelLabel").textContent = `التحدي ${idx + 1} من ${BALANCE_LEVELS.length}`;
+        el("balLeftPan").textContent = lvl.left;
+        el("balRightPan").textContent = lvl.right;
+        el("balHintLine").textContent = lvl.hint;
+        el("balAnswerInput").value = "";
+      }
+
+      el("balCheckBtn").addEventListener("click", () => {
+        const idx = state.balanceStage % BALANCE_LEVELS.length;
+        const lvl = BALANCE_LEVELS[idx];
+        const val = parseFloat(el("balAnswerInput").value);
+        const fb = el("balFeedback");
+        const st = getLessonStat("equations");
+        st.attempts += 1;
+
+        if (val === lvl.x) {
+          st.correct += 1;
+          state.xp += 15;
+          fb.className = "feedback ok";
+          fb.innerHTML = `<strong>توازن مثالي! (+15 XP)</strong> قيمة <bdi dir="ltr">x = ${lvl.x}</bdi> تحقق المساواة بين الكفتين.`;
+        } else {
+          fb.className = "feedback err";
+          fb.textContent = `الكفّتان غير متوازنتين بعد. ${lvl.hint}`;
+        }
+        saveState();
+        updateHeaderHUD();
+        renderLessonsGrid();
+        renderMasteryTable();
+      });
+
+      el("balNextBtn").addEventListener("click", () => {
+        state.balanceStage += 1;
+        saveState();
+        renderBalanceGame();
+        el("balFeedback").className = "feedback";
+        el("balFeedback").textContent = "أدخل قيمة x التي تجعل الكفّتين متساويتين.";
+      });
+
+      // اللعبة 3: اكتشف خطأ الأستاذ
+      let selectedErrIdx = null;
+      function renderErrorGame() {
+        const idx = state.errorStage % ERROR_CASES.length;
+        const item = ERROR_CASES[idx];
+        selectedErrIdx = null;
+        el("errTitle").textContent = item.title;
+        el("errStatement").textContent = item.statement;
+        el("errWrongWork").textContent = item.work;
+        const box = el("errChoices");
+        box.innerHTML = "";
+        item.choices.forEach((c, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = c;
+          btn.addEventListener("click", () => {
+            selectedErrIdx = i;
+            box.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      el("errCheckBtn").addEventListener("click", () => {
+        const idx = state.errorStage % ERROR_CASES.length;
+        const item = ERROR_CASES[idx];
+        const fb = el("errFeedback");
+        if (selectedErrIdx === null) {
+          fb.className = "feedback warn";
+          fb.textContent = "اختر التعليل المناسب أولًا.";
+          return;
+        }
+        if (selectedErrIdx === item.correct) {
+          state.xp += 15;
+          fb.className = "feedback ok";
+          fb.innerHTML = `<strong>أحسنت يا محقق الرياضيات! (+15 XP)</strong> ${item.explain}`;
+        } else {
+          fb.className = "feedback err";
+          fb.innerHTML = `<strong>حاول مجددًا:</strong> ${item.explain}`;
+        }
+        saveState();
+        updateHeaderHUD();
+      });
+
+      el("errNextBtn").addEventListener("click", () => {
+        state.errorStage += 1;
+        saveState();
+        renderErrorGame();
+        el("errFeedback").className = "feedback";
+        el("errFeedback").textContent = "اختر التعليل الصحيح للخطأ المرتكب في الحل أعلاه.";
+      });
+
+      // 3. المراجعة الذكية حسب الفصول
+      let currentQuizLesson = null;
+      let currentQuizChoice = null;
+
+      function pickSmartQuestion() {
+        const sem = parseInt(el("semesterSelect").value, 10);
+        const enabledSet = new Set(state.classEnabledLessons[state.activeClass] || []);
+        const available = LESSONS.filter((l) => enabledSet.has(l.id) && l.semester <= sem);
+
+        el("quizScopeNote").textContent =
+          `عدد الدروس المنجزة المتاحة للمراجعة في هذا الفصل للقسم ${state.activeClass}: ${available.length} درسًا.`;
+
+        if (available.length === 0) {
+          el("quizBox").innerHTML = "لا توجد دروس مفعّلة لهذا الفصل في هذا القسم بعد. يمكنك تفعيلها من «لوحة الأستاذ».";
+          el("quizChoices").innerHTML = "";
+          currentQuizLesson = null;
+          return;
+        }
+
+        // إعطاء أولوية للدروس ذات الإتقان الأقل
+        available.sort((a, b) => getLessonMastery(a.id) - getLessonMastery(b.id));
+        const pool = available.slice(0, Math.max(1, Math.ceil(available.length / 2)));
+        currentQuizLesson = pool[Math.floor(Math.random() * pool.length)];
+        currentQuizChoice = null;
+
+        el("quizBox").innerHTML = `
+          <div style="font-size:13px; color:var(--muted); margin-bottom:4px;">
+            الدرس: <strong>${currentQuizLesson.title}</strong> (الفصل ${currentQuizLesson.semester})
+          </div>
+          <div style="font-size:17px; font-weight:700;">${currentQuizLesson.question}</div>
+        `;
+
+        const cBox = el("quizChoices");
+        cBox.innerHTML = "";
+        currentQuizLesson.choices.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.innerHTML = `<bdi dir="ltr">${c}</bdi>`;
+          btn.addEventListener("click", () => {
+            currentQuizChoice = idx;
+            cBox.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          });
+          cBox.appendChild(btn);
+        });
+      }
+
+      el("newQuestionBtn").addEventListener("click", pickSmartQuestion);
+      el("semesterSelect").addEventListener("change", pickSmartQuestion);
+
+      el("submitQuizBtn").addEventListener("click", () => {
+        if (!currentQuizLesson) return;
+        const fb = el("quizFeedback");
+        if (currentQuizChoice === null) {
+          fb.className = "feedback warn";
+          fb.textContent = "اختر إجابة أولًا.";
+          return;
+        }
+        const st = getLessonStat(currentQuizLesson.id);
+        st.attempts += 1;
+        if (currentQuizChoice === currentQuizLesson.correctIndex) {
+          st.correct += 1;
+          state.xp += 10;
+          fb.className = "feedback ok";
+          fb.innerHTML = `<strong>إجابة صحيحة! (+10 XP)</strong> ${currentQuizLesson.explanation}`;
+        } else {
+          fb.className = "feedback err";
+          fb.innerHTML = `<strong>إجابة خاطئة:</strong> ${currentQuizLesson.explanation}`;
+        }
+        saveState();
+        updateHeaderHUD();
+        renderLessonsGrid();
+        renderMasteryTable();
+      });
+
+      // 4. جدول نقاط الضعف والتقرير
+      function renderMasteryTable() {
+        const tbody = el("masteryTableBody");
+        tbody.innerHTML = "";
+        const weakList = [];
+
+        LESSONS.forEach((l) => {
+          const st = getLessonStat(l.id);
+          const pct = getLessonMastery(l.id);
+          if (st.attempts > 0 && pct < 70) weakList.push(`${l.title} (${pct}%)`);
+
+          const statusText =
+            st.attempts === 0
+              ? "لم يُختبر بعد"
+              : pct >= 80
+              ? "متقن ✓"
+              : pct >= 50
+              ? "يحتاج تثبيتًا"
+              : "أولوية للمراجعة";
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${l.title}</strong></td>
+            <td>${l.domain}</td>
+            <td>الفصل ${l.semester}</td>
+            <td>${st.correct}</td>
+            <td>${st.attempts}</td>
+            <td><strong>${pct}%</strong></td>
+            <td>${statusText}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        el("reviewPlanBox").innerHTML =
+          weakList.length > 0
+            ? `<strong>برنامج المراجعة المقترح تلقائيًا:</strong> ركّز في حصصك القادمة على: ${weakList.join(" ، ")}.`
+            : "<strong>ممتاز!</strong> لا توجد نقاط ضعف مسجلة حاليًا تحت 70%. واصل التدريب لتثبيت المكتسبات.";
+      }
+
+      el("exportCsvBtn").addEventListener("click", () => {
+        const rows = [["الدرس", "الميدان", "الفصل", "الصحيحة", "المحاولات", "نسبة الإتقان %"]];
+        LESSONS.forEach((l) => {
+          const st = getLessonStat(l.id);
+          rows.push([l.title, l.domain, l.semester, st.correct, st.attempts, getLessonMastery(l.id)]);
+        });
+        const csvContent = "\uFEFF" + rows.map((r) => r.join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `MindGeometry_${state.activeClass}_Report.csv`;
+        link.click();
+      });
+
+      // 5. لوحة تحكم الأستاذ
+      function renderTeacherChecklist() {
+        const box = el("teacherLessonsChecklist");
+        box.innerHTML = "";
+        const enabledSet = new Set(state.classEnabledLessons[state.activeClass] || []);
+
+        LESSONS.forEach((l) => {
+          const label = document.createElement("label");
+          label.className = "lesson-box";
+          label.style.display = "flex";
+          label.style.alignItems = "center";
+          label.style.gap = "10px";
+          label.style.cursor = "pointer";
+          label.style.margin = "0";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = enabledSet.has(l.id);
+          cb.style.width = "20px";
+          cb.style.height = "20px";
+          cb.addEventListener("change", () => {
+            const set = new Set(state.classEnabledLessons[state.activeClass] || []);
+            if (cb.checked) set.add(l.id);
+            else set.delete(l.id);
+            state.classEnabledLessons[state.activeClass] = Array.from(set);
+            saveState();
+            updateHeaderHUD();
+            renderLessonsGrid();
+            pickSmartQuestion();
+          });
+
+          const span = document.createElement("span");
+          span.innerHTML = `<strong>${l.title}</strong> <small style="color:var(--muted);">(الفصل ${l.semester})</small>`;
+
+          label.appendChild(cb);
+          label.appendChild(span);
+          box.appendChild(label);
+        });
+      }
+
+      el("enableAllLessonsBtn").addEventListener("click", () => {
+        state.classEnabledLessons[state.activeClass] = LESSONS.map((l) => l.id);
+        saveState();
+        updateHeaderHUD();
+        renderLessonsGrid();
+        renderTeacherChecklist();
+        pickSmartQuestion();
+      });
+
+      el("enableTerm1OnlyBtn").addEventListener("click", () => {
+        state.classEnabledLessons[state.activeClass] = LESSONS.filter((l) => l.semester === 1).map((l) => l.id);
+        saveState();
+        updateHeaderHUD();
+        renderLessonsGrid();
+        renderTeacherChecklist();
+        pickSmartQuestion();
+      });
+
+      el("resetAllDataBtn").addEventListener("click", () => {
+        if (!confirm("هل تريد تصفير جميع نقاط التجربة وإحصائيات الدروس؟")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      // التنقل بين التبويبات والألعاب وتبديل القسم
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.dataset.tab;
+          ["lessons", "games", "quiz", "weakness", "teacher"].forEach((t) => {
+            el(`tab-${t}`).hidden = t !== target;
+          });
+          if (target === "games") drawTileGame();
+          if (target === "quiz") pickSmartQuestion();
+          if (target === "weakness") renderMasteryTable();
+          if (target === "teacher") renderTeacherChecklist();
+        });
+      });
+
+      document.querySelectorAll("[data-game]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const g = btn.dataset.game;
+          ["tiles", "balance", "spotError"].forEach((id) => {
+            el(`game-${id}`).hidden = id !== g;
+          });
+          document.querySelectorAll("[data-game]").forEach((b) => {
+            b.className = b.dataset.game === g ? "btn btn-primary" : "btn btn-soft";
+          });
+          if (g === "tiles") drawTileGame();
+          if (g === "balance") renderBalanceGame();
+          if (g === "spotError") renderErrorGame();
+        });
+      });
+
+      el("classSelector").addEventListener("change", (e) => {
+        state.activeClass = e.target.value;
+        saveState();
+        updateHeaderHUD();
+        renderLessonsGrid();
+        renderTeacherChecklist();
+        pickSmartQuestion();
+      });
+
+      // التشغيل الأولي
+      loadState();
+      updateHeaderHUD();
+      renderLessonsGrid();
+      drawTileGame();
+      renderBalanceGame();
+      renderErrorGame();
+      pickSmartQuestion();
+      renderMasteryTable();
+      renderTeacherChecklist();
+    })();
+  </script>
+</body>
+</html>

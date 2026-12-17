@@ -1,0 +1,21 @@
+{
+  "name": "هندسة العقول للرياضيات — Mind Geometry",
+  "short_name": "هندسة العقول",
+  "description": "منظومة تعليمية وألعاب تفاعلية للرياضيات وفق المنهاج الجزائري — الأستاذ ربوح جلول",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06152d",
+  "theme_color": "#0a1f44",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
