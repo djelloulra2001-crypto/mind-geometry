@@ -1,4 +1,4 @@
-const CACHE_NAME = "mind-geometry-pwa-v0.2";
+const CACHE_NAME = "mind-geometry-v1.0";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
