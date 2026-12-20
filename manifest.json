@@ -1,20 +1,33 @@
 {
-  "name": "هندسة العقول للرياضيات — Mind Geometry",
+  "name": "هندسة العقول للرياضيات — الأستاذ ربوح جلول",
   "short_name": "هندسة العقول",
-  "description": "منظومة تعليمية وألعاب تفاعلية للرياضيات وفق المنهاج الجزائري — الأستاذ ربوح جلول",
-  "lang": "ar",
-  "dir": "rtl",
-  "id": "./index.html",
+  "description": "منصة تعليمية تفاعلية وورشات بصرية للسنة الرابعة متوسط — الأستاذ ربوح جلول",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#06152d",
-  "theme_color": "#0a1f44",
   "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "./logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
