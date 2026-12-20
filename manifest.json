@@ -1,13 +1,13 @@
 {
-  "name": "هندسة العقول للرياضيات — الأستاذ ربوح جلول",
+  "name": "هندسة العقول للرياضيات — الأستاذ جلول ربوح",
   "short_name": "هندسة العقول",
-  "description": "منصة تعليمية تفاعلية وورشات بصرية للسنة الرابعة متوسط — الأستاذ ربوح جلول",
+  "description": "منصة برج الرياضيات التفاعلي للسنة الرابعة متوسط (BEM) — الأستاذ جلول ربوح",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#09101d",
+  "theme_color": "#09101d",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
