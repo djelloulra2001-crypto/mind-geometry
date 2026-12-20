@@ -3,22 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07162e">
+  <meta name="theme-color" content="#07172f">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./logo.jpg" type="image/jpeg">
   <title>هندسة العقول للرياضيات | خريطة العوالم</title>
   <style>
     :root {
-      --navy-950: #061326;
-      --navy-900: #0b1f3d;
-      --navy-800: #13315c;
+      --navy-950: #051122;
+      --navy-900: #081a34;
+      --navy-800: #112d56;
       --gold: #e5a93c;
       --gold-light: #ffe08a;
-      --card-bg: rgba(11, 31, 61, 0.92);
-      --border: rgba(229, 169, 60, 0.35);
-      --text: #f4f7fb;
-      --muted: #b8c7dc;
-      --radius: 16px;
+      --text: #f6f9ff;
+      --muted: #b6c8e0;
     }
 
     * { box-sizing: border-box; }
@@ -26,90 +23,103 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(229, 169, 60, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 35%, rgba(56, 130, 246, 0.14), transparent 40%),
-        linear-gradient(180deg, #07162e 0%, #0b2242 55%, #061326 100%);
-      color: var(--text);
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      padding-bottom: 78px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(229, 169, 60, 0.14), transparent 32%),
+        radial-gradient(circle at 82% 28%, rgba(56, 152, 236, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 80%, rgba(34, 197, 94, 0.10), transparent 38%),
+        linear-gradient(180deg, #061429 0%, #0b2242 50%, #051122 100%);
+      padding-bottom: 84px;
+      overflow-x: hidden;
     }
 
-    .app-shell {
-      max-width: 980px;
+    /* خلفية نجوم خفيفة */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.45), transparent),
+        radial-gradient(1.5px 1.5px at 78% 14%, rgba(255,224,138,.55), transparent),
+        radial-gradient(1.2px 1.2px at 42% 38%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1.5px 1.5px at 88% 62%, rgba(255,224,138,.4), transparent),
+        radial-gradient(1.2px 1.2px at 22% 76%, rgba(255,255,255,.35), transparent);
+      z-index: 0;
+    }
+
+    .app-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px 14px;
     }
 
+    /* الشريط العلوي */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(6, 20, 41, 0.94), rgba(16, 42, 82, 0.94));
+      border: 1px solid rgba(229, 169, 60, 0.45);
       border-bottom: 2px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
 
-    .prof-badge {
+    .prof-card {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .prof-badge img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--gold);
-      background: var(--navy-950);
+    .prof-card img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 14px rgba(229, 169, 60, 0.35);
     }
 
-    .prof-badge strong { display: block; font-size: 14.5px; }
-    .prof-badge span { font-size: 12px; color: var(--gold-light); }
+    .prof-card strong { display: block; font-size: 14.5px; color: #fff; }
+    .prof-card span { display: block; font-size: 11.5px; color: var(--gold-light); }
 
-    .brand-title {
+    .brand-center {
       text-align: center;
     }
+    .brand-center h1 { margin: 0; font-size: 18px; color: #fff; letter-spacing: 0.2px; }
+    .brand-center p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-    .brand-title h1 {
-      margin: 0;
-      font-size: 18px;
-      color: #fff;
-    }
-
-    .brand-title p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stats-row {
+    .stats {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(5, 17, 34, 0.72);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      color: var(--gold-light);
       padding: 5px 12px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--gold-light);
     }
 
     .btn {
       font-family: inherit;
       font-weight: 700;
-      font-size: 13.5px;
-      padding: 8px 14px;
+      font-size: 13px;
+      padding: 7px 13px;
       border-radius: 10px;
       border: 0;
       cursor: pointer;
@@ -118,105 +128,188 @@
       align-items: center;
       gap: 6px;
     }
-
     .btn-gold {
       background: linear-gradient(135deg, #ffd166, var(--gold));
       color: var(--navy-950);
+      box-shadow: 0 4px 12px rgba(229, 169, 60, 0.35);
     }
-
     .btn-ghost {
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    .worlds-map {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .world-card {
+    /* حاوية خريطة العوالم (متعرجة مثل الصورتين) */
+    .map-stage {
       position: relative;
-      background: linear-gradient(160deg, rgba(19, 49, 92, 0.95), rgba(8, 22, 45, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
+      margin-top: 16px;
+      padding: 18px 8px 24px;
       display: flex;
       flex-direction: column;
+      gap: 18px;
+    }
+
+    /* مسار SVG متعرج يربط الجزر */
+    .map-path-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .island-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 100%;
+    }
+    .island-row.right { justify-content: flex-start; padding-right: 4%; }
+    .island-row.left { justify-content: flex-end; padding-left: 4%; }
+    .island-row.center { justify-content: center; }
+    .island-row.dual {
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* بطاقة الجزيرة العائمة */
+    .island-node {
+      width: min(360px, 92%);
       text-decoration: none;
       color: #fff;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .island-node.compact {
+      width: calc(50% - 8px);
+      min-width: 240px;
+    }
+    .island-node:hover {
+      transform: translateY(-5px) scale(1.015);
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
     }
 
-    .world-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .world-card.featured {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, rgba(35, 62, 106, 0.95), rgba(14, 31, 59, 0.98));
-      border-color: var(--gold);
-    }
-
-    .world-top {
+    /* الشكل ثلاثي الأبعاد للجزيرة */
+    .island-art {
+      width: 190px;
+      height: 112px;
+      border-radius: 50% / 44%;
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      box-shadow:
+        0 18px 0 -2px rgba(74, 52, 34, 0.92),
+        0 26px 30px rgba(0, 0, 0, 0.55);
+      border: 2px solid rgba(255, 224, 138, 0.55);
+      margin-bottom: -16px;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .island-art .symbol {
+      font-size: 36px;
+      font-weight: 900;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
     }
 
-    .world-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(229, 169, 60, 0.16);
-      color: var(--gold-light);
-      border: 1px solid rgba(229, 169, 60, 0.35);
+    /* ألوان كل جزيرة */
+    .art-pgcd {
+      background: linear-gradient(145deg, #74b959, #3b7d3e 65%, #27532e);
+    }
+    .art-roots {
+      background: linear-gradient(145deg, #d89b4b, #945d2a 60%, #1d7ca5);
+    }
+    .art-thales {
+      background: linear-gradient(145deg, #e5c47a, #b08843 65%, #694c24);
+    }
+    .art-algebra {
+      background: linear-gradient(145deg, #4f9cc9, #2b6691 65%, #1c3f5e);
+    }
+    .art-tile {
+      background: linear-gradient(145deg, #d97b43, #9e4b22 65%, #5c2c16);
+    }
+    .art-perim {
+      background: linear-gradient(145deg, #3ea68f, #226b5c 65%, #16473d);
+    }
+    .art-maze {
+      background: linear-gradient(145deg, #2d8a4e, #195c34 65%, #0f3a21);
     }
 
-    .world-card h2 {
+    /* لافتة اسم العالم أسفل الجزيرة */
+    .island-plate {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(10, 29, 58, 0.96), rgba(5, 16, 33, 0.98));
+      border: 1.5px solid rgba(229, 169, 60, 0.6);
+      border-radius: 14px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .island-plate h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 15.5px;
       color: #fff;
     }
-
-    .world-card p {
-      margin: 0;
-      font-size: 13.5px;
+    .island-plate p {
+      margin: 3px 0 8px;
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.65;
     }
-
-    .world-footer {
-      display: flex;
+    .island-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .status-badge {
+      gap: 6px;
+      background: rgba(229, 169, 60, 0.16);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 3px 12px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--gold-light);
+    }
+    .island-badge.cta {
+      background: linear-gradient(135deg, #ffd166, var(--gold));
+      color: var(--navy-950);
+      border-color: transparent;
     }
 
-    .viewer-shell {
+    /* شريط تحدي اليوم */
+    .daily-banner {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+      background: linear-gradient(135deg, rgba(18, 43, 82, 0.96), rgba(8, 22, 44, 0.98));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .daily-banner strong { display: block; font-size: 15px; color: #fff; }
+    .daily-banner span { font-size: 12.5px; color: var(--gold-light); }
+
+    /* عارض الوحدات المدمج */
+    .viewer-box {
       margin-top: 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--navy-950);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
     }
-
     .viewer-bar {
       display: flex;
       flex-wrap: wrap;
@@ -224,10 +317,9 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: var(--navy-950);
+      background: var(--navy-900);
       border-bottom: 2px solid var(--gold);
     }
-
     .viewer-frame {
       width: 100%;
       height: 78vh;
@@ -237,19 +329,20 @@
       background: #fff;
     }
 
+    /* الشريط السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(6, 19, 38, 0.96);
-      border-top: 1px solid var(--border);
+      background: rgba(5, 17, 34, 0.96);
+      border-top: 1px solid rgba(229, 169, 60, 0.35);
       display: flex;
       justify-content: space-around;
       padding: 8px 6px;
       z-index: 50;
+      backdrop-filter: blur(8px);
     }
-
     .nav-btn {
       background: transparent;
       border: 0;
@@ -258,137 +351,164 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 12px;
     }
-
     .nav-btn.active {
       color: var(--gold-light);
-      background: rgba(229, 169, 60, 0.14);
+      background: rgba(229, 169, 60, 0.16);
+      border-top: 2px solid var(--gold);
     }
 
-    @media (max-width: 720px) {
-      .worlds-map { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .island-row.right,
+      .island-row.left {
+        justify-content: center;
+        padding: 0;
+      }
+      .island-node.compact {
+        width: min(360px, 92%);
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-wrap">
     <header class="top-bar">
-      <div class="prof-badge">
-        <img src="./icon.svg" alt="شعار هندسة العقول">
+      <div class="prof-card">
+        <img src="./logo.jpg" alt="شعار هندسة العقول للرياضيات">
         <div>
           <strong>الأستاذ ربوح جلول</strong>
           <span>المستوى 5: خبير الهندسة • 1,250 XP</span>
         </div>
       </div>
 
-      <div class="brand-title">
+      <div class="brand-center">
         <h1>هندسة العقول للرياضيات</h1>
         <p>السنة الرابعة متوسط - BEM</p>
       </div>
 
-      <div class="stats-row">
+      <div class="stats">
         <span class="pill">★ 48</span>
         <span class="pill">🔑 3</span>
         <button type="button" class="btn btn-gold" id="installBtn" hidden>تثبيت</button>
       </div>
     </header>
 
-    <main id="worldsSection" class="worlds-map">
-      <a class="world-card" href="./MindGeometry_v0.4_curriculum.html" data-title="عالم 1: جزيرة الأعداد و PGCD">
-        <div class="world-top">
-          <span class="world-tag">عالم 1</span>
-          <span class="status-badge">مكتمل 100% 🏆</span>
-        </div>
-        <h2>جزيرة الأعداد و PGCD</h2>
-        <p>القواسم المشتركة، خوارزمية إقليدس، واختزال الكسور.</p>
-        <div class="world-footer">
-          <span class="status-badge">التوزيع والمقاطع</span>
-          <span class="btn btn-ghost">دخول</span>
-        </div>
-      </a>
+    <main id="mapView" class="map-stage">
+      <!-- مسار متعرج يربط الجزر -->
+      <svg class="map-path-svg" viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M440,80 C220,160 120,240 200,320 C310,410 470,420 410,540 C340,650 160,640 210,760 C260,840 310,870 310,940"
+              fill="none" stroke="#ffe08a" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/>
+      </svg>
 
-      <a class="world-card" href="./MindGeometry_v0.5_smart_bank.html" data-title="عالم 2: وادي الجذور التربيعية">
-        <div class="world-top">
-          <span class="world-tag">عالم 2</span>
-          <span class="status-badge">المرحلة 4/6</span>
-        </div>
-        <h2>وادي الجذور التربيعية</h2>
-        <p>تبسيط الجذور، الحساب عليها، وبنك التصحيح الذكي.</p>
-        <div class="world-footer">
-          <span class="status-badge">تحدي الجذور</span>
-          <span class="btn btn-gold">ابدأ ▶</span>
-        </div>
-      </a>
+      <!-- عالم 1 -->
+      <div class="island-row right">
+        <a class="island-node" href="./MindGeometry_v0.4_curriculum.html" data-title="عالم 1: جزيرة الأعداد و PGCD">
+          <div class="island-art art-pgcd">
+            <span class="symbol" dir="ltr">PGCD</span>
+          </div>
+          <div class="island-plate">
+            <h2>عالم 1: جزيرة الأعداد و PGCD</h2>
+            <p>القواسم المشتركة وخوارزمية إقليدس</p>
+            <span class="island-badge">مكتمل 100% 🏆</span>
+          </div>
+        </a>
+      </div>
 
-      <a class="world-card" href="./MindGeometry_v0.3_platform.html" data-title="عالم 3: قلعة طاليس والمثلثات">
-        <div class="world-top">
-          <span class="world-tag">عالم 3</span>
-          <span class="status-badge">منصة الأقسام</span>
-        </div>
-        <h2>قلعة طاليس والمثلثات</h2>
-        <p>خاصية طاليس، النسب المثلثية، وإدارة الأقسام.</p>
-        <div class="world-footer">
-          <span class="status-badge">V0.3</span>
-          <span class="btn btn-ghost">دخول</span>
-        </div>
-      </a>
+      <!-- عالم 2 -->
+      <div class="island-row left">
+        <a class="island-node" href="./MindGeometry_v0.5_smart_bank.html" data-title="عالم 2: وادي الجذور التربيعية">
+          <div class="island-art art-roots">
+            <span class="symbol" dir="ltr">√x</span>
+          </div>
+          <div class="island-plate">
+            <h2>عالم 2: وادي الجذور التربيعية</h2>
+            <p>المرحلة الحالية: 4/6</p>
+            <span class="island-badge cta">تحدي الجذور ▶</span>
+          </div>
+        </a>
+      </div>
 
-      <a class="world-card" href="./MindGeometry_v0.6_rich_bank.html" data-title="عالم 4: أرض الحساب الحرفي">
-        <div class="world-top">
-          <span class="world-tag">عالم 4</span>
-          <span class="status-badge">بنك موسّع</span>
-        </div>
-        <h2>أرض الحساب الحرفي</h2>
-        <p>النشر والتحليل، المتطابقات الشهيرة، والوضعيات الإدماجية.</p>
-        <div class="world-footer">
-          <span class="status-badge">V0.6</span>
-          <span class="btn btn-ghost">دخول</span>
-        </div>
-      </a>
+      <!-- عالم 3 -->
+      <div class="island-row right">
+        <a class="island-node" href="./MindGeometry_v0.3_platform.html" data-title="عالم 3: قلعة طاليس والمثلثات">
+          <div class="island-art art-thales">
+            <span class="symbol">△</span>
+          </div>
+          <div class="island-plate">
+            <h2>عالم 3: قلعة طاليس والمثلثات</h2>
+            <p>خاصية طاليس والنسب المثلثية</p>
+            <span class="island-badge">منصة الأقسام V0.3</span>
+          </div>
+        </a>
+      </div>
 
-      <a class="world-card" href="./MindGeometry_v0.2_improved.html" data-title="ورشة البلاط (المساحة والتغطية)">
-        <div class="world-top">
-          <span class="world-tag">ورشة عملية</span>
-          <span class="status-badge">نسخة واحدة</span>
-        </div>
-        <h2>ورشة البلاط</h2>
-        <p>تقسيم المساحات وتغطيتها بأقل عدد من البلاطات المربعة.</p>
-        <div class="world-footer">
-          <span class="status-badge">المساحة والتغطية</span>
-          <span class="btn btn-gold">فتح الورشة</span>
-        </div>
-      </a>
+      <!-- عالم 4 -->
+      <div class="island-row left">
+        <a class="island-node" href="./MindGeometry_v0.6_rich_bank.html" data-title="عالم 4: أرض الحساب الحرفي">
+          <div class="island-art art-algebra">
+            <span class="symbol" dir="ltr">x² + y</span>
+          </div>
+          <div class="island-plate">
+            <h2>عالم 4: أرض الحساب الحرفي</h2>
+            <p>النشر والتحليل وبنك الأسئلة الموسّع</p>
+            <span class="island-badge">فتح البنك V0.6</span>
+          </div>
+        </a>
+      </div>
 
-      <a class="world-card" href="./MindGeometry.html" data-title="ورشة المحيط والقياسات">
-        <div class="world-top">
-          <span class="world-tag">ورشة عملية</span>
-          <span class="status-badge">محيط وأطوال</span>
-        </div>
-        <h2>ورشة المحيط</h2>
-        <p>حساب المحيطات، الأطوال المتساوية، وتطبيقات القواسم.</p>
-        <div class="world-footer">
-          <span class="status-badge">المحيط</span>
-          <span class="btn btn-gold">فتح الورشة</span>
-        </div>
-      </a>
+      <!-- ورشة البلاط (واحدة فقط) + ورشة المحيط -->
+      <div class="island-row dual">
+        <a class="island-node compact" href="./MindGeometry_v0.2_improved.html" data-title="ورشة البلاط (المساحة والتغطية)">
+          <div class="island-art art-tile">
+            <span class="symbol">⊞</span>
+          </div>
+          <div class="island-plate">
+            <h2>ورشة البلاط</h2>
+            <p>المساحة والتغطية بأقل عدد بلاط</p>
+            <span class="island-badge cta">ابدأ الورشة</span>
+          </div>
+        </a>
 
-      <a class="world-card featured" href="./MindGeometry_game_roots_maze.html" data-title="عالم 5: متاهة الجذور">
-        <div class="world-top">
-          <span class="world-tag">تحدي اليوم (+50 XP)</span>
-          <span class="status-badge">عالم 5</span>
+        <a class="island-node compact" href="./MindGeometry.html" data-title="ورشة المحيط والقياسات">
+          <div class="island-art art-perim">
+            <span class="symbol">▭</span>
+          </div>
+          <div class="island-plate">
+            <h2>ورشة المحيط</h2>
+            <p>الأطوال المتساوية وحساب المحيط</p>
+            <span class="island-badge cta">ابدأ الورشة</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- عالم 5: متاهة الجذور -->
+      <div class="island-row center">
+        <a class="island-node" href="./MindGeometry_game_roots_maze.html" data-title="عالم 5: متاهة الجذور">
+          <div class="island-art art-maze">
+            <span class="symbol">⌘</span>
+          </div>
+          <div class="island-plate">
+            <h2>عالم 5: متاهة الجذور</h2>
+            <p>اعبر المتاهة بتبسيط الجذور التربيعية</p>
+            <span class="island-badge cta">العب الآن ⚔</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- شريط تحدي اليوم -->
+      <div class="daily-banner">
+        <div>
+          <strong>تحدي اليوم: ادخل متاهة الجذور</strong>
+          <span>اكسب +50 XP عند إتمام المرحلة دون أخطاء</span>
         </div>
-        <h2>متاهة الجذور</h2>
-        <p>اعبر مراحل المتاهة بتبسيط الجذور التربيعية بدقة قبل نفاد الوقت.</p>
-        <div class="world-footer">
-          <span class="status-badge">لعبة تفاعلية</span>
-          <span class="btn btn-gold">العب الآن ⚔</span>
-        </div>
-      </a>
+        <button type="button" class="btn btn-gold" id="dailyPlayBtn">⚔ العب الآن</button>
+      </div>
     </main>
 
-    <section id="viewerSection" class="viewer-shell" hidden>
+    <!-- عارض الوحدات المدمج -->
+    <section id="viewerSection" class="viewer-box" hidden>
       <div class="viewer-bar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-gold" id="backBtn">← رجوع للخريطة</button>
@@ -401,21 +521,22 @@
   </div>
 
   <nav class="bottom-nav" aria-label="التنقل السفلي">
-    <button type="button" class="nav-btn active" data-nav="worlds">العوالم</button>
+    <button type="button" class="nav-btn active" data-nav="map">العوالم</button>
     <button type="button" class="nav-btn" data-unit="./MindGeometry_v0.4_curriculum.html" data-title="الدروس والتوزيع السنوي">الدروس</button>
     <button type="button" class="nav-btn" data-unit="./MindGeometry_v0.5_smart_bank.html" data-title="المهام وبنك الأسئلة">المهام</button>
-    <button type="button" class="nav-btn" data-unit="./MindGeometry_game_roots_maze.html" data-title="متاهة الجذور">المتاهة</button>
+    <button type="button" class="nav-btn" data-unit="./MindGeometry_game_roots_maze.html" data-title="متاهة الجذور">المتصدرين</button>
     <button type="button" class="nav-btn" data-unit="./MindGeometry_v0.3_platform.html" data-title="الملف والأقسام">الملف</button>
   </nav>
 
   <script>
     (function () {
-      const worldsSection = document.getElementById("worldsSection");
+      const mapView = document.getElementById("mapView");
       const viewerSection = document.getElementById("viewerSection");
       const frame = document.getElementById("unitFrame");
       const titleEl = document.getElementById("viewerTitle");
       const externalBtn = document.getElementById("externalBtn");
       const backBtn = document.getElementById("backBtn");
+      const dailyPlayBtn = document.getElementById("dailyPlayBtn");
       const installBtn = document.getElementById("installBtn");
       let deferredPrompt = null;
 
@@ -423,7 +544,7 @@
         titleEl.textContent = title || "وحدة تفاعلية";
         externalBtn.href = url;
         frame.src = url;
-        worldsSection.hidden = true;
+        mapView.hidden = true;
         viewerSection.hidden = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (push && location.protocol !== "file:") {
@@ -434,25 +555,29 @@
       function closeUnit(fromPop = false) {
         if (viewerSection.hidden) return;
         viewerSection.hidden = true;
-        worldsSection.hidden = false;
+        mapView.hidden = false;
         frame.src = "about:blank";
         if (!fromPop && location.hash === "#unit" && location.protocol !== "file:") {
           try { history.back(); } catch (_) {}
         }
       }
 
-      document.querySelectorAll(".world-card").forEach((card) => {
-        card.addEventListener("click", (e) => {
+      document.querySelectorAll(".island-node").forEach((node) => {
+        node.addEventListener("click", (e) => {
           e.preventDefault();
-          openUnit(card.getAttribute("href"), card.dataset.title, true);
+          openUnit(node.getAttribute("href"), node.dataset.title, true);
         });
+      });
+
+      dailyPlayBtn.addEventListener("click", () => {
+        openUnit("./MindGeometry_game_roots_maze.html", "عالم 5: متاهة الجذور", true);
       });
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          if (btn.dataset.nav === "worlds") {
+          if (btn.dataset.nav === "map") {
             closeUnit(false);
           } else if (btn.dataset.unit) {
             openUnit(btn.dataset.unit, btn.dataset.title, true);
@@ -468,7 +593,7 @@
         } else {
           closeUnit(true);
           document.querySelectorAll(".nav-btn").forEach((b) => {
-            b.classList.toggle("active", b.dataset.nav === "worlds");
+            b.classList.toggle("active", b.dataset.nav === "map");
           });
         }
       });
