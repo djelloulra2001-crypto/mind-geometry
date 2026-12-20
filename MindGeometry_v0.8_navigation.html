@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1f44">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>هندسة العقول للرياضيات | المنصة الشاملة (V0.8)</title>
+  <style>
+    :root {
+      --navy-950: #06152d;
+      --navy-900: #0a1f44;
+      --navy-800: #123166;
+      --navy-700: #1c478f;
+      --sky: #2ea3f2;
+      --gold: #e5a93c;
+      --gold-light: #ffe08a;
+      --white: #ffffff;
+      --bg: #edf2f9;
+      --card: #ffffff;
+      --soft: #f5f8fd;
+      --border: #d8e3f2;
+      --muted: #526885;
+      --success: #0d8a5f;
+      --success-bg: #e6f7f0;
+      --warn: #c86d12;
+      --warn-bg: #fff4e5;
+      --error: #c92a2a;
+      --error-bg: #fff0f0;
+      --shadow: 0 10px 28px rgba(10, 31, 68, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 1180px;
+      padding: 16px;
+      background: linear-gradient(180deg, #e4ecf8 0%, var(--bg) 100%);
+      color: var(--navy-900);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.45em;
+    }
+
+    .math-expr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.08em;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      direction: ltr;
+      unicode-bidi: isolate;
+      vertical-align: middle;
+      margin: 0 1px;
+    }
+
+    .sqrt-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      padding-right: 1px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .sqrt-body {
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 2px;
+      line-height: 1.25;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+
+    .frac-num { padding: 0 4px 2px; border-bottom: 1.5px solid currentColor; }
+    .frac-den { padding: 2px 4px 0; }
+
+    .math-panel {
+      direction: ltr;
+      text-align: left;
+      background: var(--navy-950);
+      color: var(--gold-light);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-family: "Cambria Math", "Segoe UI", Tahoma, sans-serif;
+      font-size: 16.5px;
+      margin: 10px 0;
+      overflow-x: auto;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+
+    .math-panel .sqrt-body { border-top-color: var(--gold-light); }
+    .math-panel .frac-num { border-bottom-color: var(--gold-light); }
+
+    .header {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 48px; height: 48px; border-radius: 12px; }
+    .brand h1 { margin: 0; font-size: 20px; color: var(--white); }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--gold-light); }
+
+    .hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .pill strong { color: var(--gold-light); }
+
+    .select-box {
+      background: var(--navy-950);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+      align-items: center;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--gold-light);
+      border-color: var(--navy-900);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-m1 { background: #e3f2fd; color: #0d47a1; }
+    .badge-m2 { background: #e8f5e9; color: #1b5e20; }
+    .badge-m3 { background: #f3e5f5; color: #4a148c; }
+    .badge-m4 { background: #e0f7fa; color: #006064; }
+    .badge-m5 { background: #fff3e0; color: #e65100; }
+    .badge-m6 { background: #fce4ec; color: #880e4f; }
+    .badge-m7 { background: #ede7f6; color: #311b92; }
+    .badge-gold { background: #fff8e1; color: #8d5b00; border: 1px solid #ffe082; }
+    .badge-lock { background: #f1f5f9; color: #64748b; }
+
+    .lesson-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lesson-card.locked { opacity: 0.65; background: #f8fafc; }
+    .lesson-card h3 { margin: 6px 0; font-size: 16px; color: var(--navy-900); }
+    .progress-mini { width: 100%; height: 8px; accent-color: var(--success); }
+
+    button.btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--navy-800); color: var(--white); }
+    .btn-gold { background: linear-gradient(135deg, #ffd166, var(--gold)); color: var(--navy-950); }
+    .btn-soft { background: #e3edf9; color: var(--navy-900); }
+    .btn-back { background: #fff3d6; color: var(--navy-950); border: 1px solid var(--gold); }
+
+    .lesson-box {
+      background: var(--soft);
+      border-right: 4px solid var(--navy-700);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 10px 0;
+    }
+    .lesson-box h4 { margin: 0 0 8px; color: var(--navy-800); font-size: 16.5px; }
+
+    .idea-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .idea-item strong { color: var(--navy-800); }
+
+    .choice-list { display: grid; gap: 8px; margin: 10px 0; }
+    .choice-btn {
+      text-align: right;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--navy-900);
+    }
+    .choice-btn.selected { border-color: var(--navy-800); background: #e3edf9; }
+
+    .fill-input {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--navy-700);
+      font-family: "Cambria Math", "Segoe UI", Tahoma, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      min-width: 160px;
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-top: 10px;
+      border-right: 5px solid var(--sky);
+      background: var(--soft);
+    }
+    .feedback.ok { background: var(--success-bg); border-right-color: var(--success); }
+    .feedback.warn { background: var(--warn-bg); border-right-color: var(--warn); }
+    .feedback.err { background: var(--error-bg); border-right-color: var(--error); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: right; }
+    th { background: var(--navy-900); color: var(--white); }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="./icon.svg" alt="شعار هندسة العقول للرياضيات">
+      <div>
+        <h1>هندسة العقول للرياضيات</h1>
+        <p>نبني الفكر قبل أن نعلّم الحساب • المنصة الكاملة (V0.8)</p>
+      </div>
+    </div>
+    <div class="hud">
+      <select id="classSelector" class="select-box" aria-label="اختر القسم الدراسي">
+        <option value="4م1">القسم: 4م1</option>
+        <option value="4م2">القسم: 4م2</option>
+        <option value="4م3">القسم: 4م3</option>
+      </select>
+      <div class="pill">المستوى: <strong id="rankName">المستكشف</strong></div>
+      <div class="pill">نقاط التحفيز: <strong id="xpTotal">0 XP</strong></div>
+      <div class="pill">الإتقان العلمي: <strong id="masteryTotal">0%</strong></div>
+      <button type="button" class="btn btn-gold" id="installBtn" hidden>تثبيت التطبيق</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="الأقسام والتنقل">
+    <button type="button" class="btn btn-back" id="goBackBtn">← رجوع للخلف</button>
+    <button type="button" class="tab-btn active" data-tab="lessons">01. الدروس الكاملة وجميع الأفكار</button>
+    <button type="button" class="tab-btn" data-tab="questions">02. بنك الأسئلة والحلول المفصّلة</button>
+    <button type="button" class="tab-btn" data-tab="installGuide">03. تثبيت التطبيق</button>
+    <button type="button" class="tab-btn" data-tab="weakness">04. نقاط الضعف والتقارير</button>
+    <button type="button" class="tab-btn" data-tab="teacher">05. لوحة الأستاذ</button>
+  </nav>
+
+  <!-- القسم 1: الدروس الكاملة -->
+  <section id="tab-lessons">
+    <div id="lessonsListCard" class="card">
+      <div class="section-title">
+        <span>دروس السنة الرابعة متوسط وفق التوزيع السنوي (القسم <strong id="activeClassLabel">4م1</strong>)</span>
+        <span class="badge badge-gold" id="unlockedCountBadge">0 / 13 موردًا مفعّلًا</span>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">
+        اختر أي درس لعرض جميع أفكاره الفرعية وطرق الحل والوضعيات الإدماجية والأمثلة المحلولة، ويمكنك العودة للقائمة بضغطة زر «رجوع للخلف».
+      </p>
+      <div id="lessonsGrid" class="grid-3"></div>
+    </div>
+
+    <div id="lessonDetailCard" class="card" hidden>
+      <div class="section-title">
+        <span id="detailTitle"></span>
+        <button type="button" class="btn btn-back" id="backToLessonsBtn">← رجوع إلى قائمة الدروس</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </section>
+
+  <!-- القسم 2: بنك الأسئلة والحلول المفصّلة -->
+  <section id="tab-questions" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>الأسئلة المتسلسلة والتدريب الذكي مع الحل المفصّل</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select id="lessonFilter" class="select-box" style="max-width:250px;">
+            <option value="all">كل الموارد المفعّلة</option>
+          </select>
+          <button type="button" class="btn btn-soft" id="prevQBtn">السؤال السابق</button>
+          <button type="button" class="btn btn-gold" id="nextQBtn">السؤال التالي ←</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); margin-bottom:10px;">
+        <span id="qIndexLabel">السؤال 1</span>
+        <span id="qTopicLabel"></span>
+      </div>
+
+      <div id="qPromptBox" class="lesson-box" style="border-right-color:var(--gold);"></div>
+      <div id="qAnswerBox"></div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="btn btn-primary" id="checkQBtn">تحقّق من الإجابة</button>
+        <button type="button" class="btn btn-soft" id="showSolutionBtn">عرض الحل المفصّل</button>
+      </div>
+
+      <div id="qFeedback" class="feedback">أجب عن السؤال ثم اضغط «تحقّق من الإجابة»، أو اضغط «عرض الحل المفصّل».</div>
+      <div id="qWorkedSolution" class="lesson-box" style="border-right-color:var(--success); margin-top:12px;" hidden></div>
+    </div>
+  </section>
+
+  <!-- القسم 3: تثبيت التطبيق على الأجهزة -->
+  <section id="tab-installGuide" hidden>
+    <div class="card">
+      <h2 style="margin:0 0 10px;">تثبيت «هندسة العقول للرياضيات» كتطبيق على أجهزتك</h2>
+      <div class="grid-3">
+        <div class="lesson-box">
+          <h4>1. هاتف أندرويد (Android)</h4>
+          <p>افتح الرابط في <strong>Chrome</strong>، اضغط على النقاط الثلاث <code>⋮</code> ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق</strong>.</p>
+        </div>
+        <div class="lesson-box">
+          <h4>2. هاتف آيفون (iPhone / iOS)</h4>
+          <p>افتح الرابط في <strong>Safari</strong>، اضغط زر المشاركة ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</p>
+        </div>
+        <div class="lesson-box">
+          <h4>3. الكمبيوتر (Windows / Mac)</h4>
+          <p>افتح الرابط في <strong>Chrome</strong> أو <strong>Edge</strong>، ثم اضغط أيقونة التثبيت في شريط العنوان أو من قائمة المتصفح.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 4: نقاط الضعف والتقارير -->
+  <section id="tab-weakness" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>تحليل الإتقان العلمي وتصدير النتائج</span>
+        <button type="button" class="btn btn-soft" id="exportCsvBtn">تصدير التقرير (Excel / CSV)</button>
+      </div>
+      <div id="weaknessSummary" class="feedback warn" style="margin-bottom:14px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المورد</th>
+              <th>المقطع</th>
+              <th>الفصل</th>
+              <th>الصحيحة</th>
+              <th>المحاولات</th>
+              <th>الإتقان العلمي</th>
+            </tr>
+          </thead>
+          <tbody id="masteryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- القسم 5: لوحة الأستاذ -->
+  <section id="tab-teacher" hidden>
+    <div class="card">
+      <div class="section-title">
+        <span>لوحة الأستاذ ربوح جلول — ضبط الموارد المنجزة لكل قسم</span>
+        <button type="button" class="btn btn-soft" id="resetDataBtn">تصفير البيانات المحلية</button>
+      </div>
+      <div id="teacherChecklist" class="grid-2"></div>
+    </div>
+  </section>
+
+  <footer>
+    الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات (الإصدار الشامل V0.8)
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mg.bem.v08.complete";
+
+      const RANKS = [
+        { minXp: 0, name: "المستكشف" },
+        { minXp: 60, name: "المجتهد" },
+        { minXp: 140, name: "المتميز" },
+        { minXp: 240, name: "المفكر" },
+        { minXp: 360, name: "العبقري" },
+        { minXp: 500, name: "الخبير" },
+        { minXp: 650, name: "عالم الرياضيات" }
+      ];
+
+      const sq = (x) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${x}</span></span>`;
+      const frac = (n, d) => `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`;
+      const sup = (base, exp) => `<span class="math-expr">${base}<sup>${exp}</sup></span>`;
+
+      const LESSONS = [
+        {
+          id: "m1_pgcd",
+          title: "القاسم المشترك الأكبر (PGCD)، الأولية فيما بينها، الاختزال والوضعيات الإدماجية",
+          mSection: "مقطع 01: الأعداد الطبيعية والأعداد الناطقة",
+          badgeClass: "badge-m1",
+          semester: 1,
+          ideas: [
+            { title: "1. مفهوم القاسم المشترك الأكبر (PGCD)", text: "هو أكبر عدد طبيعي يقسم عددين طبيعيين غير معدومين a و b معاً دون باقٍ." },
+            { title: "2. طرق إيجاد PGCD(a ; b)", text: "• طريقة القواسم المشتركة: نكتب قواسم كل عدد ثم نختار أكبر قاسم مشترك.\n• طريقة الطرح المتتالي: نطرح العدد الأصغر من الأكبر باستمرار حتى نحصل على 0، فآخر فرق غير معدوم هو PGCD.\n• خوارزمية إقليدس: نقسم الأكبر على الأصغر ثم المقسوم عليه على الباقي حتى يصبح الباقي 0، فآخر باقٍ غير معدوم هو PGCD." },
+            { title: "3. العددان الأوليان فيما بينهما واختزال الكسر", text: "يكون a و b أوليين فيما بينهما إذا كان PGCD(a ; b) = 1. لاختزال كسر إلى شكل غير قابل للاختزال، نقسم بسطه ومقامه على PGCD(البسط ; المقام)." },
+            { title: "4. الوضعيات الإدماجية (المساحة، المحيط، والحجم)", text: "• وضعية المساحة (البلاط أو الألواح): لتغطية مستطيل بأكبر مربعات متطابقة دون قصّ، نحسب PGCD للطول والعرض؛ وعدد المربعات = (الطول ÷ PGCD) × (العرض ÷ PGCD).\n• وضعية المحيط (غرس الأشجار أو الأعمدة): نضع أعمدة أو أشجاراً بمسافات متساوية حول محيط شكل أو قطعة أرض بحيث تقسم أبعاد الشكل.\n• وضعية الحجم (مكعبات داخل متوازي مستطيلات أو صندوق): نبحث عن أكبر مكعب يملأ حيزاً بأبعاد متعددة دون فراغ أو قصّ باستعمال PGCD للأبعاد الثلاثة." }
+          ],
+          workedPanel: `خوارزمية إقليدس لـ 24 و 18:
+24 = 18 × 1 + 6  |  18 = 6 × 3 + 0  ⇒  PGCD(24 ; 18) = 6
+
+الطرح المتتالي لـ 24 و 18:
+24 − 18 = 6  |  18 − 6 = 12  |  12 − 6 = 6  |  6 − 6 = 0  ⇒  PGCD = 6
+
+اختزال كسر:
+72 / 48  ⇒  PGCD(72 ; 48) = 24  ⇒  3 / 2`
+        },
+        {
+          id: "m1_roots",
+          title: "الجذور التربيعية: التعريف، قواعد الحساب وتبسيط العبارات الجذرية",
+          mSection: "مقطع 01: الحساب على الجذور التربيعية",
+          badgeClass: "badge-m1",
+          semester: 1,
+          ideas: [
+            { title: "1. تعريف الجذر التربيعي لعدد موجب", text: `من أجل كل عدد موجب a، الجذر التربيعي لـ a هو العدد الموجب الذي مربعه يساوي a، مع (${sq("a")})<sup>2</sup> = a.` },
+            { title: "2. قواعد الضرب والقسمة وتبسيط الجذور", text: `نستعمل ${sq("a × b")} = ${sq("a")} × ${sq("b")} و ${sq(frac("a", "b"))} = ${frac(sq("a"), sq("b"))} لإخراج المربعات التامة وكتابة العبارة على الشكل a${sq("b")}.` },
+            { title: "3. تنبيه مهم", text: `الجذر التربيعي لا يتوزع على الجمع أو الطرح: ${sq("a + b")} ≠ ${sq("a")} + ${sq("b")}.` }
+          ],
+          workedPanel: `${sq("75")} − ${sq("12")} + ${sq("27")} = 5${sq("3")} − 2${sq("3")} + 3${sq("3")} = 6${sq("3")}`
+        },
+        {
+          id: "m2_thales",
+          title: "خاصية طالس: حساب الأطوال، البراهين وعكس خاصية طالس",
+          mSection: "مقطع 02: خاصية طالس",
+          badgeClass: "badge-m2",
+          semester: 1,
+          ideas: [
+            { title: "1. خاصية طالس في المثلث", text: `في مثلث ABC، إذا كانت M من [AB] و N من [AC] وكان (MN) يوازي (BC)، فإن ${frac("AM", "AB")} = ${frac("AN", "AC")} = ${frac("MN", "BC")}.` },
+            { title: "2. عكس خاصية طالس", text: "لإثبات توازي مستقيمين نتحقق من تساوي النسبتين واستقامية النقط بنفس الترتيب." }
+          ],
+          workedPanel: `4 / 10 = MN / 15  ⇒  MN = (4 × 15) / 10 = 6`
+        },
+        {
+          id: "m2_trig",
+          title: "حساب المثلثات: جيب، جيب تمام، ظل زاوية حادة والعلاقات الأساسية",
+          mSection: "مقطع 02: حساب المثلثات",
+          badgeClass: "badge-m2",
+          semester: 1,
+          ideas: [
+            { title: "1. النسب المثلثية والعلاقات الأساسية", text: `cos(x) = المجاور ÷ الوتر ، sin(x) = المقابل ÷ الوتر ، tan(x) = المقابل ÷ المجاور ، مع cos<sup>2</sup>(x) + sin<sup>2</sup>(x) = 1 و tan(x) = ${frac("sin(x)", "cos(x)")}.` }
+          ],
+          workedPanel: `sin(x) = 0.6  ⇒  cos<sup>2</sup>(x) = 1 − 0.36 = 0.64  ⇒  cos(x) = 0.8`
+        },
+        {
+          id: "m3_algebra",
+          title: "الحساب الحرفي: المتطابقات الشهيرة، النشر والتحليل",
+          mSection: "مقطع 03: الحساب الحرفي",
+          badgeClass: "badge-m3",
+          semester: 1,
+          ideas: [
+            { title: "1. المتطابقات الشهيرة الثلاث", text: `(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup> ، (a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup> ، (a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>.` }
+          ],
+          workedPanel: `(x − 4)<sup>2</sup> = x<sup>2</sup> − 8x + 16  |  x<sup>2</sup> − 36 = (x − 6)(x + 6)`
+        },
+        {
+          id: "m3_eq_ineq",
+          title: "معادلة جداء معدوم والمتراجحات من الدرجة الأولى بمجهول واحد",
+          mSection: "مقطع 03: المعادلات والمتراجحات",
+          badgeClass: "badge-m3",
+          semester: 1,
+          ideas: [
+            { title: "1. جداء معدوم والمتراجحات", text: "جداء عاملين معدوم يعني أن أحد العاملين على الأقل معدوم. القسمة على عدد سالب في متراجحة تعكس اتجاه المتباينة." }
+          ],
+          workedPanel: `(x − 3)(2x + 4) = 0  ⇒  x = 3 أو x = −2  |  −3x ≥ 12  ⇒  x ≤ −4`
+        },
+        {
+          id: "m4_vectors",
+          title: "الأشعة والانسحاب والمعالم: علاقة شال، مركبتا شعاع، المنتصف والمسافة",
+          mSection: "مقطع 04: الأشعة والانسحاب + المعالم",
+          badgeClass: "badge-m4",
+          semester: 2,
+          ideas: [
+            { title: "1. الأشعة والمعالم", text: `${sup("AB", "→")} + ${sup("BC", "→")} = ${sup("AC", "→")} ، والمنتصف (${frac("x<sub>A</sub>+x<sub>B</sub>", "2")} ; ${frac("y<sub>A</sub>+y<sub>B</sub>", "2")}) ، والمسافة AB = ${sq("(x<sub>B</sub>−x<sub>A</sub>)<sup>2</sup> + (y<sub>B</sub>−y<sub>A</sub>)<sup>2</sup>")}.` }
+          ],
+          workedPanel: `A(1 ; 2) و B(5 ; 5)  ⇒  AB = ${sq("16 + 9")} = 5`
+        },
+        {
+          id: "m5_systems",
+          title: "جملة معادلتين من الدرجة الأولى بمجهولين وتوظيفها في المشكلات",
+          mSection: "مقطع 05: جملة معادلتين",
+          badgeClass: "badge-m5",
+          semester: 2,
+          ideas: [
+            { title: "1. حل جملة معادلتين", text: "نحذف أحد المجهولين بالجمع أو التعويض، ثم نجد المجهول الثاني ونكتب الثنائية (x ; y)." }
+          ],
+          workedPanel: `x + y = 9 و x − y = 3  ⇒  x = 6 و y = 3`
+        },
+        {
+          id: "m5_functions",
+          title: "الدالة الخطية، الدالة التآلفية والتناسبية",
+          mSection: "مقطع 05: الدالة الخطية والتآلفية",
+          badgeClass: "badge-m5",
+          semester: 2,
+          ideas: [
+            { title: "1. الصورة والسابقة", text: "الدالة الخطية f(x) = ax والدالة التآلفية g(x) = ax + b. لتعيين سابقة y نحل f(x) = y." }
+          ],
+          workedPanel: `f(x) = 2x + 5  ⇒  سابقة 11 هي x حيث 2x + 5 = 11 ⇒ x = 3`
+        },
+        {
+          id: "m6_rotation",
+          title: "الدوران وخواصه",
+          mSection: "مقطع 06: الدوران",
+          badgeClass: "badge-m6",
+          semester: 2,
+          ideas: [
+            { title: "1. خواص الدوران", text: "يحفظ الدوران الأطوال وأقياس الزوايا والمساحات واستقامية النقط." }
+          ],
+          workedPanel: `صورة قطعة طولها 6 cm بدوران هي قطعة طولها 6 cm.`
+        },
+        {
+          id: "m6_angles_polygons",
+          title: "الزاويتان المركزية والمحيطية والمضلعات المنتظمة",
+          mSection: "مقطع 06: الزاويتان والمضلعات المنتظمة",
+          badgeClass: "badge-m6",
+          semester: 3,
+          ideas: [
+            { title: "1. الزاوية المحيطية والمركزية", text: "قياس الزاوية المحيطية يساوي نصف قياس الزاوية المركزية المحاصرة معها لنفس القوس." }
+          ],
+          workedPanel: `زاوية مركزية 80°  ⇒  زاوية محيطية تحصر نفس القوس = 40°`
+        },
+        {
+          id: "m6_space3d",
+          title: "هندسة الفضاء: الكرة والجلّة، المقاطع والتكبير والتصغير",
+          mSection: "مقطع 06: هندسة الفضاء",
+          badgeClass: "badge-m6",
+          semester: 3,
+          ideas: [
+            { title: "1. المساحة، الحجم، والتكبير/التصغير", text: `مساحة الكرة: 4πR<sup>2</sup> ، حجم الجلّة: ${frac("4", "3")}πR<sup>3</sup>. عند التكبير/التصغير بنسبة k: المساحة × k<sup>2</sup> والحجم × k<sup>3</sup>.` }
+          ],
+          workedPanel: `R = 5 cm  ⇒  مساحة الكرة = 100π cm<sup>2</sup>`
+        },
+        {
+          id: "m7_stats",
+          title: "الإحصاء: التكرارات المجمعة، المتوسط، الوسيط والمدى",
+          mSection: "مقطع 07: الإحصاء",
+          badgeClass: "badge-m7",
+          semester: 3,
+          ideas: [
+            { title: "1. الوسيط والمدى", text: "نرتّب السلسلة تصاعدياً لاستخراج الوسيط، والمدى = أكبر قيمة − أصغر قيمة." }
+          ],
+          workedPanel: `السلسلة المرتبة: 7 ، 9 ، 11 ، 14 ، 18  ⇒  الوسيط = 11 ، المدى = 11`
+        }
+      ];
+
+      const QUESTIONS = [
+        { id: "q1", lessonId: "m1_pgcd", type: "mcq", prompt: "باستعمال خوارزمية إقليدس، ما هو PGCD(24 ; 18) ؟", choices: ["6", "3", "9", "12"], answer: 0, solution: "24 = 18×1 + 6 ثم 18 = 6×3 + 0، فآخر باقٍ غير معدوم هو 6." },
+        { id: "q2", lessonId: "m1_pgcd", type: "fill", prompt: "بطريقة الطرح المتتالي، ما هو PGCD(20 ; 12) ؟", accepted: ["4"], xp: 10, solution: "20 − 12 = 8 ، 12 − 8 = 4 ، 8 − 4 = 4 ، 4 − 4 = 0 ⇒ PGCD = 4." },
+        { id: "q3", lessonId: "m1_pgcd", type: "fill", prompt: `اكتب البسط بعد اختزال الكسر ${frac("72", "48")} إلى كسر غير قابل للاختزال:`, accepted: ["3"], xp: 15, solution: `PGCD(72 ; 48) = 24 ⇒ الكسر المختزل هو ${frac("3", "2")}.` },
+        { id: "q4", lessonId: "m1_pgcd", type: "fill", prompt: "وضعية مساحة: مستطيل أبعاده 24 cm و 18 cm نغطيه بأكبر بلاطات مربعة متطابقة دون قصّ. كم بلاطة نحتاج ؟", accepted: ["12"], xp: 15, solution: "ضلع البلاطة = 6 cm؛ عدد البلاطات = (24 ÷ 6) × (18 ÷ 6) = 4 × 3 = 12." },
+        { id: "q5", lessonId: "m1_pgcd", type: "mcq", prompt: "وضعية محيط: مستطيل أبعاده 30 m و 20 m نغرس أعمدة على محيطه بمسافات متساوية بأكبر مسافة ممكنة. ما المسافة؟", choices: ["10 m", "5 m", "15 m", "20 m"], answer: 0, solution: "PGCD(30 ; 20) = 10 m." },
+        { id: "q6", lessonId: "m1_roots", type: "mcq", prompt: `بسّط العبارة ${sq("75")} − ${sq("12")} :`, choices: [`3${sq("3")}`, `${sq("63")}`, `5${sq("3")}`, `2${sq("3")}`], answer: 0, solution: `5${sq("3")} − 2${sq("3")} = 3${sq("3")}.` },
+        { id: "q7", lessonId: "m2_thales", type: "fill", prompt: `في وضعية طالس: ${frac("AM", "AB")} = ${frac("4", "10")} و BC = 15 cm و (MN) // (BC). احسب MN:`, accepted: ["6", "6.0"], xp: 15, solution: "MN = (4 × 15) / 10 = 6 cm." },
+        { id: "q8", lessonId: "m2_trig", type: "fill", prompt: `إذا كان sin(x) = 0.6 لزاوية حادة x، فما قيمة cos<sup>2</sup>(x) ؟`, accepted: ["0.64"], xp: 15, solution: "cos²(x) = 1 − 0.36 = 0.64." },
+        { id: "q9", lessonId: "m3_algebra", type: "mcq", prompt: `انشر وبسّط (x − 4)<sup>2</sup> :`, choices: [`x<sup>2</sup> − 8x + 16`, `x<sup>2</sup> − 16`, `x<sup>2</sup> + 8x + 16`, `x<sup>2</sup> − 4x + 16`], answer: 0, solution: `(x − 4)<sup>2</sup> = x<sup>2</sup> − 8x + 16.` },
+        { id: "q10", lessonId: "m3_eq_ineq", type: "mcq", prompt: "ما حلول المعادلة (x − 3)(2x + 4) = 0 ؟", choices: ["3 و −2", "−3 و 2", "3 و 2", "−3 و −2"], answer: 0, solution: "x − 3 = 0 ⇒ x = 3 ، أو 2x + 4 = 0 ⇒ x = −2." },
+        { id: "q11", lessonId: "m4_vectors", type: "fill", prompt: "إذا كان A(1 ; 2) و B(5 ; 5) في معلم متعامد ومتجانس، فما المسافة AB ؟", accepted: ["5", "5.0"], xp: 15, solution: "AB = √[(5−1)² + (5−2)²] = √25 = 5." },
+        { id: "q12", lessonId: "m5_systems", type: "mcq", prompt: "ما حل الجملة: x + y = 9 و x − y = 3 ؟", choices: ["(6 ; 3)", "(3 ; 6)", "(5 ; 4)", "(7 ; 2)"], answer: 0, solution: "2x = 12 ⇒ x = 6 و y = 3." },
+        { id: "q13", lessonId: "m5_functions", type: "fill", prompt: "لتكن f(x) = 2x + 5. ما سابقة العدد 11 ؟", accepted: ["3", "3.0"], xp: 10, solution: "2x + 5 = 11 ⇒ x = 3." },
+        { id: "q14", lessonId: "m6_angles_polygons", type: "fill", prompt: "زاوية مركزية قياسها 80°. ما قياس الزاوية المحيطية المحاصرة معها لنفس القوس بالدرجات ؟", accepted: ["40"], xp: 10, solution: "80° ÷ 2 = 40°." },
+        { id: "q15", lessonId: "m7_stats", type: "fill", prompt: "ما وسيط السلسلة المرتبة: 7 ، 9 ، 11 ، 14 ، 18 ؟", accepted: ["11"], xp: 10, solution: "الوسيط هو 11." }
+      ];
+
+      let state = {
+        activeClass: "4م1",
+        xp: 0,
+        classEnabledLessons: {
+          "4م1": LESSONS.map((l) => l.id),
+          "4م2": LESSONS.map((l) => l.id),
+          "4م3": LESSONS.map((l) => l.id)
+        },
+        lessonProgress: {}
+      };
+
+      let activeTab = "lessons";
+      let isLessonDetailOpen = false;
+      let navStack = [{ tab: "lessons", detail: false }];
+      let ignorePopState = false;
+      let filteredQuestions = [];
+      let currentQIdx = 0;
+      let selectedChoice = null;
+      let deferredPrompt = null;
+
+      const el = (id) => document.getElementById(id);
+
+      // توحيد مقارنة الإجابات: أرقام عربية/هندية، علامة الناقص، الفاصلة، المسافات
+      function normAns(v) {
+        return String(v)
+          .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+          .replace(/[\u2212\u2013\u2014]/g, "-")
+          .replace(/[\u066B,]/g, ".")
+          .replace(/\s+/g, "");
+      }
+      function matchAnswer(val, accepted) {
+        const a = normAns(val);
+        return accepted.some((x) => {
+          const b = normAns(x);
+          if (a === b) return true;
+          const na = Number(a), nb = Number(b);
+          return a !== "" && b !== "" && Number.isFinite(na) && Number.isFinite(nb) && na === nb;
+        });
+      }
+
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p && typeof p === "object") state = { ...state, ...p };
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function applyView(tab, detail = false, pushHistory = true) {
+        activeTab = tab;
+        isLessonDetailOpen = tab === "lessons" && detail;
+
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+
+        ["lessons", "questions", "installGuide", "weakness", "teacher"].forEach((id) => {
+          el(`tab-${id}`).hidden = id !== tab;
+        });
+
+        if (tab === "lessons") {
+          el("lessonsListCard").hidden = isLessonDetailOpen;
+          el("lessonDetailCard").hidden = !isLessonDetailOpen;
+          if (!isLessonDetailOpen) renderLessons();
+        }
+        if (tab === "questions") renderCurrentQuestion();
+        if (tab === "weakness") renderMasteryTable();
+        if (tab === "teacher") renderTeacherChecklist();
+
+        el("goBackBtn").disabled = navStack.length <= 1;
+
+        if (pushHistory && location.protocol !== "file:") {
+          try {
+            history.pushState({ tab, detail: isLessonDetailOpen }, "", `#${tab}${isLessonDetailOpen ? "-detail" : ""}`);
+          } catch (e) {}
+        }
+      }
+
+      function navigateTo(tab, detail = false) {
+        const top = navStack[navStack.length - 1];
+        if (top && top.tab === tab && top.detail === detail) return;
+        navStack.push({ tab, detail });
+        applyView(tab, detail, true);
+      }
+
+      function goBackOneStep() {
+        if (navStack.length > 1) {
+          navStack.pop();
+          const prev = navStack[navStack.length - 1];
+          ignorePopState = true;
+          try {
+            if (location.protocol !== "file:") history.back();
+          } catch (e) {}
+          setTimeout(() => { ignorePopState = false; }, 50);
+          applyView(prev.tab, prev.detail, false);
+        }
+      }
+
+      window.addEventListener("popstate", () => {
+        if (ignorePopState) return;
+        if (navStack.length > 1) {
+          navStack.pop();
+          const prev = navStack[navStack.length - 1];
+          applyView(prev.tab, prev.detail, false);
+        }
+      });
+
+      function getStat(id) {
+        if (!state.lessonProgress[id]) state.lessonProgress[id] = { correct: 0, attempts: 0 };
+        return state.lessonProgress[id];
+      }
+
+      function getMastery(id) {
+        const st = getStat(id);
+        return st.attempts === 0 ? 0 : Math.round((st.correct / st.attempts) * 100);
+      }
+
+      function getOverallMastery() {
+        const enabled = state.classEnabledLessons[state.activeClass] || [];
+        if (enabled.length === 0) return 0;
+        return Math.round(enabled.reduce((acc, id) => acc + getMastery(id), 0) / enabled.length);
+      }
+
+      function getRank(xp) {
+        let name = RANKS[0].name;
+        for (const r of RANKS) if (xp >= r.minXp) name = r.name;
+        return name;
+      }
+
+      function updateHUD() {
+        el("classSelector").value = state.activeClass;
+        el("activeClassLabel").textContent = state.activeClass;
+        el("xpTotal").textContent = `${state.xp} XP`;
+        el("rankName").textContent = getRank(state.xp);
+        el("masteryTotal").textContent = `${getOverallMastery()}%`;
+      }
+
+      function openLessonDetail(l) {
+        el("detailTitle").textContent = l.title;
+        const ideasHtml = l.ideas
+          .map((it) => `<div class="idea-item"><strong>${it.title}</strong><p style="margin:4px 0 0; white-space:pre-line;">${it.text}</p></div>`)
+          .join("");
+        el("detailBody").innerHTML = `
+          <div class="lesson-box"><h4>الأفكار والوضعيات</h4>${ideasHtml}</div>
+          <div class="lesson-box"><h4>أمثلة محلولة</h4><div class="math-panel">${l.workedPanel}</div></div>
+        `;
+        navigateTo("lessons", true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderLessons() {
+        const enabled = new Set(state.classEnabledLessons[state.activeClass] || []);
+        el("unlockedCountBadge").textContent = `${enabled.size} / ${LESSONS.length} موردًا مفعّلًا`;
+        const grid = el("lessonsGrid");
+        grid.innerHTML = "";
+
+        LESSONS.forEach((l, i) => {
+          const unlocked = enabled.has(l.id);
+          const pct = getMastery(l.id);
+          const card = document.createElement("div");
+          card.className = "lesson-card" + (unlocked ? "" : " locked");
+          card.innerHTML = `
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                <span class="badge ${l.badgeClass}">${l.mSection}</span>
+                <span class="badge ${unlocked ? "badge-gold" : "badge-lock"}">الفصل ${l.semester}</span>
+              </div>
+              <h3>${i + 1}. ${l.title}</h3>
+              <div style="font-size:13px; color:var(--muted);">الإتقان العلمي: <strong>${pct}%</strong></div>
+              <progress class="progress-mini" max="100" value="${pct}"></progress>
+            </div>
+            <button type="button" class="btn ${unlocked ? "btn-primary" : "btn-soft"}" ${unlocked ? "" : "disabled"}>
+              ${unlocked ? "فتح الدرس وجميع الأفكار" : "غير مفعّل"}
+            </button>
+          `;
+          if (unlocked) {
+            card.querySelector("button").addEventListener("click", () => openLessonDetail(l));
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      el("backToLessonsBtn").addEventListener("click", () => {
+        if (isLessonDetailOpen) goBackOneStep();
+        else applyView("lessons", false, false);
+      });
+
+      el("goBackBtn").addEventListener("click", goBackOneStep);
+
+      function rebuildQuestionQueue() {
+        const enabled = new Set(state.classEnabledLessons[state.activeClass] || []);
+        const filterVal = el("lessonFilter").value;
+        filteredQuestions = QUESTIONS.filter((q) => enabled.has(q.lessonId) && (filterVal === "all" || q.lessonId === filterVal));
+        currentQIdx = 0;
+        renderCurrentQuestion();
+      }
+
+      function populateLessonFilter() {
+        const sel = el("lessonFilter");
+        const prev = sel.value;
+        const enabled = new Set(state.classEnabledLessons[state.activeClass] || []);
+        sel.innerHTML = `<option value="all">كل الموارد المفعّلة</option>`;
+        LESSONS.filter((l) => enabled.has(l.id)).forEach((l) => {
+          const opt = document.createElement("option");
+          opt.value = l.id;
+          opt.textContent = l.title;
+          sel.appendChild(opt);
+        });
+        if (Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
+      }
+
+      function renderCurrentQuestion() {
+        el("qWorkedSolution").hidden = true;
+        if (filteredQuestions.length === 0) {
+          el("qIndexLabel").textContent = "لا توجد أسئلة";
+          el("qTopicLabel").textContent = "";
+          el("qPromptBox").innerHTML = "فعّل مورداً دراسياً واحداً على الأقل من لوحة الأستاذ.";
+          el("qAnswerBox").innerHTML = "";
+          return;
+        }
+        const q = filteredQuestions[currentQIdx];
+        const l = LESSONS.find((x) => x.id === q.lessonId);
+        el("qIndexLabel").textContent = `السؤال ${currentQIdx + 1} من ${filteredQuestions.length}`;
+        el("qTopicLabel").textContent = l ? l.title : "";
+        el("qPromptBox").innerHTML = `<div style="font-size:17px; font-weight:700;">${q.prompt}</div>`;
+
+        selectedChoice = null;
+        const box = el("qAnswerBox");
+        box.innerHTML = "";
+
+        if (q.type === "mcq") {
+          const list = document.createElement("div");
+          list.className = "choice-list";
+          q.choices.forEach((c, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "choice-btn";
+            btn.innerHTML = `<span class="math-expr">${c}</span>`;
+            btn.addEventListener("click", () => {
+              selectedChoice = idx;
+              list.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("selected"));
+              btn.classList.add("selected");
+            });
+            list.appendChild(btn);
+          });
+          box.appendChild(list);
+        } else {
+          box.innerHTML = `<div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0;"><label for="qFillInput"><strong>إجابتك:</strong></label><input type="text" id="qFillInput" class="fill-input" placeholder="اكتب الإجابة"></div>`;
+        }
+      }
+
+      el("checkQBtn").addEventListener("click", () => {
+        if (filteredQuestions.length === 0) return;
+        const q = filteredQuestions[currentQIdx];
+        const fb = el("qFeedback");
+        let ok = false;
+
+        if (q.type === "mcq") {
+          if (selectedChoice === null) {
+            fb.className = "feedback warn";
+            fb.textContent = "اختر إجابة أولاً.";
+            return;
+          }
+          ok = selectedChoice === q.answer;
+        } else {
+          const val = (el("qFillInput") ? el("qFillInput").value : "").trim().replace(",", ".");
+          if (!val) {
+            fb.className = "feedback warn";
+            fb.textContent = "أدخل إجابتك أولاً.";
+            return;
+          }
+          ok = matchAnswer(val, q.accepted);
+        }
+
+        const st = getStat(q.lessonId);
+        st.attempts += 1;
+        if (ok) {
+          st.correct += 1;
+          state.xp += q.xp || 10;
+          fb.className = "feedback ok";
+          fb.innerHTML = `<strong>إجابة صحيحة! (+${q.xp || 10} XP)</strong> يمكنك الانتقال إلى السؤال التالي أو مراجعة الحل المفصّل.`;
+        } else {
+          fb.className = "feedback err";
+          fb.innerHTML = `<strong>إجابة غير صحيحة.</strong> اضغط «عرض الحل المفصّل» لمراجعة خطوات الحل.`;
+        }
+
+        saveState();
+        updateHUD();
+        renderMasteryTable();
+      });
+
+      el("showSolutionBtn").addEventListener("click", () => {
+        if (filteredQuestions.length === 0) return;
+        const q = filteredQuestions[currentQIdx];
+        const sol = el("qWorkedSolution");
+        sol.hidden = false;
+        sol.innerHTML = `<h4>الحل المفصّل:</h4><p style="margin:0;">${q.solution}</p>`;
+      });
+
+      el("nextQBtn").addEventListener("click", () => {
+        if (filteredQuestions.length === 0) return;
+        currentQIdx = (currentQIdx + 1) % filteredQuestions.length;
+        renderCurrentQuestion();
+      });
+
+      el("prevQBtn").addEventListener("click", () => {
+        if (filteredQuestions.length === 0) return;
+        currentQIdx = (currentQIdx - 1 + filteredQuestions.length) % filteredQuestions.length;
+        renderCurrentQuestion();
+      });
+
+      el("lessonFilter").addEventListener("change", rebuildQuestionQueue);
+
+      function renderMasteryTable() {
+        const tbody = el("masteryTableBody");
+        tbody.innerHTML = "";
+        const weak = [];
+        LESSONS.forEach((l) => {
+          const st = getStat(l.id);
+          const pct = getMastery(l.id);
+          if (st.attempts > 0 && pct < 70) weak.push(`${l.title} (${pct}%)`);
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong>${l.title}</strong></td><td>${l.mSection}</td><td>الفصل ${l.semester}</td><td>${st.correct}</td><td>${st.attempts}</td><td><strong>${pct}%</strong></td>`;
+          tbody.appendChild(tr);
+        });
+        el("weaknessSummary").innerHTML = weak.length
+          ? `<strong>موارد تحتاج تركيزاً:</strong> ${weak.join(" ، ")}`
+          : "<strong>متابعة التقدم:</strong> ابدأ بالإجابة عن الأسئلة لقياس نسبة الإتقان في كل مورد.";
+      }
+
+      el("exportCsvBtn").addEventListener("click", () => {
+        const rows = [["المورد", "المقطع", "الفصل", "الصحيحة", "المحاولات", "الإتقان %"]];
+        LESSONS.forEach((l) => {
+          const st = getStat(l.id);
+          rows.push([l.title, l.mSection, l.semester, st.correct, st.attempts, getMastery(l.id)]);
+        });
+        const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `MindGeometry_${state.activeClass}_V08.csv`;
+        a.click();
+      });
+
+      function renderTeacherChecklist() {
+        const box = el("teacherChecklist");
+        box.innerHTML = "";
+        const enabled = new Set(state.classEnabledLessons[state.activeClass] || []);
+        LESSONS.forEach((l) => {
+          const lbl = document.createElement("label");
+          lbl.className = "lesson-box";
+          lbl.style.cssText = "display:flex; align-items:center; gap:10px; cursor:pointer; margin:0;";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = enabled.has(l.id);
+          cb.style.cssText = "width:20px; height:20px;";
+          cb.addEventListener("change", () => {
+            const set = new Set(state.classEnabledLessons[state.activeClass] || []);
+            if (cb.checked) set.add(l.id);
+            else set.delete(l.id);
+            state.classEnabledLessons[state.activeClass] = Array.from(set);
+            saveState();
+            updateHUD();
+            renderLessons();
+            populateLessonFilter();
+            rebuildQuestionQueue();
+          });
+          const sp = document.createElement("span");
+          sp.innerHTML = `<strong>${l.title}</strong>`;
+          lbl.appendChild(cb);
+          lbl.appendChild(sp);
+          box.appendChild(lbl);
+        });
+      }
+
+      el("resetDataBtn").addEventListener("click", () => {
+        if (!confirm("هل تريد تصفير بيانات التجربة المحلية؟")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navigateTo(btn.dataset.tab, false);
+        });
+      });
+
+      el("classSelector").addEventListener("change", (e) => {
+        state.activeClass = e.target.value;
+        saveState();
+        updateHUD();
+        renderLessons();
+        populateLessonFilter();
+        rebuildQuestionQueue();
+        renderTeacherChecklist();
+      });
+
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        el("installBtn").hidden = false;
+      });
+
+      el("installBtn").addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        el("installBtn").hidden = true;
+      });
+
+      loadState();
+      updateHUD();
+      renderLessons();
+      populateLessonFilter();
+      rebuildQuestionQueue();
+      renderMasteryTable();
+      renderTeacherChecklist();
+      applyView("lessons", false, false);
+    })();
+  </script>
+</body>
+</html>

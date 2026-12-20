@@ -292,7 +292,7 @@
       // كل متاهة شبكة 4×4 (مؤشرات 0 إلى 15): start، goal، وشرط الانتقال أو قيم الخلايا
       const MAZES = [
         {
-          mission: `المرحلة 1: انتقل إلى الهدف عبر خانات تُبسّط إلى <span class="math-expr">3${sq("2")}</span> أو <span class="math-expr">2${sq("2")}</span>`,
+          mission: `المرحلة 1: انتقل إلى الهدف عبر خانات تُبسّط إلى مضاعفات <span class="math-expr">${sq("2")}</span>`,
           hint: `تذكّر: ${sq("18")} = ${sq("9 × 2")} = 3${sq("2")} ، و ${sq("8")} = ${sq("4 × 2")} = 2${sq("2")}. تجنّب جمع ما تحت الجذرين!`,
           start: 0,
           goal: 15,
@@ -300,7 +300,7 @@
             { label: "بداية", tag: "انطلاق", ok: true, reason: "نقطة البداية." },
             { label: sq("18"), tag: "جرّب", ok: true, reason: `${sq("18")} = ${sq("9×2")} = 3${sq("2")}.` },
             { label: `${sq("9")}+${sq("4")}`, tag: "جرّب", ok: false, reason: `انتبه! ${sq("9")} + ${sq("4")} = 3 + 2 = 5 وليس ${sq("13")}.` },
-            { label: sq("50"), tag: "جرّب", ok: false, reason: `${sq("50")} = 5${sq("2")} وهو لا يطابق شرط هذه المرحلة.` },
+            { label: sq("75"), tag: "جرّب", ok: false, reason: `${sq("75")} = 5${sq("3")} ولا ينتمي لمسار ${sq("2")}.` },
 
             { label: sq("12"), tag: "جرّب", ok: false, reason: `${sq("12")} = 2${sq("3")} وهو ليس من مضاعفات ${sq("2")}.` },
             { label: sq("8"), tag: "جرّب", ok: true, reason: `${sq("8")} = ${sq("4×2")} = 2${sq("2")}.` },
@@ -530,7 +530,9 @@
             el("nextMazeBtn").hidden = false;
             el("nextMazeBtn").textContent = "المرحلة التالية ←";
           } else {
-            setFeedback("ok", `<strong>رائع!</strong> أتممت جميع مراحل متاهة الجذور. يمكنك إعادة اللعب من المرحلة الأولى.`);
+            setFeedback("ok", `<strong>رائع!</strong> أتممت جميع مراحل متاهة الجذور. يمكنك إعادة اللعب من المرحلة الأولى (تبقى نقاطك محفوظة).`);
+            el("nextMazeBtn").hidden = false;
+            el("nextMazeBtn").textContent = "إعادة اللعب من المرحلة الأولى";
           }
         } else {
           setFeedback("ok", `<strong>خطوة صحيحة:</strong> ${cell.reason}`);
@@ -545,16 +547,14 @@
       el("retryMazeBtn").addEventListener("click", initMaze);
 
       el("nextMazeBtn").addEventListener("click", () => {
-        if (state.mazeIdx + 1 < MAZES.length) {
-          state.mazeIdx += 1;
-          saveState();
-          initMaze();
-        }
+        state.mazeIdx = state.mazeIdx + 1 < MAZES.length ? state.mazeIdx + 1 : 0;
+        saveState();
+        initMaze();
       });
 
       el("resetAllBtn").addEventListener("click", () => {
         if (!confirm("هل تريد تصفير تقدم لعبة متاهة الجذور؟")) return;
-        localStorage.removeItem(STORAGE_KEY);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
         state = { mazeIdx: 0, xp: 0, solvedMazes: [], mistakes: 0 };
         initMaze();
       });

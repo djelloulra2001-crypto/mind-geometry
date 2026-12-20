@@ -1,66 +1,316 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ورشة البلاط | هندسة العقول للرياضيات</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:16px;background:#eef3fa;color:#102b50;font:17px/1.7 Tahoma,Arial}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:bold}strong{color:#94600a}main,details{background:white;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 32px #102b5010}summary,button{cursor:pointer;font:bold 16px Tahoma,Arial}button{padding:13px;border:0;background:#e6eef8;color:#102b50;border-radius:12px;min-width:45px}button:hover{filter:brightness(.94)}button:focus-visible{outline:3px solid #17a399}#check{background:#ffcb5b;flex:1}article{background:#0e284b;color:white;border-radius:16px;text-align:center;padding:12px;margin:14px 0}h1{font-size:26px;margin:5px 0}p{margin:6px 0}canvas{width:100%;display:block;max-width:510px;margin:auto}input{width:100%;accent-color:#1457aa;direction:ltr;height:32px}output{font-weight:bold;white-space:nowrap}footer,small{font-size:14px;color:#516986}footer{text-align:center}#msg{background:#eff6fb;padding:10px;border-radius:10px;margin:12px 0}progress{width:100%;accent-color:#078478}bdi{display:inline-block}#save{color:#954005}
-</style>
-<header>◇ هندسة العقول للرياضيات <strong id="score"></strong></header>
-<small>الرابعة متوسط / الفصل الأول / القاسم المشترك الأكبر</small>
-<details><summary>درس قصير مع مثال محلول</summary>
-<p>القاسم المشترك الأكبر لعددين هو أكبر عدد طبيعي يقسم كليهما دون باقٍ. في هذه الورشة نبحث عن أكبر بلاطة مربعة تغطي مع مثيلاتها مستطيلًا دون قصّ أو تداخل.</p>
-<p>مثال لأرضية طولها 30 سم وعرضها 18 سم. نطبّق خوارزمية إقليدس بقسمة العدد الأكبر على الأصغر، ثم نقسم المقسوم عليه على الباقي حتى يصبح الباقي صفرًا.</p>
-<div dir="ltr">30 = 18 × 1 + 12<br>18 = 12 × 1 + 6<br>12 = 6 × 2 + 0</div>
-آخر باقٍ غير معدوم هو 6. نضع 5 بلاطات طولًا و3 عرضًا، أي 15 بلاطة ضلع كل منها 6 سم.</details>
-<main><nav><h1>ورشة البلاط</h1><b id="stage"></b></nav>
-<progress id="bar" max="6"></progress>
-<p id="task"></p>
-<article><div id="dimensions"></div><canvas width="900" height="430" aria-label="معاينة البلاط والمساحة المتبقية"></canvas><div id="rest"></div></article>
-<section dir="ltr"><button id="minus" aria-label="أنقص واحدًا">−</button><input id="side" type="range" min="1" aria-label="طول ضلع البلاطة"><button id="plus" aria-label="زد واحدًا">+</button><output id="size" dir="rtl"></output></section>
-<div id="msg" role="status"></div>
-<nav><button id="hint">تلميح</button><button id="check">تحقّق من اختياري</button></nav></main>
-<footer>الأستاذ ربوح جلول • الجلفة • نسخة تجريبية 0.1<div id="save"></div></footer>
-<script>
-// بنك المراحل — الطول ثم العرض بالسنتيمتر
-const levels=[[24,18],[35,21],[42,30],[56,40],[72,48],[65,39]];
-const el=id=>document.getElementById(id), slider=el('side'),ctx=document.querySelector('canvas').getContext('2d');
-let i=0,a,b,g,won=false,steps;
-try{let v=Number(localStorage.getItem('mg.pgcd.01'));if(Number.isInteger(v)&&v>=0&&v<=levels.length)i=v}catch{}
-function save(){try{localStorage.setItem('mg.pgcd.01',i)}catch{el('save').textContent='الحفظ غير متاح في هذا المتصفح'}}
-function draw(){
- let s=+slider.value,w=Math.min(870/a,404/b),x=(900-a*w)/2,y=(430-b*w)/2;
- ctx.clearRect(0,0,900,430);ctx.fillStyle='#ff997f';ctx.fillRect(x,y,a*w,b*w);
- for(let r=0;r<Math.floor(b/s);r++)for(let c=0;c<Math.floor(a/s);c++){
- ctx.fillStyle=(r+c)%2?'#54cebf':'#99ede1';ctx.fillRect(x+c*s*w,y+r*s*w,s*w-2,s*w-2)}
- el('size').textContent=s+' سم';
- el('rest').textContent=a%s||b%s?'المتبقي بالمرجاني • طولًا '+a%s+' سم، عرضًا '+b%s+' سم':'تغطية كاملة • '+a/s*b/s+' بلاطة';
- if(!won)el('msg').textContent='حرّك المؤشر أو استخدم الزرّين لتغيير طول الضلع.';
-}
-function start(){
- won=i===levels.length;
- [a,b]=levels[Math.min(i,levels.length-1)];
- let m=a,n=b;steps=[];
- while(n){steps.push(m+' = '+n+' × '+Math.floor(m/n)+' + '+m%n);[m,n]=[n,m%n]}g=m;
- el('score').textContent='★ '+i*10+' نقطة';el('bar').value=i;
- el('stage').textContent=won?'اكتملت الورشة':'المرحلة '+(i+1)+' من 6';
- el('task').textContent=won?'أحسنت! أتممت المراحل الست.':'غطِّ المستطيل بأكبر بلاطات مربعة متطابقة ممكنة دون قصّ. ما طول ضلع البلاطة؟';
- el('dimensions').textContent='الطول '+a+' سم • العرض '+b+' سم';
- slider.max=b;slider.value=won?g:4;draw();
- for(let id of ['side','minus','plus','hint'])el(id).disabled=won;
- el('check').textContent=won?'أعد اللعب من الصفر':'تحقّق من اختياري';
- if(won)el('msg').textContent='تذكّر أن ضلع البلاطة يجب أن يقسم البعدين، وأن يكون أكبر قاسم مشترك بينهما.';
-}
-slider.oninput=draw;
-el('plus').onclick=()=>{slider.stepUp();draw()};
-el('minus').onclick=()=>{slider.stepDown();draw()};
-el('hint').onclick=()=>el('msg').innerHTML='ابدأ بالقسمة التالية ثم تابع باستعمال الباقي. <bdi dir="ltr">'+steps[0]+'</bdi>';
-el('check').onclick=()=>{
- if(won){if(i===levels.length&&el('check').textContent.includes('الصفر')){if(!confirm('هل تريد تصفير النقاط وإعادة اللعب؟'))return;i=0;save()}start();return}
- let s=+slider.value;
- if(s!==g){el('msg').textContent=a%s||b%s?'بقي شريط غير مغطى. جرّب عددًا يقسم الطول والعرض معًا.':'هذا قاسم مشترك صحيح، لكن يوجد قاسم أكبر منه. جرّب بلاطة أكبر.';return}
- won=true;i++;save();el('bar').value=i;el('score').textContent='★ '+i*10+' نقطة';
- for(let id of ['side','minus','plus','hint'])el(id).disabled=true;
- el('msg').innerHTML='أحسنت! الضلع الأكبر '+g+' سم. عدد البلاطات <bdi dir="ltr">'+a/g+' × '+b/g+' = '+a/g*(b/g)+'</bdi>. إليك التحقق بخوارزمية إقليدس<div dir="ltr">'+steps.join('<br>')+'</div>';
- el('check').textContent=i===levels.length?'اعرض النتيجة':'المرحلة التالية';
-};start();
-</script></html>
-```[cite: 1]
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ورشة المحيط | هندسة العقول للرياضيات</title>
+  <style>
+    :root {
+      --navy-950: #06152d;
+      --navy-900: #0a1f44;
+      --navy-800: #123166;
+      --gold: #e5a93c;
+      --gold-light: #ffe08a;
+      --bg: #edf2f9;
+      --soft: #f5f8fd;
+      --border: #d8e3f2;
+      --muted: #526885;
+      --success: #0d8a5f;
+      --success-bg: #e6f7f0;
+      --warn: #c86d12;
+      --warn-bg: #fff4e5;
+      --error: #c92a2a;
+      --error-bg: #fff0f0;
+      --shadow: 0 10px 28px rgba(10, 31, 68, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 900px;
+      padding: 16px;
+      background: linear-gradient(180deg, #e4ecf8 0%, var(--bg) 100%);
+      color: var(--navy-900);
+      font: 17px/1.7 "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: #fff; padding: 14px 20px; border-radius: 18px;
+      border-bottom: 3px solid var(--gold); box-shadow: var(--shadow);
+    }
+    .brand { font-weight: 800; font-size: 18px; }
+    .brand small { display: block; font-weight: 400; font-size: 13px; color: var(--gold-light); }
+    .pill {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(229,169,60,.45);
+      border-radius: 999px; padding: 5px 14px; font-weight: 700; font-size: 14px;
+    }
+    .pill strong { color: var(--gold-light); }
+    .meta { margin: 10px 4px; font-size: 14px; color: var(--muted); }
+    .card {
+      background: #fff; border-radius: 18px; padding: 20px; margin: 14px 0;
+      box-shadow: var(--shadow); border: 1px solid rgba(16,43,80,.06);
+    }
+    details summary { cursor: pointer; font-weight: 700; }
+    .example { background: var(--soft); border-right: 4px solid #2ea3f2; border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+    .math { direction: ltr; text-align: left; background: var(--navy-950); color: var(--gold-light);
+      padding: 10px 14px; border-radius: 10px; margin: 8px 0; font: 15px/1.7 Consolas, "Courier New", monospace; }
+    h1 { margin: 0; font-size: 24px; }
+    .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { background: #e8f1fc; color: var(--navy-800); font-weight: 700; padding: 5px 14px; border-radius: 999px; font-size: 14px; }
+    progress { width: 100%; height: 10px; accent-color: var(--success); margin: 8px 0; }
+    .task { font-weight: 600; margin: 8px 0 12px; }
+    .board { background: radial-gradient(circle at top, #13325e, var(--navy-950)); color: #fff;
+      border-radius: 16px; padding: 12px; border: 1px solid rgba(229,169,60,.35); }
+    .board-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; color: var(--gold-light); font-weight: 700; font-size: 15px; }
+    canvas { display: block; width: 100%; max-width: 760px; height: auto; margin: 8px auto; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #dce7f7; justify-content: center; }
+    .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 5px; vertical-align: middle; }
+    .controls { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px;
+      background: var(--soft); padding: 12px; border-radius: 14px; margin: 14px 0; border: 1px solid #dce6f5; direction: ltr; }
+    @media (max-width: 560px) { .controls { grid-template-columns: auto 1fr auto; } .controls output { grid-column: 1 / -1; text-align: center; } }
+    button { cursor: pointer; font: 700 15px "Segoe UI", Tahoma, Arial, sans-serif; padding: 11px 16px; min-height: 46px; min-width: 46px;
+      border: 0; border-radius: 12px; background: #e3edf9; color: var(--navy-900); }
+    button:hover:not(:disabled) { filter: brightness(.95); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #2ea3f2; outline-offset: 2px; }
+    input[type=range] { width: 100%; height: 34px; accent-color: var(--navy-800); }
+    output { font-weight: 800; white-space: nowrap; min-width: 70px; text-align: center; direction: rtl; }
+    .feedback { border-radius: 14px; padding: 13px 16px; margin: 12px 0; border-right: 5px solid #2ea3f2; background: var(--soft); }
+    .feedback.ok { background: var(--success-bg); border-right-color: var(--success); }
+    .feedback.warn { background: var(--warn-bg); border-right-color: var(--warn); }
+    .feedback.err { background: var(--error-bg); border-right-color: var(--error); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    #check { flex: 1 1 200px; background: linear-gradient(135deg, #ffd166, var(--gold)); font-size: 16px; }
+    .link { background: #f1f5f9; color: var(--muted); font-size: 14px; }
+    bdi { white-space: nowrap; }
+    footer { text-align: center; color: var(--muted); font-size: 14px; margin: 18px 0 8px; }
+    .save { color: var(--warn); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">◇ هندسة العقول للرياضيات<small>نبني الفكر قبل أن نعلّم الحساب</small></div>
+    <div class="pill">النقاط: <strong id="score">0</strong></div>
+  </header>
+  <div class="meta">السنة الرابعة متوسط — الفصل الأول — القاسم المشترك الأكبر (PGCD) في وضعية المحيط</div>
 
+  <details class="card">
+    <summary>درس قصير مع مثال محلول</summary>
+    <p>
+      نريد غرس أعمدة على محيط قطعة أرض مستطيلة بمسافات متساوية، مع وجود عمود في كل ركن.
+      لكي يقع عمود في كل ركن يجب أن تقسم المسافة بين عمودين كلًّا من الطول والعرض.
+      وأكبر مسافة ممكنة (أي أقل عدد من الأعمدة) هي <strong>القاسم المشترك الأكبر</strong> للبعدين.
+    </p>
+    <div class="example">
+      <p><strong>مثال:</strong> قطعة أرض طولها <bdi dir="ltr">30 m</bdi> وعرضها <bdi dir="ltr">18 m</bdi>:</p>
+      <div class="math">30 = 18 × 1 + 12<br>18 = 12 × 1 + 6<br>12 = 6 × 2 + 0  ⇒  PGCD(30 ; 18) = 6</div>
+      <p>
+        المسافة بين عمودين = <strong>6 م</strong>. المحيط <bdi dir="ltr">2 × (30 + 18) = 96 m</bdi>،
+        إذن عدد الأعمدة <bdi dir="ltr">96 ÷ 6 = 16</bdi> عمودًا.
+      </p>
+    </div>
+  </details>
+
+  <main class="card">
+    <div class="head">
+      <h1>ورشة المحيط</h1>
+      <span class="badge" id="stage"></span>
+    </div>
+    <progress id="bar" max="6" value="0" aria-label="تقدّم المراحل"></progress>
+    <p class="task" id="task"></p>
+
+    <section class="board" aria-label="معاينة غرس الأعمدة">
+      <div class="board-top">
+        <span id="dims"></span>
+        <span id="perim"></span>
+      </div>
+      <canvas id="cv" width="900" height="430" aria-label="قطعة الأرض والأعمدة المغروسة على محيطها"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:#54cebf"></i>عمود مغروس</span>
+        <span><i class="sw" style="background:#ffe08a"></i>ركن</span>
+        <span><i class="sw" style="background:#ff6b6b"></i>مسافة غير منتظمة</span>
+      </div>
+      <div id="info" style="text-align:center; font-size:14px; margin-top:6px;"></div>
+    </section>
+
+    <div class="controls">
+      <button id="minus" aria-label="أنقص المسافة بمتر واحد">−</button>
+      <input id="side" type="range" min="1" value="4" aria-label="المسافة بين عمودين بالمتر">
+      <button id="plus" aria-label="زد المسافة بمتر واحد">+</button>
+      <output id="size" for="side"></output>
+    </div>
+
+    <div id="msg" class="feedback" role="status" aria-live="polite"></div>
+
+    <div class="actions">
+      <button id="hint">تلميح</button>
+      <button id="check">تحقّق من اختياري</button>
+      <button id="reset" class="link">إعادة ضبط التقدّم</button>
+    </div>
+  </main>
+
+  <footer>
+    الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات (ورشة المحيط 0.1)
+    <div class="save" id="save"></div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = "mg.perim.01";
+      // المراحل: [الطول، العرض] بالمتر
+      var levels = [[60, 36], [45, 30], [84, 48], [72, 54], [90, 60], [96, 64]];
+      var POINTS = 10;
+
+      var el = function (id) { return document.getElementById(id); };
+      var slider = el("side");
+      var ctx = el("cv").getContext("2d");
+      var i = 0, a = 0, b = 0, g = 0, steps = [], solved = false, hintN = 0;
+
+      try {
+        var v = Number(localStorage.getItem(KEY));
+        if (Number.isInteger(v) && v >= 0 && v <= levels.length) i = v;
+      } catch (e) {}
+
+      function save() {
+        try { localStorage.setItem(KEY, String(i)); }
+        catch (e) { el("save").textContent = "الحفظ المحلي غير متاح في هذا المتصفح."; }
+      }
+
+      function euclid(x, y) {
+        var m = Math.max(x, y), n = Math.min(x, y), out = [];
+        while (n) { out.push(m + " = " + n + " × " + Math.floor(m / n) + " + " + (m % n)); var t = m % n; m = n; n = t; }
+        return { gcd: m, steps: out };
+      }
+
+      function setMsg(type, html) {
+        var box = el("msg");
+        box.className = "feedback" + (type ? " " + type : "");
+        box.innerHTML = html;
+      }
+
+      function dot(x, y, r, color, ring) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill();
+        if (ring) { ctx.lineWidth = 2; ctx.strokeStyle = "#06152d"; ctx.stroke(); }
+      }
+
+      // نرسم أعمدة ضلعٍ ضلعٍ بدءًا من الركن؛ آخر مسافة غير منتظمة تُرسم بالأحمر المتقطع
+      function drawSide(x0, y0, x1, y1, len, s, scale) {
+        var dx = (x1 - x0) / len, dy = (y1 - y0) / len, k = 0;
+        var r = Math.max(5, Math.min(11, s * scale * 0.3));
+        var lastPos = 0;
+        for (var p = s; p < len; p += s) { dot(x0 + dx * p, y0 + dy * p, r, "#54cebf", false); lastPos = p; }
+        if (len % s !== 0) {
+          ctx.save(); ctx.setLineDash([6, 5]); ctx.lineWidth = 3; ctx.strokeStyle = "#ff6b6b";
+          ctx.beginPath(); ctx.moveTo(x0 + dx * lastPos, y0 + dy * lastPos); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore();
+        }
+      }
+
+      function draw() {
+        var s = +slider.value;
+        var W = 900, H = 430, pad = 62;
+        var scale = Math.min((W - pad * 2) / a, (H - pad * 2) / b);
+        var rw = a * scale, rh = b * scale, x = (W - rw) / 2, y = (H - rh) / 2;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.07)"; ctx.fillRect(x, y, rw, rh);
+        ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,224,138,.55)"; ctx.strokeRect(x, y, rw, rh);
+
+        drawSide(x, y, x + rw, y, a, s, scale);            // الأعلى
+        drawSide(x + rw, y, x + rw, y + rh, b, s, scale);  // اليمين
+        drawSide(x + rw, y + rh, x, y + rh, a, s, scale);  // الأسفل
+        drawSide(x, y + rh, x, y, b, s, scale);            // اليسار
+        [[x, y], [x + rw, y], [x + rw, y + rh], [x, y + rh]].forEach(function (c) { dot(c[0], c[1], 12, "#ffe08a", true); });
+
+        ctx.fillStyle = "#fff"; ctx.font = "bold 30px Tahoma, Arial, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(a + " م", x + rw / 2, Math.max(30, y - 22));
+        ctx.save(); ctx.translate(Math.max(28, x - 22), y + rh / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(b + " م", 0, 0); ctx.restore();
+
+        el("size").textContent = s + " م";
+        var ra = a % s, rb = b % s;
+        if (ra === 0 && rb === 0) {
+          el("info").innerHTML = "عمود في كل ركن ✓ — عدد الأعمدة: <bdi dir=\"ltr\">2 × (" + a + " + " + b + ") ÷ " + s + " = " + (2 * (a + b) / s) + "</bdi>";
+        } else {
+          el("info").innerHTML = "مسافة غير منتظمة — الباقي طولًا: <bdi dir=\"ltr\">" + ra + " m</bdi> ، وعرضًا: <bdi dir=\"ltr\">" + rb + " m</bdi>";
+        }
+      }
+
+      function start() {
+        solved = false; hintN = 0;
+        var done = i >= levels.length;
+        var lv = levels[Math.min(i, levels.length - 1)];
+        a = lv[0]; b = lv[1];
+        var res = euclid(a, b); g = res.gcd; steps = res.steps;
+
+        el("score").textContent = String(i * POINTS);
+        el("bar").value = i;
+        el("stage").textContent = done ? "اكتملت الورشة" : "المرحلة " + (i + 1) + " من " + levels.length;
+        el("dims").innerHTML = "قطعة الأرض: <bdi dir=\"ltr\">" + a + " m × " + b + " m</bdi>";
+        el("perim").innerHTML = "المحيط: <bdi dir=\"ltr\">2 × (" + a + " + " + b + ") = " + (2 * (a + b)) + " m</bdi>";
+        slider.max = Math.min(a, b);
+        slider.value = done ? g : Math.min(4, Math.min(a, b));
+
+        ["side", "minus", "plus", "hint"].forEach(function (id) { el(id).disabled = done; });
+        el("task").textContent = done
+          ? "أحسنت! أتممت المراحل الست."
+          : "نريد غرس أعمدة على محيط قطعة الأرض بمسافات متساوية، مع عمود في كل ركن. ما أكبر مسافة ممكنة بين عمودين متتاليين؟";
+        el("check").textContent = done ? "أعد اللعب من المرحلة 1" : "تحقّق من اختياري";
+        setMsg("", done
+          ? "تذكّر: المسافة المطلوبة هي PGCD الطول والعرض، وعدد الأعمدة = المحيط ÷ المسافة."
+          : "حرّك المؤشر أو استعمل الزرّين لتغيير المسافة بين الأعمدة، ثم اضغط «تحقّق من اختياري».");
+        draw();
+      }
+
+      slider.addEventListener("input", draw);
+      el("plus").addEventListener("click", function () { slider.stepUp(); draw(); });
+      el("minus").addEventListener("click", function () { slider.stepDown(); draw(); });
+
+      el("hint").addEventListener("click", function () {
+        if (solved) return;
+        hintN += 1;
+        if (hintN === 1) {
+          setMsg("warn", "<strong>تلميح 1:</strong> لكي يقع عمود في كل ركن، يجب أن تقسم المسافة كلًّا من <bdi dir=\"ltr\">" + a + "</bdi> و<bdi dir=\"ltr\">" + b + "</bdi>.");
+        } else if (hintN === 2) {
+          setMsg("warn", "<strong>تلميح 2:</strong> ابدأ بخوارزمية إقليدس:<div class=\"math\">" + steps[0] + "</div>");
+        } else {
+          setMsg("warn", "<strong>تلميح 3:</strong> تابع القسمة على الباقي حتى يصبح الباقي صفرًا:<div class=\"math\">" + steps.join("<br>") + "</div>");
+          el("hint").disabled = true;
+        }
+      });
+
+      el("check").addEventListener("click", function () {
+        if (i >= levels.length) {
+          if (!confirm("هل تريد تصفير النقاط وإعادة اللعب من المرحلة 1؟")) return;
+          i = 0; save(); start(); return;
+        }
+        if (solved) { i += 1; save(); start(); return; }
+
+        var s = +slider.value;
+        if (a % s !== 0 || b % s !== 0) {
+          setMsg("err", "<strong>لا يقع عمود في كل ركن:</strong> المسافة <bdi dir=\"ltr\">" + s + "</bdi> لا تقسم <bdi dir=\"ltr\">" + a + "</bdi> و<bdi dir=\"ltr\">" + b + "</bdi> معًا. جرّب عددًا يقسم البعدين.");
+          return;
+        }
+        if (s !== g) {
+          setMsg("warn", "<strong>مسافة صحيحة، لكنها ليست الأكبر:</strong> يمكن غرس عدد أقل من الأعمدة بمسافة أكبر. جرّب قيمة أكبر.");
+          return;
+        }
+        solved = true;
+        ["side", "minus", "plus", "hint"].forEach(function (id) { el(id).disabled = true; });
+        var posts = 2 * (a + b) / g;
+        setMsg("ok", "<strong>أحسنت! (+" + POINTS + " نقاط)</strong> أكبر مسافة هي <strong>" + g + " م</strong> وعدد الأعمدة <bdi dir=\"ltr\">2 × (" + a + " + " + b + ") ÷ " + g + " = " + posts + "</bdi> عمودًا.<div class=\"math\">" + steps.join("<br>") + "</div>");
+        el("score").textContent = String((i + 1) * POINTS);
+        el("bar").value = i + 1;
+        el("check").textContent = (i + 1 >= levels.length) ? "اعرض النتيجة" : "المرحلة التالية ←";
+      });
+
+      el("reset").addEventListener("click", function () {
+        if (!confirm("هل تريد تصفير تقدّم ورشة المحيط والبدء من المرحلة الأولى؟")) return;
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        i = 0; start();
+      });
+
+      start();
+    })();
+  </script>
+</body>
+</html>

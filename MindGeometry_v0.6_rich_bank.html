@@ -466,6 +466,7 @@
 
       const sq = (x) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${x}</span></span>`;
       const frac = (n, d) => `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`;
+      const sup = (base, exp) => `<span class="math-expr">${base}<sup>${exp}</sup></span>`;
 
       const LESSONS = [
         {
@@ -840,6 +841,26 @@
 
       const el = (id) => document.getElementById(id);
 
+      // توحيد مقارنة الإجابات: أرقام عربية/هندية، علامة الناقص، الفاصلة، المسافات
+      function normAns(v) {
+        return String(v)
+          .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+          .replace(/[\u2212\u2013\u2014]/g, "-")
+          .replace(/[\u066B,]/g, ".")
+          .replace(/\s+/g, "");
+      }
+      function matchAnswer(val, accepted) {
+        const a = normAns(val);
+        return accepted.some((x) => {
+          const b = normAns(x);
+          if (a === b) return true;
+          const na = Number(a), nb = Number(b);
+          return a !== "" && b !== "" && Number.isFinite(na) && Number.isFinite(nb) && na === nb;
+        });
+      }
+
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -1017,7 +1038,7 @@
             fb.textContent = "أدخل إجابتك أولاً.";
             return;
           }
-          isCorrect = currentQ.accepted.includes(val);
+          isCorrect = matchAnswer(val, currentQ.accepted);
         }
 
         const st = getLessonStat(currentQ.lessonId);
