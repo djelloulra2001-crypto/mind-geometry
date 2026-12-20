@@ -3,103 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1f44">
+  <meta name="theme-color" content="#07162e">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>هندسة العقول للرياضيات | البوابة الموحّدة</title>
+  <title>هندسة العقول للرياضيات | خريطة العوالم</title>
   <style>
     :root {
-      --navy-950: #06152d;
-      --navy-900: #0a1f44;
-      --navy-800: #123166;
+      --navy-950: #061326;
+      --navy-900: #0b1f3d;
+      --navy-800: #13315c;
       --gold: #e5a93c;
       --gold-light: #ffe08a;
-      --bg: #edf2f9;
-      --card: #ffffff;
-      --soft: #f5f8fd;
-      --border: #d5e0f0;
-      --muted: #4b6280;
-      --shadow: 0 10px 26px rgba(10, 31, 68, 0.08);
+      --card-bg: rgba(11, 31, 61, 0.92);
+      --border: rgba(229, 169, 60, 0.35);
+      --text: #f4f7fb;
+      --muted: #b8c7dc;
       --radius: 16px;
     }
 
     * { box-sizing: border-box; }
 
     body {
-      margin: 0 auto;
-      max-width: 1180px;
-      padding: 16px;
-      background: linear-gradient(180deg, #e2ebf7 0%, var(--bg) 100%);
-      color: var(--navy-900);
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.75;
+      margin: 0;
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(229, 169, 60, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 35%, rgba(56, 130, 246, 0.14), transparent 40%),
+        linear-gradient(180deg, #07162e 0%, #0b2242 55%, #061326 100%);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      padding-bottom: 78px;
     }
 
-    .header {
-      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 16px 22px;
-      border-bottom: 3px solid var(--gold);
-      box-shadow: var(--shadow);
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 48px; height: 48px; border-radius: 12px; background: var(--navy-900); }
-    .brand h1 { margin: 0; font-size: 20px; }
-    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--gold-light); }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .unit-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       gap: 10px;
-      background: var(--soft);
+      background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-decoration: none;
-      color: var(--navy-900);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      border-bottom: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .unit-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
+    .prof-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .unit-card strong { font-size: 16px; color: var(--navy-800); display: block; }
-    .unit-card span { font-size: 13.5px; color: var(--muted); }
+    .prof-badge img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: var(--navy-950);
+    }
+
+    .prof-badge strong { display: block; font-size: 14.5px; }
+    .prof-badge span { font-size: 12px; color: var(--gold-light); }
+
+    .brand-title {
+      text-align: center;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
 
     .btn {
       font-family: inherit;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       padding: 8px 14px;
-      min-height: 40px;
-      border: 0;
       border-radius: 10px;
+      border: 0;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -107,11 +119,102 @@
       gap: 6px;
     }
 
-    .btn-gold { background: linear-gradient(135deg, #ffd166, var(--gold)); color: var(--navy-950); }
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.14);
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd166, var(--gold));
+      color: var(--navy-950);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .worlds-map {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .world-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(19, 49, 92, 0.95), rgba(8, 22, 45, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .world-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .world-card.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(35, 62, 106, 0.95), rgba(14, 31, 59, 0.98));
+      border-color: var(--gold);
+    }
+
+    .world-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .world-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(229, 169, 60, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+    }
+
+    .world-card h2 {
+      margin: 0;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .world-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .world-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .viewer-shell {
+      margin-top: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
     }
 
     .viewer-bar {
@@ -121,147 +224,252 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      background: var(--navy-900);
-      color: #fff;
+      background: var(--navy-950);
       border-bottom: 2px solid var(--gold);
     }
 
     .viewer-frame {
       width: 100%;
-      height: 82vh;
-      min-height: 560px;
+      height: 78vh;
+      min-height: 540px;
       border: 0;
       display: block;
       background: #fff;
     }
 
-    footer {
-      text-align: center;
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(6, 19, 38, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 0;
       color: var(--muted);
-      font-size: 13.5px;
-      margin: 20px 0 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      background: rgba(229, 169, 60, 0.14);
+    }
+
+    @media (max-width: 720px) {
+      .worlds-map { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="brand">
-      <img src="./icon.svg" alt="شعار هندسة العقول للرياضيات">
-      <div>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="prof-badge">
+        <img src="./icon.svg" alt="شعار هندسة العقول">
+        <div>
+          <strong>الأستاذ ربوح جلول</strong>
+          <span>المستوى 5: خبير الهندسة • 1,250 XP</span>
+        </div>
+      </div>
+
+      <div class="brand-title">
         <h1>هندسة العقول للرياضيات</h1>
-        <p>البوابة الموحّدة • السنة الرابعة متوسط (BEM)</p>
+        <p>السنة الرابعة متوسط - BEM</p>
       </div>
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn btn-gold" id="installBtn" hidden>تثبيت التطبيق</button>
-      <button type="button" class="btn btn-soft" id="portalHomeBtn">الرئيسية</button>
-    </div>
-  </header>
 
-  <section id="portalGridSection" class="card">
-    <h2 style="margin:0 0 8px; font-size:19px;">وحدات المشروع المترابطة</h2>
-    <p style="margin:0 0 16px; color:var(--muted);">
-      تُفتح كل وحدة داخل إطار مدمج مع شريط رجوع ثابت لإغلاقها والعودة إلى البوابة فوراً.
-    </p>
-
-    <div class="grid-3">
-      <a class="unit-card" href="./MindGeometry.html" data-unit-title="ورشة البلاط — النسخة الأصلية (V0.1)">
-        <strong>ورشة البلاط — V0.1</strong>
-        <span>النموذج الأولي لتقسيم المساحات والقواسم.</span>
-      </a>
-      <a class="unit-card" href="./MindGeometry_v0.2_improved.html" data-unit-title="ورشة البلاط — النسخة المطوّرة (V0.2)">
-        <strong>ورشة البلاط — V0.2</strong>
-        <span>رسم عالي الدقة وتلميحات وتحدٍ إضافي.</span>
-      </a>
-      <a class="unit-card" href="./MindGeometry_game_roots_maze.html" data-unit-title="لعبة متاهة الجذور">
-        <strong>لعبة متاهة الجذور</strong>
-        <span>تبسيط الجذور التربيعية عبر مراحل المتاهة.</span>
-      </a>
-      <a class="unit-card" href="./MindGeometry_v0.3_platform.html" data-unit-title="منصة الأقسام والألعاب (V0.3)">
-        <strong>منصة الأقسام والألعاب — V0.3</strong>
-        <span>إدارة الأقسام والدروس والألعاب المدمجة.</span>
-      </a>
-      <a class="unit-card" href="./MindGeometry_v0.4_curriculum.html" data-unit-title="منصة التوزيع السنوي (V0.4)">
-        <strong>منصة التوزيع السنوي — V0.4</strong>
-        <span>مقاطع التوزيع السنوي والكتابة الرياضية.</span>
-      </a>
-      <a class="unit-card" href="./MindGeometry_v0.5_smart_bank.html" data-unit-title="بنك الأسئلة والتصحيح الذكي (V0.5)">
-        <strong>بنك الأسئلة الذكي — V0.5</strong>
-        <span>تدريب متدرج وتكرار متباعد وإتقان علمي.</span>
-      </a>
-      <a class="unit-card" href="./MindGeometry_v0.6_rich_bank.html" data-unit-title="بنك المعلومات والأسئلة الموسّع (V0.6)">
-        <strong>بنك المعلومات الموسّع — V0.6</strong>
-        <span>شرح موسّع وأمثلة وتمارين إضافية.</span>
-      </a>
-    </div>
-  </section>
-
-  <section id="unitViewerSection" class="card" hidden style="padding:0; overflow:hidden;">
-    <div class="viewer-bar">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-gold" id="backToPortalBtn">← رجوع للبوابة</button>
-        <strong id="unitViewerTitle" style="color:var(--gold-light);"></strong>
+      <div class="stats-row">
+        <span class="pill">★ 48</span>
+        <span class="pill">🔑 3</span>
+        <button type="button" class="btn btn-gold" id="installBtn" hidden>تثبيت</button>
       </div>
-      <a id="unitNewTabLink" href="#" target="_blank" rel="noopener" class="btn btn-soft">فتح في تبويب مستقل</a>
-    </div>
-    <iframe id="unitFrame" class="viewer-frame" src="about:blank" title="عارض الوحدة التفاعلية"></iframe>
-  </section>
+    </header>
 
- <footer>
-  الأستاذ ربوح جلول • ولاية الجلفة • مشروع هندسة العقول للرياضيات
-</footer>
+    <main id="worldsSection" class="worlds-map">
+      <a class="world-card" href="./MindGeometry_v0.4_curriculum.html" data-title="عالم 1: جزيرة الأعداد و PGCD">
+        <div class="world-top">
+          <span class="world-tag">عالم 1</span>
+          <span class="status-badge">مكتمل 100% 🏆</span>
+        </div>
+        <h2>جزيرة الأعداد و PGCD</h2>
+        <p>القواسم المشتركة، خوارزمية إقليدس، واختزال الكسور.</p>
+        <div class="world-footer">
+          <span class="status-badge">التوزيع والمقاطع</span>
+          <span class="btn btn-ghost">دخول</span>
+        </div>
+      </a>
+
+      <a class="world-card" href="./MindGeometry_v0.5_smart_bank.html" data-title="عالم 2: وادي الجذور التربيعية">
+        <div class="world-top">
+          <span class="world-tag">عالم 2</span>
+          <span class="status-badge">المرحلة 4/6</span>
+        </div>
+        <h2>وادي الجذور التربيعية</h2>
+        <p>تبسيط الجذور، الحساب عليها، وبنك التصحيح الذكي.</p>
+        <div class="world-footer">
+          <span class="status-badge">تحدي الجذور</span>
+          <span class="btn btn-gold">ابدأ ▶</span>
+        </div>
+      </a>
+
+      <a class="world-card" href="./MindGeometry_v0.3_platform.html" data-title="عالم 3: قلعة طاليس والمثلثات">
+        <div class="world-top">
+          <span class="world-tag">عالم 3</span>
+          <span class="status-badge">منصة الأقسام</span>
+        </div>
+        <h2>قلعة طاليس والمثلثات</h2>
+        <p>خاصية طاليس، النسب المثلثية، وإدارة الأقسام.</p>
+        <div class="world-footer">
+          <span class="status-badge">V0.3</span>
+          <span class="btn btn-ghost">دخول</span>
+        </div>
+      </a>
+
+      <a class="world-card" href="./MindGeometry_v0.6_rich_bank.html" data-title="عالم 4: أرض الحساب الحرفي">
+        <div class="world-top">
+          <span class="world-tag">عالم 4</span>
+          <span class="status-badge">بنك موسّع</span>
+        </div>
+        <h2>أرض الحساب الحرفي</h2>
+        <p>النشر والتحليل، المتطابقات الشهيرة، والوضعيات الإدماجية.</p>
+        <div class="world-footer">
+          <span class="status-badge">V0.6</span>
+          <span class="btn btn-ghost">دخول</span>
+        </div>
+      </a>
+
+      <a class="world-card" href="./MindGeometry_v0.2_improved.html" data-title="ورشة البلاط (المساحة والتغطية)">
+        <div class="world-top">
+          <span class="world-tag">ورشة عملية</span>
+          <span class="status-badge">نسخة واحدة</span>
+        </div>
+        <h2>ورشة البلاط</h2>
+        <p>تقسيم المساحات وتغطيتها بأقل عدد من البلاطات المربعة.</p>
+        <div class="world-footer">
+          <span class="status-badge">المساحة والتغطية</span>
+          <span class="btn btn-gold">فتح الورشة</span>
+        </div>
+      </a>
+
+      <a class="world-card" href="./MindGeometry.html" data-title="ورشة المحيط والقياسات">
+        <div class="world-top">
+          <span class="world-tag">ورشة عملية</span>
+          <span class="status-badge">محيط وأطوال</span>
+        </div>
+        <h2>ورشة المحيط</h2>
+        <p>حساب المحيطات، الأطوال المتساوية، وتطبيقات القواسم.</p>
+        <div class="world-footer">
+          <span class="status-badge">المحيط</span>
+          <span class="btn btn-gold">فتح الورشة</span>
+        </div>
+      </a>
+
+      <a class="world-card featured" href="./MindGeometry_game_roots_maze.html" data-title="عالم 5: متاهة الجذور">
+        <div class="world-top">
+          <span class="world-tag">تحدي اليوم (+50 XP)</span>
+          <span class="status-badge">عالم 5</span>
+        </div>
+        <h2>متاهة الجذور</h2>
+        <p>اعبر مراحل المتاهة بتبسيط الجذور التربيعية بدقة قبل نفاد الوقت.</p>
+        <div class="world-footer">
+          <span class="status-badge">لعبة تفاعلية</span>
+          <span class="btn btn-gold">العب الآن ⚔</span>
+        </div>
+      </a>
+    </main>
+
+    <section id="viewerSection" class="viewer-shell" hidden>
+      <div class="viewer-bar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" id="backBtn">← رجوع للخريطة</button>
+          <strong id="viewerTitle" style="color:var(--gold-light);"></strong>
+        </div>
+        <a id="externalBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost">فتح في تبويب مستقل</a>
+      </div>
+      <iframe id="unitFrame" class="viewer-frame" src="about:blank" title="عارض الوحدة"></iframe>
+    </section>
+  </div>
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button type="button" class="nav-btn active" data-nav="worlds">العوالم</button>
+    <button type="button" class="nav-btn" data-unit="./MindGeometry_v0.4_curriculum.html" data-title="الدروس والتوزيع السنوي">الدروس</button>
+    <button type="button" class="nav-btn" data-unit="./MindGeometry_v0.5_smart_bank.html" data-title="المهام وبنك الأسئلة">المهام</button>
+    <button type="button" class="nav-btn" data-unit="./MindGeometry_game_roots_maze.html" data-title="متاهة الجذور">المتاهة</button>
+    <button type="button" class="nav-btn" data-unit="./MindGeometry_v0.3_platform.html" data-title="الملف والأقسام">الملف</button>
+  </nav>
 
   <script>
     (function () {
-      const gridSection = document.getElementById("portalGridSection");
-      const viewerSection = document.getElementById("unitViewerSection");
+      const worldsSection = document.getElementById("worldsSection");
+      const viewerSection = document.getElementById("viewerSection");
       const frame = document.getElementById("unitFrame");
-      const titleEl = document.getElementById("unitViewerTitle");
-      const newTabLink = document.getElementById("unitNewTabLink");
-      const backBtn = document.getElementById("backToPortalBtn");
-      const homeBtn = document.getElementById("portalHomeBtn");
+      const titleEl = document.getElementById("viewerTitle");
+      const externalBtn = document.getElementById("externalBtn");
+      const backBtn = document.getElementById("backBtn");
       const installBtn = document.getElementById("installBtn");
       let deferredPrompt = null;
 
-      function openUnit(url, title, pushState = true) {
+      function openUnit(url, title, push = true) {
         titleEl.textContent = title || "وحدة تفاعلية";
-        newTabLink.href = url;
+        externalBtn.href = url;
         frame.src = url;
-        gridSection.hidden = true;
+        worldsSection.hidden = true;
         viewerSection.hidden = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
-        if (pushState && location.protocol !== "file:") {
-          try {
-            history.pushState({ unitUrl: url, unitTitle: title }, "", "#unit");
-          } catch (_) {}
+        if (push && location.protocol !== "file:") {
+          try { history.pushState({ url, title }, "", "#unit"); } catch (_) {}
         }
       }
 
       function closeUnit(fromPop = false) {
         if (viewerSection.hidden) return;
         viewerSection.hidden = true;
-        gridSection.hidden = false;
+        worldsSection.hidden = false;
         frame.src = "about:blank";
         if (!fromPop && location.hash === "#unit" && location.protocol !== "file:") {
           try { history.back(); } catch (_) {}
         }
       }
 
-      document.querySelectorAll(".unit-card").forEach((card) => {
+      document.querySelectorAll(".world-card").forEach((card) => {
         card.addEventListener("click", (e) => {
           e.preventDefault();
-          openUnit(card.getAttribute("href"), card.dataset.unitTitle, true);
+          openUnit(card.getAttribute("href"), card.dataset.title, true);
+        });
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (btn.dataset.nav === "worlds") {
+            closeUnit(false);
+          } else if (btn.dataset.unit) {
+            openUnit(btn.dataset.unit, btn.dataset.title, true);
+          }
         });
       });
 
       backBtn.addEventListener("click", () => closeUnit(false));
-      homeBtn.addEventListener("click", () => closeUnit(false));
 
       window.addEventListener("popstate", (e) => {
-        if (e.state && e.state.unitUrl) {
-          openUnit(e.state.unitUrl, e.state.unitTitle, false);
+        if (e.state && e.state.url) {
+          openUnit(e.state.url, e.state.title, false);
         } else {
           closeUnit(true);
+          document.querySelectorAll(".nav-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.nav === "worlds");
+          });
         }
       });
 
