@@ -6,417 +6,424 @@
   <meta name="theme-color" content="#09101d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>برج الرياضيات — هندسة العقول | الأستاذ جلول ربوح</title>
+  <title>برج الرياضيات — هندسة العقول | الأستاذ ربوح جلول</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     :root{
-      --bg:#09101d;
-      --panel:#0f192d;
-      --card:#14223c;
-      --line:rgba(212,175,55,.22);
-      --line-soft:rgba(255,255,255,.11);
-      --text:#f8fafc;
-      --muted:#9fb0c7;
-      --gold:#eab308;
-      --gold-soft:rgba(234,179,8,.15);
-      --silver:#cbd5e1;
-      --ok:#10b981;
-      --safe-bottom:env(safe-area-inset-bottom, 0px);
+      --bg:#09101d;--panel:#0f192d;--card:#14223c;
+      --line:rgba(212,175,55,.28);--line-soft:rgba(255,255,255,.12);
+      --text:#f8fafc;--muted:#9fb0c7;--gold:#eab308;--gold-soft:rgba(234,179,8,.16);
+      --silver:#cbd5e1;--ok:#10b981;--blue:#38bdf8;--safe-bottom:env(safe-area-inset-bottom,0px);
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{
-      margin:0;padding:0;min-height:100%;
-      background:radial-gradient(circle at top,#132342 0%,var(--bg) 62%);
-      color:var(--text);
+    body{
+      margin:0;min-height:100vh;color:var(--text);
+      background:radial-gradient(circle at top,#132342 0%,var(--bg) 64%);
       font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-      padding-bottom:calc(82px + var(--safe-bottom));
+      padding-bottom:calc(84px + var(--safe-bottom));
     }
-
     .topbar{
-      position:sticky;top:0;z-index:30;
-      display:flex;align-items:center;justify-content:space-between;gap:10px;
-      padding:12px 16px;
-      background:rgba(9,16,29,.92);backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--line);
+      position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 16px;background:rgba(9,16,29,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
     }
-    .teacher-pill{
-      display:flex;align-items:center;gap:10px;
-      background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 10px;
-    }
-    .teacher-pill img{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1px solid var(--gold)}
-    .teacher-name{font-size:13px;font-weight:800}
-    .teacher-meta{font-size:11px;color:#fde68a}
-    .brand-box{text-align:left}
-    .brand-title{font-size:14.5px;font-weight:900}
-    .brand-sub{font-size:11.5px;color:var(--muted)}
-
-    .stats-strip{
-      max-width:860px;margin:12px auto 0;padding:0 16px;
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-    }
-    .badges{display:flex;gap:8px;flex-wrap:wrap}
-    .chip{
-      background:var(--panel);border:1px solid var(--line);border-radius:999px;
-      padding:6px 12px;font-size:12.5px;font-weight:700;color:#fde68a;
-    }
-    .actions{display:flex;gap:8px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand img{width:42px;height:42px;border-radius:11px;border:1px solid var(--gold)}
+    .brand strong{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand span{font-size:12px;color:#fde68a}
+    .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .btn{
       appearance:none;border:1px solid var(--line-soft);background:var(--panel);color:var(--text);
-      padding:7px 12px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;
+      padding:8px 12px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;
     }
-    .btn.gold{background:var(--gold-soft);border-color:rgba(234,179,8,.5);color:#fde68a}
+    .btn.gold{background:var(--gold-soft);border-color:rgba(234,179,8,.55);color:#fde68a}
     .btn[hidden]{display:none}
+    .wrap{max-width:940px;margin:14px auto 0;padding:0 16px}
+    .stats{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;color:#fde68a}
 
-    .tower-wrap{max-width:860px;margin:14px auto 0;padding:0 16px}
-    .tower-header{
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      margin-bottom:14px;
-    }
-    .tower-header h1{margin:0;font-size:19px}
-    .tower-header p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+    .section{display:none}
+    .section.active{display:block}
 
-    .tower-shell{
-      position:relative;
-      display:grid;grid-template-columns:68px 1fr;gap:14px;
-      background:rgba(15,25,45,.72);border:1px solid var(--line);
-      border-radius:22px;padding:16px;
+    /* برج الرياضيات */
+    .tower{
+      display:grid;grid-template-columns:64px 1fr;gap:14px;
+      background:rgba(15,25,45,.78);border:1px solid var(--line);border-radius:22px;padding:16px;
     }
-    .elevator-shaft{
+    .shaft{
       position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-      padding:14px 0;
-      background:linear-gradient(180deg,rgba(203,213,225,.08),rgba(234,179,8,.12));
-      border:1px solid rgba(203,213,225,.25);border-radius:18px;
+      padding:16px 0;border-radius:16px;border:1px solid rgba(203,213,225,.25);
+      background:linear-gradient(180deg,rgba(203,213,225,.08),rgba(234,179,8,.14));
     }
-    .shaft-rail{
-      position:absolute;top:24px;bottom:24px;width:4px;border-radius:999px;
+    .shaft::before{
+      content:"";position:absolute;top:24px;bottom:24px;width:4px;border-radius:999px;
       background:linear-gradient(180deg,rgba(203,213,225,.25),var(--gold));
     }
-    .floor-node{
-      position:relative;z-index:2;width:40px;height:40px;border-radius:12px;
-      display:grid;place-items:center;font-weight:900;font-size:13px;
-      background:var(--bg);border:1.5px solid var(--silver);color:var(--silver);
+    .node{
+      position:relative;z-index:1;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+      font-weight:900;font-size:13px;background:var(--bg);border:1.5px solid var(--silver);color:var(--silver);
     }
-    .floor-node.done{border-color:var(--ok);color:#a7f3d0;background:rgba(16,185,129,.14)}
-    .floor-node.current{border-color:var(--gold);color:#fde68a;background:rgba(234,179,8,.2);box-shadow:0 0 16px rgba(234,179,8,.35)}
-
-    .floors-stack{display:flex;flex-direction:column;gap:11px}
-    .floor-card{
+    .node.done{border-color:var(--ok);color:#a7f3d0;background:rgba(16,185,129,.15)}
+    .node.current{border-color:var(--gold);color:#fde68a;background:var(--gold-soft)}
+    .floors{display:flex;flex-direction:column;gap:10px}
+    .floor{
       display:flex;align-items:center;justify-content:space-between;gap:12px;
-      width:100%;text-align:right;cursor:pointer;
-      background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
-      padding:14px 16px;transition:transform .15s ease,border-color .15s ease;
+      background:var(--card);border:1px solid var(--line-soft);border-radius:15px;padding:14px 16px;
     }
-    .floor-card:hover{transform:translateX(-3px);border-color:rgba(234,179,8,.55)}
-    .floor-card.current{border-color:var(--gold);background:linear-gradient(90deg,rgba(234,179,8,.14),var(--card) 55%)}
-    .floor-card.done{border-color:rgba(16,185,129,.45)}
-    .floor-title{margin:0;font-size:15px;font-weight:800}
-    .floor-desc{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
-    .floor-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
-    .tag{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#e2e8f0}
-    .tag.done{background:rgba(16,185,129,.18);color:#6ee7b7}
-    .tag.current{background:rgba(234,179,8,.2);color:#fde68a}
+    .floor.done{border-color:rgba(16,185,129,.45)}
+    .floor.current{border-color:var(--gold);background:linear-gradient(90deg,rgba(234,179,8,.14),var(--card) 58%)}
+    .floor h2{margin:0;font-size:15px}
+    .floor p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+    .pill{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08)}
+    .pill.done{background:rgba(16,185,129,.18);color:#6ee7b7}
+    .pill.current{background:var(--gold-soft);color:#fde68a}
 
-    .daily-banner{
-      margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-      background:linear-gradient(90deg,rgba(234,179,8,.18),rgba(15,25,45,.95));
-      border:1px solid rgba(234,179,8,.5);border-radius:16px;padding:13px 16px;
+    .panel-box{
+      margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;
     }
-    .daily-banner strong{display:block;font-size:13.5px;color:#fde68a}
-    .daily-banner span{font-size:12px;color:var(--muted)}
+    .panel-box h2,.panel-box h3{margin:0 0 10px;color:#fde68a}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    .card{
+      background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:14px;
+    }
+    .card strong{display:block;font-size:14px;margin-bottom:6px;color:#fde68a}
+    .card p{margin:0 0 8px;font-size:12.5px;color:#e2e8f0;line-height:1.65}
+    .sol{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:#a7f3d0;line-height:1.65}
+    .sol.show{display:block}
 
-    .viewer{
-      position:fixed;inset:0 0 calc(72px + var(--safe-bottom)) 0;z-index:25;
-      background:var(--bg);display:none;flex-direction:column;
+    .svg-box{background:rgba(6,11,20,.6);border:1px solid var(--line-soft);border-radius:12px;padding:8px;margin:8px 0}
+    .bank-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    input.ans{
+      flex:1;min-width:140px;padding:9px 12px;border-radius:10px;border:1px solid var(--line-soft);
+      background:#09101d;color:var(--text);font-size:14px;
     }
-    .viewer.open{display:flex}
-    .viewer-bar{
-      display:flex;align-items:center;justify-content:space-between;gap:10px;
-      padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);
-    }
-    .viewer-title{font-size:14px;font-weight:800}
-    .viewer-stage{position:relative;flex:1;min-height:0;background:#060b14}
-    .viewer iframe{width:100%;height:100%;border:0;display:block}
-    .viewer-status{
-      position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
-      gap:10px;padding:20px;text-align:center;background:rgba(6,11,20,.92);
-    }
-    .viewer-status.show{display:flex}
-    .viewer-status.error p{color:#fca5a5}
+    .feedback{margin-top:8px;font-size:13px;font-weight:700}
+    .feedback.ok{color:#6ee7b7}
+    .feedback.bad{color:#fca5a5}
 
     .bottom-nav{
-      position:fixed;left:0;right:0;bottom:0;z-index:40;
-      display:grid;grid-template-columns:repeat(4,1fr);
-      padding:6px 8px calc(6px + var(--safe-bottom));
-      background:rgba(15,25,45,.97);backdrop-filter:blur(12px);
-      border-top:1px solid var(--line);
+      position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);
+      padding:6px 8px calc(6px + var(--safe-bottom));background:rgba(15,25,45,.97);border-top:1px solid var(--line);
     }
-    .nav-btn{
-      border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:12px;
-      font-size:12px;font-weight:700;cursor:pointer;
-    }
+    .nav-btn{border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
     .nav-btn.active{color:#fde68a;background:var(--gold-soft)}
-
-    @media (max-width:560px){
-      .brand-box{display:none}
-      .tower-shell{grid-template-columns:52px 1fr;padding:12px;gap:10px}
-      .floor-card{flex-direction:column;align-items:flex-start}
-      .floor-meta{flex-direction:row;align-items:center}
+    @media (max-width:600px){
+      .tower{grid-template-columns:52px 1fr;padding:12px;gap:10px}
+      .floor{flex-direction:column;align-items:flex-start}
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="teacher-pill">
-      <img src="./logo.jpg" alt="الأستاذ جلول ربوح" />
-      <div>
-        <div class="teacher-name">الأستاذ جلول ربوح</div>
-        <div class="teacher-meta">المستوى 5 • خبير الهندسة</div>
+    <div class="brand">
+      <img src="./icon.svg" alt="شعار هندسة العقول للرياضيات" />
+      <div style="min-width:0">
+        <strong>هندسة العقول للرياضيات</strong>
+        <span>برج الرياضيات (5 طوابق) • الأستاذ ربوح جلول</span>
       </div>
     </div>
-    <div class="brand-box">
-      <div class="brand-title">هندسة العقول للرياضيات</div>
-      <div class="brand-sub">السنة الرابعة متوسط — BEM</div>
+    <div class="actions">
+      <button id="installBtn" class="btn gold" type="button" hidden>تثبيت</button>
     </div>
   </header>
 
-  <div class="stats-strip">
-    <div class="badges">
-      <span class="chip" id="xpChip">1,250 XP</span>
-      <span class="chip">★ 48</span>
-      <span class="chip">🔑 3</span>
-    </div>
-    <div class="actions">
-      <button id="installBtn" class="btn gold" type="button" hidden>تثبيت التطبيق</button>
-      <button id="homeTopBtn" class="btn" type="button" hidden>العودة للبرج</button>
-    </div>
-  </div>
-
-  <main id="towerView" class="tower-wrap">
-    <div class="tower-header">
-      <div>
-        <h1>برج الرياضيات (5 طوابق)</h1>
-        <p>اصعد عبر المصعد من الطابق الأول إلى المختبر التطبيقي حسب التوزيع السنوي.</p>
+  <main class="wrap">
+    <div class="stats">
+      <div class="chips">
+        <span class="chip" id="xpChip">1,250 XP</span>
+        <span class="chip" id="doneChip">1 / 5 طوابق مكتملة</span>
       </div>
+      <button id="resetBtn" class="btn" type="button">تصفير التقدم</button>
     </div>
 
-    <div class="tower-shell">
-      <div class="elevator-shaft" aria-hidden="true">
-        <div class="shaft-rail"></div>
-        <div id="shaftNodes" style="display:contents"></div>
+    <!-- قسم البرج -->
+    <section id="sec-tower" class="section active">
+      <div class="tower" aria-label="برج الرياضيات">
+        <div class="shaft" id="shaft"></div>
+        <div class="floors" id="floors"></div>
       </div>
-      <div id="floorsStack" class="floors-stack"></div>
-    </div>
+      <div class="panel-box">
+        <h3>خزنة القوانين السريعة (بدون صور خارجية)</h3>
+        <div id="lawsGrid" class="grid"></div>
+      </div>
+    </section>
 
-    <div class="daily-banner">
-      <div>
-        <strong>تحدي اليوم: ادخل متاهة الجذور (+50 XP)</strong>
-        <span>تدريب سريع على تبسيط الجذور والعمليات</span>
+    <!-- قسم التمارين -->
+    <section id="sec-exercises" class="section">
+      <div class="panel-box">
+        <h2>سلسلة طاليس والعكسية (تمارين 01–10) — الأستاذ ربوح جلول</h2>
+        <div id="exGrid" class="grid"></div>
       </div>
-      <button id="dailyBtn" class="btn gold" type="button">ابدأ الآن</button>
-    </div>
+    </section>
+
+    <!-- قسم البنك الذكي -->
+    <section id="sec-bank" class="section">
+      <div class="panel-box">
+        <h2>البنك الذكي للتدريب (يدعم الأرقام العربية والهندية والفاصلة)</h2>
+        <div id="bankCard" class="card"></div>
+      </div>
+    </section>
+
+    <!-- قسم المتاهة -->
+    <section id="sec-maze" class="section">
+      <div class="panel-box">
+        <h2>تحدي متاهة النسب المثلثية</h2>
+        <div id="mazeGrid" class="grid"></div>
+      </div>
+    </section>
   </main>
 
-  <section id="viewer" class="viewer" aria-label="عارض الطابق">
-    <div class="viewer-bar">
-      <div id="viewerTitle" class="viewer-title">الطابق</div>
-      <div class="actions">
-        <button id="completeFloorBtn" class="btn gold" type="button">تأكيد إتمام الطابق</button>
-        <button id="reloadFloorBtn" class="btn" type="button">إعادة تحميل</button>
-        <button id="closeFloorBtn" class="btn" type="button">إغلاق</button>
-      </div>
-    </div>
-    <div class="viewer-stage">
-      <iframe id="floorFrame" title="محتوى الطابق التفاعلي"></iframe>
-      <div id="viewerStatus" class="viewer-status">
-        <p id="viewerStatusText">جاري تحميل الطابق...</p>
-      </div>
-    </div>
-  </section>
-
   <nav class="bottom-nav" aria-label="التنقل السفلي">
-    <button class="nav-btn active" type="button" data-tab="tower">البرج</button>
-    <button class="nav-btn" type="button" data-tab="platform">المنصة</button>
-    <button class="nav-btn" type="button" data-tab="workshops">الورشات</button>
-    <button class="nav-btn" type="button" data-tab="bank">البنك الذكي</button>
+    <button class="nav-btn active" data-sec="sec-tower" type="button">البرج</button>
+    <button class="nav-btn" data-sec="sec-exercises" type="button">التمارين</button>
+    <button class="nav-btn" data-sec="sec-bank" type="button">البنك الذكي</button>
+    <button class="nav-btn" data-sec="sec-maze" type="button">المتاهة</button>
   </nav>
 
   <script>
+    const STORAGE_KEY = "mind_geometry_rabouh_final_v1";
+
+    const THALES_SVG = `<svg viewBox="0 0 220 120" width="100%" style="max-width:220px;display:block;margin:auto">
+      <polygon points="110,12 28,108 192,108" fill="none" stroke="#eab308" stroke-width="2.5"/>
+      <line x1="64" y1="66" x2="156" y2="66" stroke="#38bdf8" stroke-width="2.5"/>
+      <text x="110" y="10" fill="#f8fafc" font-size="12" text-anchor="middle">A</text>
+      <text x="18" y="114" fill="#f8fafc" font-size="12">B</text>
+      <text x="196" y="114" fill="#f8fafc" font-size="12">C</text>
+      <text x="48" y="69" fill="#bae6fd" font-size="11">M</text>
+      <text x="163" y="69" fill="#bae6fd" font-size="11">N</text>
+    </svg>`;
+
+    const RIGHT_TRI_SVG = `<svg viewBox="0 0 220 120" width="100%" style="max-width:220px;display:block;margin:auto">
+      <polygon points="40,104 40,20 185,104" fill="none" stroke="#eab308" stroke-width="2.5"/>
+      <polyline points="40,90 54,90 54,104" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <text x="28" y="112" fill="#f8fafc" font-size="12">A</text>
+      <text x="28" y="18" fill="#f8fafc" font-size="12">B</text>
+      <text x="192" y="112" fill="#f8fafc" font-size="12">C</text>
+    </svg>`;
+
     const FLOORS = [
-      { id: "lab",       level: 5, title: "5. ورشة البلاط والمتاهة",   desc: "تطبيقات التبليط والمساحات والمتاهة البصرية.",     url: "./workshop_tiles.html",               status: "locked_preview" },
-      { id: "algebra",   level: 4, title: "4. الحساب الحرفي والبنك",   desc: "مرتبط حالياً ببنك v0.5 (جاهز للترقية إلى v0.6).", url: "./MindGeometry_v0.5_smart_bank.html", status: "locked_preview" },
-      { id: "perimeter", level: 3, title: "3. طاليس والمحيط والمساحة", desc: "علاقات هندسية وقياسات تفاعلية (v0.4).",           url: "./MindGeometry_v0.4_perimeter_bank.html", status: "locked_preview" },
-      { id: "roots",     level: 2, title: "2. الجذور التربيعية",        desc: "المرحلة الحالية • بنك ذكي ودعم الفاصلة.",         url: "./MindGeometry_v0.5_smart_bank.html", status: "current" },
-      { id: "pgcd",      level: 1, title: "1. PGCD والأعداد",           desc: "القاسم المشترك الأكبر والاختزال.",                 url: "./MindGeometry_v0.3_platform.html",   status: "done" }
+      { id: "f5", num: "T5", title: "الطابق 5: متاهة النسب المثلثية", desc: "تطبيقات تفاعلية على الزوايا والتقريب", target: "sec-maze" },
+      { id: "f4", num: "T4", title: "الطابق 4: البنك الذكي والحساب الحرفي", desc: "مسائل سريعة مع تصحيح ذكي", target: "sec-bank" },
+      { id: "f3", num: "T3", title: "الطابق 3: طاليس والعكسية (01–10)", desc: "سلسلة التمارين والبرهان المنهجي", target: "sec-exercises" },
+      { id: "f2", num: "T2", title: "الطابق 2: الجذور التربيعية", desc: "القوانين الأساسية والتبسيط", target: "sec-bank" },
+      { id: "f1", num: "T1", title: "الطابق 1: PGCD والأعداد", desc: "القاسم المشترك الأكبر والاختزال", target: "sec-tower" }
     ];
 
-    const STORAGE_KEY = "mind_geometry_jaloul_tower_v1";
-    const floorsStack = document.getElementById("floorsStack");
-    const shaftNodes = document.getElementById("shaftNodes");
-    const viewer = document.getElementById("viewer");
-    const floorFrame = document.getElementById("floorFrame");
-    const viewerTitle = document.getElementById("viewerTitle");
-    const viewerStatus = document.getElementById("viewerStatus");
-    const viewerStatusText = document.getElementById("viewerStatusText");
-    const homeTopBtn = document.getElementById("homeTopBtn");
-    const xpChip = document.getElementById("xpChip");
-    const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
+    const LAWS = [
+      { title: "PGCD والكسور غير القابلة للاختزال", body: "نحسب PGCD(a,b) بخوارزمية إقليدس (القسمات المتتالية) حتى نجد الباقي 0؛ آخر باقٍ غير معدوم هو PGCD. يكون a و b أوليين فيما بينهما إذا كان PGCD(a,b)=1." },
+      { title: "الجذور التربيعية", body: "من أجل a ≥ 0 و b > 0: √a × √b = √(a×b) و √a / √b = √(a/b). تنبيه: √(a+b) ≠ √a + √b. لتنطيق المقام k/√b نضرب البسط والمقام في √b." },
+      { title: "خاصية طاليس والعكسية", body: "لحساب الأطوال: إذا كان (MN)//(BC) والنقط على استقامة واحدة فإن AM/AB = AN/AC = MN/BC. ولإثبات التوازي نتحقق من تساوي النسبتين وبنفس الترتيب.", svg: THALES_SVG },
+      { title: "فيثاغورس والنسب المثلثية", body: "في مثلث قائم في A: BC² = AB² + AC². كما أن cos(Â)=المجاور/الوتر، sin(Â)=المقابل/الوتر، tan(Â)=المقابل/المجاور.", svg: RIGHT_TRI_SVG }
+    ];
 
-    let activeFloorId = null;
-    let loadTimer = null;
+    const EXERCISES = [
+      { title: "تمرين 01 — حساب الأطوال بطالس", text: "ABD مثلث محيطه 23 cm، (FK)//(BD)، AD=5، AK=3، FB=3.2. احسب AF وBD وFK.", sol: "بتطبيق طاليس: AK/AB = AF/AD = FK/BD. نستخدم المعطيات لإيجاد AB أولاً ثم نستخرج AF وFK وBD." },
+      { title: "تمرين 02 — العكسية لطالس", text: "ABC مثلث، AB=9.6، AC=8، AG=3، AF=3. بيّن أن (GF)//(BC).", sol: "نحسب النسبتين AG/AB = 3/9.6 و AF/AC = 3/8 ثم نتحقق من الترتيب والاستقامية للحكم على التوازي." },
+      { title: "تمرين 03 — التوازي والمحيط", text: "AMF مثلث، AM=12، MF=9، AF=10، CF=2. احسب أطوال ANC ثم محيطه.", sol: "AC = AF - CF = 8 cm. بتطبيق طاليس: AC/AF = AN/AM = NC/MF، فنجد AN=9.6 وNC=7.2 والمحيط=24.8 cm." },
+      { title: "تمرين 04 — متوازي الأضلاع", text: "ABCD متوازي أضلاع؛ احسب MN وNB حسب الشكل المعطى.", sol: "بما أن (AB)//(DC) نطبق خاصية طاليس على المثلثين المتقابلين بالرأس لإيجاد NB ثم MN." },
+      { title: "تمرين 05 — شبه المنحرف", text: "ABCD شبه منحرف قاعدتاه [AB] و[DC]، AB=4، DC=12، BD=8. بيّن SA/SD = HB/HD واحسب HB وHD.", sol: "بتطبيق طاليس: HB/HD = AB/DC = 4/12 = 1/3. وبما أن HB + HD = 8 فنجد HB=2 cm وHD=6 cm." },
+      { title: "تمرين 06 — المماس والدائرة", text: "دائرة (C) قطرها [AB] طوله 7.2 cm ومماسان (d) و(Δ). برهن التوازي واحسب CD.", sol: "المماس عمودي على القطر في نقطة التماس؛ مستقيمان عموديان على نفس المستقيم متوازيان ثم نطبق طاليس." },
+      { title: "تمرين 07 — التصغير والمساحة", text: "مساحة ABC هي 9.6 cm²، AM=(2/5)AB، AN=(2/5)AC. بيّن التوازي واحسب مساحة AMN.", sol: "سلم التصغير k=2/5. مساحة AMN = k² × 9.6 = (4/25) × 9.6 = 1.536 cm²." },
+      { title: "تمرين 08 — المنتصف والتوازي", text: "في شبه المنحرف: AC=10.5، AD=7.5، DC=12، AB=6، AM=(1/3)AC. احسب EM وED وMF.", sol: "بتطبيق طاليس نجد EM = (1/3)DC = 4 cm و AE = (1/3)AD = 2.5 cm ومنه ED = 5 cm." },
+      { title: "تمرين 09 — علاقة الجداء", text: "أثبت AH/AC = AC/AN ثم استنتج AC² = AH × AN.", sol: "من تساوي النسبتين وبجداء الطرفين في الوسطين نجد مباشرة AC × AC = AH × AN أي AC² = AH × AN." },
+      { title: "تمرين 10 — مسألة بدلالة x", text: "مثلث متساوي الساقين AH=4، BC=6، BM=x. عبّر عن MN بدلالة x.", sol: "بما أن BH=3 cm و(MN)//(AH) نجد MN/4 = x/3 أي MN = (4/3)x." }
+    ];
 
-    function loadProgress() {
+    const BANK_QUESTIONS = [
+      { q: "احسب PGCD(48, 36)", a: ["12"], hint: "48 = 36×1 + 12 ثم 36 = 12×3 + 0" },
+      { q: "بسّط √18 على شكل a√b (اكتب قيمة a فقط)", a: ["3"], hint: "√18 = √(9×2) = 3√2" },
+      { q: "في مثلث قائم، الضلعان القائمان 3 و 4. ما طول الوتر؟", a: ["5"], hint: "√(3² + 4²) = √25 = 5" },
+      { q: "إذا كان AM/AB = 0.4 و BC = 10، فما طول MN؟", a: ["4"], hint: "MN = 0.4 × 10" }
+    ];
+
+    const MAZE_STEPS = [
+      { title: "خطوة 1", q: "مثلث قائم: المقابل = 12، المجاور = 5. كم tan(a)؟", a: "2.4", hint: "12 ÷ 5 = 2.4" },
+      { title: "خطوة 2", q: "cos(Â) = 1/2. ما قيمة الزاوية Â بالدرجات؟", a: "60", hint: "cos(60°) = 0.5" },
+      { title: "خطوة 3", q: "sin(Â) = 0.5. ما قيمة الزاوية Â بالدرجات؟", a: "30", hint: "sin(30°) = 0.5" }
+    ];
+
+    function normAns(v) {
+      return String(v || "").trim()
+        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/،|,/g, ".")
+        .replace(/−|–/g, "-")
+        .replace(/\s+/g, "");
+    }
+
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (_) {}
-      return { xp: 1250, completed: ["pgcd"], current: "roots" };
+      return { xp: 1250, completed: ["f1"], current: "f2", bankIdx: 0 };
+    }
+    function saveState(s) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_) {}
     }
 
-    function saveProgress(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (_) {}
-    }
+    let state = loadState();
+    const xpChip = document.getElementById("xpChip");
+    const doneChip = document.getElementById("doneChip");
 
-    let progress = loadProgress();
-
-    function setNav(tab) {
-      navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === id));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderTower() {
-      floorsStack.innerHTML = "";
-      shaftNodes.innerHTML = "";
-      xpChip.textContent = `${progress.xp.toLocaleString("en-US")} XP`;
+      const shaft = document.getElementById("shaft");
+      const floors = document.getElementById("floors");
+      shaft.innerHTML = "";
+      floors.innerHTML = "";
+      xpChip.textContent = `${state.xp.toLocaleString("en-US")} XP`;
+      doneChip.textContent = `${state.completed.length} / ${FLOORS.length} طوابق مكتملة`;
 
-      FLOORS.forEach((f) => {
-        const isDone = progress.completed.includes(f.id);
-        const isCurrent = !isDone && progress.current === f.id;
-
+      FLOORS.forEach(f => {
+        const isDone = state.completed.includes(f.id);
+        const isCurrent = !isDone && state.current === f.id;
         const node = document.createElement("div");
-        node.className = `floor-node ${isDone ? "done" : isCurrent ? "current" : ""}`;
-        node.textContent = `T${f.level}`;
-        shaftNodes.appendChild(node);
+        node.className = `node ${isDone ? "done" : isCurrent ? "current" : ""}`;
+        node.textContent = f.num;
+        shaft.appendChild(node);
 
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = `floor-card ${isDone ? "done" : isCurrent ? "current" : ""}`;
+        const card = document.createElement("div");
+        card.className = `floor ${isDone ? "done" : isCurrent ? "current" : ""}`;
         card.innerHTML = `
           <div>
-            <h2 class="floor-title">${f.title}</h2>
-            <p class="floor-desc">${f.desc}</p>
+            <h2>${f.title}</h2>
+            <p>${f.desc}</p>
+            <span class="pill ${isDone ? "done" : isCurrent ? "current" : ""}">${isDone ? "مكتمل" : isCurrent ? "الطابق الحالي" : "جاهز"}</span>
           </div>
-          <div class="floor-meta">
-            <span class="tag ${isDone ? "done" : isCurrent ? "current" : ""}">
-              ${isDone ? "مكتمل" : isCurrent ? "الطابق الحالي" : "دخول"}
-            </span>
+          <div class="actions">
+            <button class="btn gold" type="button" data-go="${f.target}">دخول</button>
+            <button class="btn" type="button" data-done="${f.id}">${isDone ? "مكتمل" : "إتمام"}</button>
           </div>
         `;
-        card.addEventListener("click", () => openFloor(f.id, true));
-        floorsStack.appendChild(card);
+        card.querySelector("[data-go]").addEventListener("click", () => showSection(f.target));
+        card.querySelector("[data-done]").addEventListener("click", () => {
+          if (!state.completed.includes(f.id)) {
+            state.completed.push(f.id);
+            state.xp += 100;
+            saveState(state);
+            renderTower();
+          }
+        });
+        floors.appendChild(card);
       });
     }
 
-    function setStatus(mode, text) {
-      viewerStatus.classList.remove("show", "error");
-      if (!mode) return;
-      viewerStatusText.textContent = text;
-      viewerStatus.classList.add("show");
-      if (mode === "error") viewerStatus.classList.add("error");
+    function renderLaws() {
+      const grid = document.getElementById("lawsGrid");
+      grid.innerHTML = "";
+      LAWS.forEach(l => {
+        const c = document.createElement("div");
+        c.className = "card";
+        c.innerHTML = `<strong>${l.title}</strong><p>${l.body}</p>${l.svg ? `<div class="svg-box">${l.svg}</div>` : ""}`;
+        grid.appendChild(c);
+      });
     }
 
-    function openFloor(id, pushState = true) {
-      const floor = FLOORS.find((f) => f.id === id);
-      if (!floor) return;
+    function renderExercises() {
+      const grid = document.getElementById("exGrid");
+      grid.innerHTML = "";
+      EXERCISES.forEach(ex => {
+        const c = document.createElement("div");
+        c.className = "card";
+        c.innerHTML = `<strong>${ex.title}</strong><p>${ex.text}</p><button class="btn gold" type="button">إظهار الحل النموذجي</button><div class="sol">${ex.sol}</div>`;
+        const btn = c.querySelector("button");
+        const sol = c.querySelector(".sol");
+        btn.addEventListener("click", () => {
+          const open = sol.classList.toggle("show");
+          btn.textContent = open ? "إخفاء الحل" : "إظهار الحل النموذجي";
+        });
+        grid.appendChild(c);
+      });
+    }
 
-      activeFloorId = id;
-      viewerTitle.textContent = floor.title;
-      viewer.classList.add("open");
-      homeTopBtn.hidden = false;
-      setStatus("loading", "جاري تحميل الطابق...");
-
-      clearTimeout(loadTimer);
-      loadTimer = setTimeout(() => {
-        if (activeFloorId === id && viewerStatus.classList.contains("show")) {
-          setStatus("error", `تعذّر تحميل ${floor.url} محلياً.`);
+    function renderBank() {
+      const card = document.getElementById("bankCard");
+      const q = BANK_QUESTIONS[state.bankIdx % BANK_QUESTIONS.length];
+      card.innerHTML = `
+        <strong>سؤال ${(state.bankIdx % BANK_QUESTIONS.length) + 1} / ${BANK_QUESTIONS.length}</strong>
+        <p style="font-size:15px">${q.q}</p>
+        <div class="bank-row">
+          <input id="bankAns" class="ans" type="text" placeholder="اكتب إجابتك هنا..." />
+          <button id="checkBankBtn" class="btn gold" type="button">تحقق</button>
+          <button id="nextBankBtn" class="btn" type="button">التالي</button>
+        </div>
+        <div id="bankFeedback" class="feedback"></div>
+      `;
+      document.getElementById("checkBankBtn").addEventListener("click", () => {
+        const val = normAns(document.getElementById("bankAns").value);
+        const fb = document.getElementById("bankFeedback");
+        if (q.a.includes(val)) {
+          fb.className = "feedback ok";
+          fb.textContent = "إجابة صحيحة! (+25 XP)";
+          state.xp += 25;
+          saveState(state);
+          xpChip.textContent = `${state.xp.toLocaleString("en-US")} XP`;
+        } else {
+          fb.className = "feedback bad";
+          fb.textContent = `حاول مرة أخرى. تلميح: ${q.hint}`;
         }
-      }, 6000);
-
-      floorFrame.src = floor.url;
-
-      if (pushState) {
-        const hash = `#floor=${encodeURIComponent(id)}`;
-        if (location.hash !== hash) {
-          history.pushState({ floorId: id }, floor.title, hash);
-        }
-      }
+      });
+      document.getElementById("nextBankBtn").addEventListener("click", () => {
+        state.bankIdx++;
+        saveState(state);
+        renderBank();
+      });
     }
 
-    function closeFloor(pushState = true) {
-      clearTimeout(loadTimer);
-      activeFloorId = null;
-      viewer.classList.remove("open");
-      floorFrame.src = "about:blank";
-      setStatus(null, "");
-      homeTopBtn.hidden = true;
-      setNav("tower");
-      if (pushState && location.hash.startsWith("#floor=")) {
-        history.pushState({}, document.title, "#tower");
-      }
+    function renderMaze() {
+      const grid = document.getElementById("mazeGrid");
+      grid.innerHTML = "";
+      MAZE_STEPS.forEach(step => {
+        const c = document.createElement("div");
+        c.className = "card";
+        c.innerHTML = `
+          <strong>${step.title}</strong>
+          <p>${step.q}</p>
+          <div class="bank-row">
+            <input class="ans" type="text" placeholder="الجواب..." />
+            <button class="btn gold" type="button">فحص</button>
+          </div>
+          <div class="feedback"></div>
+        `;
+        const btn = c.querySelector("button");
+        const inp = c.querySelector("input");
+        const fb = c.querySelector(".feedback");
+        btn.addEventListener("click", () => {
+          if (normAns(inp.value) === step.a) {
+            fb.className = "feedback ok";
+            fb.textContent = "أحسنت! مسار صحيح (+30 XP)";
+            state.xp += 30;
+            saveState(state);
+            xpChip.textContent = `${state.xp.toLocaleString("en-US")} XP`;
+          } else {
+            fb.className = "feedback bad";
+            fb.textContent = `تلميح: ${step.hint}`;
+          }
+        });
+        grid.appendChild(c);
+      });
     }
 
-    floorFrame.addEventListener("load", () => {
-      if (!activeFloorId || floorFrame.src === "about:blank") return;
-      clearTimeout(loadTimer);
-      setStatus(null, "");
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showSection(btn.dataset.sec));
     });
 
-    document.getElementById("closeFloorBtn").addEventListener("click", () => closeFloor(true));
-    homeTopBtn.addEventListener("click", () => closeFloor(true));
-    document.getElementById("reloadFloorBtn").addEventListener("click", () => {
-      if (activeFloorId) openFloor(activeFloorId, false);
-    });
-
-    document.getElementById("completeFloorBtn").addEventListener("click", () => {
-      if (!activeFloorId) return;
-      if (!progress.completed.includes(activeFloorId)) {
-        progress.completed.push(activeFloorId);
-        progress.xp += 100;
-        saveProgress(progress);
-        renderTower();
-      }
-      setStatus(null, "");
-      viewerTitle.textContent = "تم تأكيد الإتمام (+100 XP)";
-    });
-
-    document.getElementById("dailyBtn").addEventListener("click", () => {
-      progress.xp += 50;
-      saveProgress(progress);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = { xp: 1250, completed: ["f1"], current: "f2", bankIdx: 0 };
+      saveState(state);
       renderTower();
-      openFloor("roots", true);
-    });
-
-    navBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        setNav(tab);
-        if (tab === "tower") closeFloor(true);
-        else if (tab === "platform") openFloor("pgcd", true);
-        else if (tab === "workshops") openFloor("lab", true);
-        else if (tab === "bank") openFloor("roots", true);
-      });
-    });
-
-    window.addEventListener("popstate", (e) => {
-      const id = e.state && e.state.floorId;
-      if (id && FLOORS.some((f) => f.id === id)) openFloor(id, false);
-      else closeFloor(false);
+      renderBank();
     });
 
     let deferredPrompt = null;
     const installBtn = document.getElementById("installBtn");
-    window.addEventListener("beforeinstallprompt", (e) => {
+    window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.hidden = false;
@@ -436,10 +443,10 @@
     }
 
     renderTower();
-    const initial = location.hash.match(/^#floor=(.+)$/);
-    if (initial && FLOORS.some((f) => f.id === decodeURIComponent(initial[1]))) {
-      openFloor(decodeURIComponent(initial[1]), false);
-    }
+    renderLaws();
+    renderExercises();
+    renderBank();
+    renderMaze();
   </script>
 </body>
 </html>

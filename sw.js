@@ -1,18 +1,9 @@
-const CACHE_NAME = "mind-geometry-tower-v2";
-
+const CACHE_NAME = "mind-geometry-rabouh-final-v1";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg",
-  "./icon-maskable-512.png",
-  "./logo.jpg",
-  "./MindGeometry_v0.3_platform.html",
-  "./MindGeometry_v0.4_perimeter_bank.html",
-  "./MindGeometry_v0.5_smart_bank.html",
-  "./workshop_tiles.html",
-  "./workshop_maze.html",
-  "./workshop_perimeter.html"
+  "./icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -25,9 +16,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null))
-      )
+      Promise.all(keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null)))
     )
   );
   self.clients.claim();
@@ -35,20 +24,18 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === "basic") {
-            const copy = response.clone();
+      const net = fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
-          return response;
+          return res;
         })
         .catch(() => cached);
-
-      return cached || networkFetch;
+      return cached || net;
     })
   );
 });
